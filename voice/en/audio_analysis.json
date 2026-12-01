@@ -1,0 +1,92 @@
+{
+  "kokoro_af_heart": {
+    "speech_s": 36.4,
+    "wpm": 179,
+    "f0_median_hz": 197,
+    "f0_range_across_sentences_hz": [
+      185,
+      205
+    ],
+    "longest_pause_s": 0.49,
+    "sec_per_word_min_max": [
+      0.244,
+      0.442
+    ],
+    "clipped": false
+  },
+  "kokoro_am_michael": {
+    "speech_s": 40.0,
+    "wpm": 164,
+    "f0_median_hz": 114,
+    "f0_range_across_sentences_hz": [
+      109,
+      118
+    ],
+    "longest_pause_s": 0.5,
+    "sec_per_word_min_max": [
+      0.254,
+      0.474
+    ],
+    "clipped": false
+  },
+  "kokoro_bm_george": {
+    "speech_s": 41.3,
+    "wpm": 158,
+    "f0_median_hz": 140,
+    "f0_range_across_sentences_hz": [
+      139,
+      144
+    ],
+    "longest_pause_s": 0.4,
+    "sec_per_word_min_max": [
+      0.286,
+      0.499
+    ],
+    "clipped": false
+  },
+  "vox_m2": {
+    "speech_s": 38.4,
+    "wpm": 170,
+    "f0_median_hz": 102,
+    "f0_range_across_sentences_hz": [
+      91,
+      109
+    ],
+    "longest_pause_s": 0.34,
+    "sec_per_word_min_max": [
+      0.29,
+      0.48
+    ],
+    "clipped": false
+  },
+  "vox_f": {
+    "speech_s": 35.6,
+    "wpm": 184,
+    "f0_median_hz": 227,
+    "f0_range_across_sentences_hz": [
+      196,
+      270
+    ],
+    "longest_pause_s": 0.36,
+    "sec_per_word_min_max": [
+      0.29,
+      0.41
+    ],
+    "clipped": false
+  },
+  "cb_turbo": {
+    "speech_s": 34.1,
+    "wpm": 192,
+    "f0_median_hz": 226,
+    "f0_range_across_sentences_hz": [
+      218,
+      235
+    ],
+    "longest_pause_s": 0.42,
+    "sec_per_word_min_max": [
+      0.212,
+      0.365
+    ],
+    "clipped": false
+  }
+}

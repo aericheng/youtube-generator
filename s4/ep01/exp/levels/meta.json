@@ -1,0 +1,22 @@
+{
+ "model": "A/hash_T14 seed 0 after 10000 steps (cache key 1eccc62c8df73df0)",
+ "ks": [
+  1,
+  2,
+  4,
+  8,
+  12,
+  16
+ ],
+ "method": "trained model unchanged; at inference the interpolated features of levels k+1..16 are multiplied by 0 before the MLP. The MLP never saw such inputs during training.",
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "tf32_matmul": false
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "config": "hash T=2^14, seed 0, 500 steps, batch 2^16",
+ "run1_psnr_db": 24.17766811383922,
+ "run2_psnr_db": 24.17766811383922,
+ "abs_diff_db": 0.0,
+ "pass_lt_0_05_db": true,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "tf32_matmul": false
+ }
+}

@@ -1,134 +1,89 @@
-# youtube generator — ambient lofi shorts pipeline
+# youtube generator: CS paper explainer videos
 
-Automated daily production of ambient lofi YouTube shorts (Wan 2.2 T2V video +
-Stable Audio Open music/ambience), fully local on one RTX 5070 Ti.
+Production files for a YouTube channel that explains representative computer
+science papers of the last five years. Each episode is animated entirely in
+Manim on a dark background, narrated in English, and shipped with English and
+Traditional Chinese subtitle files.
 
-## Daily chain
+Until 2026-12 this repository held an ambient lofi shorts pipeline. That code is
+kept at the tag `lofi-shorts-final`.
 
-`LofiShortsDaily` (Windows Task Scheduler, 07:00)
-→ `run_daily_hidden.vbs` → `run_daily.cmd`
-→ `pipeline/produce_daily.py` (topic pick → master clip → slow-motion →
-music + ambience mix → loop assembly → QC → queue)
-→ `pipeline/upload_queue.py` (1 per run; 2 when more than 3 videos are waiting)
+## Layout
 
-Output lands in `output/queue/<date>-<topic>/` (final mp4 + `metadata.json`).
-Logs: `output/queue/scheduler.log` (full run output),
-`output/queue/production.log` (one line per day: OK or SKIPPED, with the engine).
+| Path | Contents |
+|------|----------|
+| `series-plan.md`, `topics.md` | Series and episode plan, topic candidates |
+| `research/` | Notes behind the topic and voice choices |
+| `s4/ep01/` | Series 4 (3D reconstruction), episode 1: Instant-NGP (arXiv:2201.05989) |
+| `voice/` | Narration tools: TTS batch scripts, audio checks, subtitle writer |
 
-## Master clip engines
+Inside an episode folder:
 
-A14B is first, Wan 5B is the fallback (`make_master` in `produce_daily.py`):
+| Path | Contents |
+|------|----------|
+| `outline.md`, `facts.md` | Episode outline and the paper facts it relies on, with page references |
+| `script.json` | One entry per narration line: `id`, `seg`, `en` (narration and English subtitle), `zh` (Chinese subtitle), `src` |
+| `exp/` | Our own experiments. Every measured number on screen is read from these result files |
+| `manim/` | One scene per segment (`segN.py`), shared style and timing code (`common.py`), `render.py` |
+| `audio/timings.json` | Start and end time of every narration line; the scenes are timed against it |
+| `out/*.srt` | Subtitles |
+| `assemble.sh` | Joins the rendered segments with the narration track |
 
-1. `generate_video_a14b.py`: Wan 2.2 T2V A14B GGUF Q4_K_M, 480x832, 81 frames at
-   16 fps, about 57 min.
-2. `upscale_clip.py`: center crop to 9:16, Real-ESRGAN general x4v3 at denoise 0.5,
-   1080x1920.
-3. `qc_people.py`: RT-DETR person check. Exit 3 means a person was found.
+Rendered video, narration audio, experiment images, Python environments and the
+paper PDFs are not tracked (see `.gitignore`).
 
-A person triggers one retry on a new seed. A second person, a crash, a timeout or
-no slot for a retry falls back to Wan 5B, which goes through the same person check.
-If that also shows a person the day is skipped (`SKIPPED person in picture`).
-The person check misses blurred, very dark or small people.
+## Building an episode
 
-The retry and 5B pass the idle gate again, and must also start before their
-deadlines: `IDLE_DEADLINE` (19:40) for a retry, `FALLBACK_DEADLINE` (20:10) for 5B.
-These only apply before `RESERVED_AT` (21:30), so a manual rerun later that night
-works. While the machine is busy each one waits up to its own deadline. No slot for
-5B skips the day (`SKIPPED gpu busy`).
+Commands are run from the repository root unless a `cd` is shown. Needs Manim
+Community (0.22 was used), a LaTeX install, ffmpeg, and the TTS environments
+described in `voice/en/README.md`.
 
-Weights live in `models/` (not in git): `models/a14b/` comes from
-`QuantStack/Wan2.2-T2V-A14B-GGUF` and `Wan-AI/Wan2.2-T2V-A14B-Diffusers`,
-`models/upscale/` from the Real-ESRGAN v0.2.5.0 release. The venv also needs
-`gguf==0.19.0`. Tests: `python tests/test_engine_fallback.py`.
+1. Experiments (about 45 minutes on one RTX 5070 Ti), see `s4/ep01/exp/README.md`:
 
-## Upload channel gate
+   ```bash
+   cd s4/ep01/exp
+   ../../../voice/.venv-voxcpm/Scripts/python.exe run_all.py --fresh
+   ```
 
-`upload_queue.py` only uploads when the OAuth token acts as exactly the channel
-in `upload_channel_id` (`pipeline/pool/config.json`), so re-authorizing on the
-wrong account cannot publish to it. Empty id: uploads pause, production keeps
-running, and videos wait in the queue (exit 0, no alert). Id set, videos waiting,
-and the token missing or on another channel: nothing uploads and the run exits 1,
-which raises the failure alert.
-After a pause the backlog drains at the normal rate: 2 videos per run while more
-than 3 are waiting, otherwise 1.
+2. Narration. `tts_batch_en_vox.py` reads `script.json` and writes the audio and
+   timeline into `--out`; the narration in use lives in the episode's `audio/` folder:
 
-To switch channels: run `.venv\Scripts\python.exe pipeline\yt_auth.py`, pick the
-target account, check the channel it prints, then put that id in
-`upload_channel_id`. The old token stays in `secrets/` as
-`token.json.bak-<timestamp>`. Tests: `python tests/test_upload_guard.py`.
+   ```bash
+   cd voice
+   .venv-voxcpm/Scripts/python.exe tts_batch_en_vox.py --script ../s4/ep01/script.json --out ../s4/ep01/audio_voxD
+   ```
 
-## GPU guard & watchdog
+   The voice is cloned from one fixed reference recording, `voice/ref/en_voice_D.wav`
+   (local only). Use the same file for every episode.
 
-Added after the 2026-07-23 incident: the 03:30 run collided with a game left
-running overnight — denoise ground at 109 s/it (normal ~20), crashed after step
-1/35, and the leftover contention dragged the whole machine down for hours.
+3. Render each segment, 1 to 9 (`--draft` gives a quick 480p preview):
 
-- **Runs last (idle gate)** — added 2026-10-21 after the 07:00 run started next
-  to an RL training run and a 6-worker validation job (VRAM full, RAM into
-  compression). Before any GPU step `produce_daily.py` waits until the whole
-  machine is idle: free VRAM ≥ `GPU_NEED_MB` (14000 MiB), no other python process
-  holding ≥ `OTHER_GPU_MB` (256 MiB) of VRAM (read from the Windows
-  `GPU Process Memory` counter), available RAM ≥ `RAM_FREE_GB` (24), CPU over a
-  60 s sample < `CPU_BUSY_PCT` (30 %). It never starts inside `NO_START`
-  (10:40–13:00, lab-slack-watch's 12:30 meeting ASR). Busy → re-check every
-  `IDLE_CHECK_MIN` (15) minutes; no idle slot by `IDLE_DEADLINE` (19:40) → skip
-  the day: writes `<date> <topic> SKIPPED gpu busy` to `production.log`, the
-  reason to `data/last-failure-reason.txt`, and exits 2. The process sets itself
-  to idle CPU priority (children inherit it), and the `LofiShortsDaily` task runs
-  at priority 10 with a 16 h limit to cover the wait. Tests:
-  `python tests/test_idle_gate.py`.
-  The gate only decides when to start: a heavy job launched mid-run still
-  competes with it until the step watchdog below.
-- **Step watchdog** — every external step goes through `run()` with a hard
-  timeout: `STEP_TIMEOUT_MIN` (30 min) default, `A14B_TIMEOUT_MIN` (90 min) for
-  A14B, `GEN_TIMEOUT_MIN` (60 min) for Wan 5B; a normal full run is ~70 min
-  total. On timeout the whole process tree
-  is killed (`taskkill /F /T`) so nothing can hold RAM/VRAM indefinitely.
+   ```bash
+   cd s4/ep01/manim
+   python render.py 4
+   ```
 
-All knobs are constants at the top of `pipeline/produce_daily.py`.
+4. Assemble and write subtitles:
 
-## Re-running a skipped or failed day
+   ```bash
+   bash s4/ep01/assemble.sh
+   cd voice
+   .venv-voxcpm/Scripts/python.exe make_srt.py --timings ../s4/ep01/audio/timings.json --script ../s4/ep01/script.json --prefix ../s4/ep01/out/ep01
+   ```
 
-`produce_daily.py` is resumable: run
-`.venv\Scripts\python.exe pipeline\produce_daily.py` again the same day and it
-continues from whatever artifacts already exist in the day's folder. A partial
-folder can never upload: `upload_queue.py` only picks folders that have both
-`metadata.json` and the final mp4.
+Scene code never hard-codes seconds: each line waits for its cue from
+`timings.json`. Details are in `s4/ep01/manim/README.md`.
 
-## Weekly report
+## Source rules
 
-`LofiWeeklyReport` (Task Scheduler, Mondays 08:40) → `run_weekly_hidden.vbs` →
-`run_weekly.cmd` → `scripts/weekly_report.py` posts one Discord message (same
-webhook as the daily failure alerts) with four blocks: views and watch time of
-the last 7 days (Analytics API `reports.query`, window = today-7 .. yesterday),
-subscribers gained/lost, top 3 videos by views (titles via Data API
-`videos.list`), and the run-log success rate (today-7 .. today from
-`output/queue/scheduler.log`: scheduled runs, exitcode 0, produce OK, videos
-uploaded). On success it writes `data/last-success-weekly`; on failure
-`run_weekly.cmd` raises a `weekly` alert through `daily_status.py`. Output of
-the task: `output/queue/weekly.log`.
+- No 3Blue1Brown assets: no pi characters, music or scene code.
+- Figures and tables from papers are redrawn and carry a source tag with the page.
+  No screenshots.
+- Results shown on screen come from code written for this channel. The official
+  Instant-NGP code is under the NVIDIA Source Code License (non-commercial) and
+  is not used.
+- Every number on screen is computed or read from a result file at render time.
 
-**First time: authorize once by hand.** The token needs the
-`yt-analytics.readonly` and `youtube.readonly` scopes (both are listed in
-`pipeline/yt_auth.py`). If `secrets/token.json` was issued without them, the
-report exits 2 and tells you to re-run the consent:
+## License
 
-```
-.venv\Scripts\python.exe scripts\weekly_report.py --auth
-```
-
-(equivalent to `pipeline/yt_auth.py`; a browser opens, pick the channel
-account, then "Advanced" → continue, allow all scopes; token is rewritten to
-`secrets/token.json`).
-
-Dry run (prints the report and writes `data/weekly-report-<date>.md`, posts
-nothing):
-
-```
-.venv\Scripts\python.exe scripts\weekly_report.py --dry-run          # real Analytics data
-.venv\Scripts\python.exe scripts\weekly_report.py --dry-run --mock   # fixture views/subs, real run log
-```
-
-`--mock` is refused without `--dry-run`, so fixture data never reaches Discord.
-Register the task (after authorizing):
-`powershell -ExecutionPolicy Bypass -File scripts\register-weekly.ps1`.
+MIT, see `LICENSE`.

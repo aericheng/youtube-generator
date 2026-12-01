@@ -1,0 +1,158 @@
+{
+  "A": {
+    "raw_dir": "kokoro_af_heart",
+    "wer": 0.0,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method it compares against trained for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding.Sixteen grids, from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches thirty-nine point two decibels, and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time, we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  },
+  "B": {
+    "raw_dir": "kokoro_am_michael",
+    "wer": 0.0,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method it compares against trained for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding, sixteen grids from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches 39.2 decibels and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time, we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  },
+  "C": {
+    "raw_dir": "kokoro_bm_george",
+    "wer": 0.0,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method it compares against trained for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding, sixteen grids, from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches thirty-nine point two decibels and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  },
+  "D": {
+    "raw_dir": "vox_m2",
+    "wer": 0.0,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method it compares against trained for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding, sixteen grids from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches thirty-nine point two decibels and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time, we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  },
+  "E": {
+    "raw_dir": "vox_f",
+    "wer": 0.0,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method it compares against trained for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding, sixteen grids from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches 39.2 decibels and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time, we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  },
+  "F": {
+    "raw_dir": "cb_turbo",
+    "wer": 0.0085,
+    "terms": {
+      "2022": true,
+      "NVIDIA": true,
+      "two and a half minutes": true,
+      "36.9 hours": true,
+      "multiresolution hash encoding": true,
+      "sixteen grids": true,
+      "two to the eighteenth": true,
+      "39.2 decibels": true,
+      "crisp": true,
+      "3D": true,
+      "NeRF": true
+    },
+    "nerf_heard_as_nerve": false,
+    "hyp": [
+      "In 2022, a paper from Nvidia showed that a neural network can memorize a huge image in two and a half minutes.",
+      "The earlier method, it compares against train for 36.9 hours.",
+      "The trick is a multi-resolution hash encoding, sixteen grids, from coarse to fine, each stored in a table of fixed size.",
+      "On our own test image, a hash table with two to the eighteenth slots reaches thirty-nine point two decibels, and the small text is crisp.",
+      "But the highest score goes to the version with no hashing at all.",
+      "Next time, we take this table into 3D and see how Nerf rebuilds a scene from a handful of photos."
+    ]
+  }
+}

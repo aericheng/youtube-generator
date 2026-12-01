@@ -1,0 +1,86 @@
+{
+ "pairs": 1000000,
+ "sampling": "two independent uniform random pixel indices per pair (torch.Generator seed 0), identical pairs resampled; positions are pixel centres",
+ "definition_literal": "a level counts as 'shared' when the sorted 4 corner slot ids of point A equal those of point B (spec definition; includes the trivial case of both points lying in the same grid cell, which is not a hash collision)",
+ "definition_genuine": "same as literal, but levels where both points lie in the same cell are excluded (= a real collision of different integer vertices)",
+ "main_file": "pair_shared_levels.csv = xor_prime hash, literal definition",
+ "other_files": [
+  "pair_shared_levels_xor_prime_genuine.csv",
+  "pair_shared_levels_linear_literal.csv",
+  "pair_shared_levels_linear_genuine.csv"
+ ],
+ "stats": {
+  "xor_prime/literal/T10": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 994074,
+   "mean_shared_levels": 0.01107299979776144,
+   "max_shared_levels": 15
+  },
+  "xor_prime/genuine/T10": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 999404,
+   "mean_shared_levels": 0.0006169999833218753,
+   "max_shared_levels": 2
+  },
+  "xor_prime/literal/T14": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 994668,
+   "mean_shared_levels": 0.010456999763846397,
+   "max_shared_levels": 15
+  },
+  "xor_prime/genuine/T14": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 999999,
+   "mean_shared_levels": 9.999999974752427e-07,
+   "max_shared_levels": 1
+  },
+  "xor_prime/literal/T18": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 994669,
+   "mean_shared_levels": 0.01045599952340126,
+   "max_shared_levels": 15
+  },
+  "xor_prime/genuine/T18": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 1000000,
+   "mean_shared_levels": 0.0,
+   "max_shared_levels": 0
+  },
+  "linear/literal/T10": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 985126,
+   "mean_shared_levels": 0.020747000351548195,
+   "max_shared_levels": 15
+  },
+  "linear/genuine/T10": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 990333,
+   "mean_shared_levels": 0.01029099989682436,
+   "max_shared_levels": 4
+  },
+  "linear/literal/T14": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 994384,
+   "mean_shared_levels": 0.010750999674201012,
+   "max_shared_levels": 15
+  },
+  "linear/genuine/T14": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 999715,
+   "mean_shared_levels": 0.000295000005280599,
+   "max_shared_levels": 2
+  },
+  "linear/literal/T18": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 994669,
+   "mean_shared_levels": 0.01045599952340126,
+   "max_shared_levels": 15
+  },
+  "linear/genuine/T18": {
+   "pairs_all_16_levels": 0,
+   "pairs_zero_levels": 1000000,
+   "mean_shared_levels": 0.0,
+   "max_shared_levels": 0
+  }
+ }
+}

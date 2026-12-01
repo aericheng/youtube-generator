@@ -1,0 +1,10 @@
+[
+ {"id": "t01", "zh": "想像你要讓一個很小的神經網路，記住一張十億像素的照片。", "en": "Imagine making a very small neural network memorize a one-gigapixel photo."},
+ {"id": "t02", "zh": "Instant-NGP 的做法，是把座標先丟進好幾層不同解析度的格子。", "en": "Instant-NGP first feeds the coordinates into several grids of different resolutions."},
+ {"id": "t03", "zh": "每個格子的頂點，會用一個 hash function 對應到 hash table 裡的一筆特徵。", "en": "Each grid vertex is mapped by a hash function to one feature entry in a hash table."},
+ {"id": "t04", "zh": "不同的頂點可能撞到同一格，這叫做 hash collision。", "en": "Different vertices may land in the same slot. This is called a hash collision."},
+ {"id": "t05", "zh": "後面只需要接一個兩層、每層六十四個神經元的小 MLP。", "en": "After that, you only need a small MLP with two layers of sixty-four neurons each."},
+ {"id": "t06", "zh": "原本的 NeRF 要訓練好幾個小時，現在在一張 GPU 上只要幾秒到幾分鐘。", "en": "The original NeRF took hours to train. Now a single GPU needs only seconds to minutes."},
+ {"id": "t07", "zh": "這篇論文來自 NVIDIA，發表在 SIGGRAPH 二零二二。", "en": "This paper comes from NVIDIA and appeared at SIGGRAPH 2022."},
+ {"id": "t08", "zh": "PSNR 越高，代表重建出來的圖越接近原圖。", "en": "The higher the PSNR, the closer the reconstruction is to the original image."}
+]

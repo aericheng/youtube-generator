@@ -1,0 +1,458 @@
+[
+ {
+  "id": "s1_01",
+  "seg": 1,
+  "zh": "想像你要叫一個神經網路，把一張超大的全景照片整張背下來。",
+  "en": "Imagine asking a neural network to memorize an enormous panoramic photo."
+ },
+ {
+  "id": "s1_02",
+  "seg": 1,
+  "zh": "給它一個像素的座標，它要回答那個位置是什麼顏色。",
+  "en": "Give it a pixel coordinate, and it must answer with the color at that position."
+ },
+ {
+  "id": "s1_03",
+  "seg": 1,
+  "zh": "論文拿來比較的前一個方法，訓練了 36.9 個小時。",
+  "en": "The earlier method the paper compares against trained for 36.9 hours."
+ },
+ {
+  "id": "s1_04",
+  "seg": 1,
+  "zh": "Instant-NGP 達到同樣的畫質，只用了兩分半鐘。",
+  "en": "Instant-NGP reached the same quality in two and a half minutes.",
+  "say_en": "Instant Ngp reached the same quality in two and a half minutes."
+ },
+ {
+  "id": "s1_05",
+  "seg": 1,
+  "zh": "而且它用的神經網路很小：只有兩層隱藏層，每層 64 個神經元。",
+  "en": "And its neural network is tiny: just two hidden layers of 64 neurons each."
+ },
+ {
+  "id": "s1_06",
+  "seg": 1,
+  "zh": "秘密在網路的前面，多了一張表。這張表有個看起來像 bug 的設計：不同位置的資料會撞在同一格，作者卻刻意不處理。",
+  "en": "The secret is a table placed in front of the network. It has a design that looks like a bug: data from different positions collide in the same slot, and the authors deliberately leave it that way."
+ },
+ {
+  "id": "s1_07",
+  "seg": 1,
+  "zh": "這一集，我們來看這張表為什麼行得通。",
+  "en": "In this episode, we look at why that table works."
+ },
+ {
+  "id": "s2_01",
+  "seg": 2,
+  "zh": "先把問題講清楚。一張圖，其實就是一個函數：輸入座標 x、y，輸出紅、綠、藍三個數字。",
+  "en": "First, the problem. An image is really a function: coordinates x and y go in, three numbers for red, green and blue come out."
+ },
+ {
+  "id": "s2_02",
+  "seg": 2,
+  "zh": "我們要訓練一個 MLP，也就是最基本的全連接網路，去模仿這個函數。",
+  "en": "We want to train an MLP, the most basic fully connected network, to imitate that function."
+ },
+ {
+  "id": "s2_03",
+  "seg": 2,
+  "zh": "最直接的做法，是把座標原封不動丟進去。我們自己畫了一張測試圖來試，結果像這樣：大色塊對了，細節全糊了，小字整片消失。",
+  "en": "The most direct approach is to feed the raw coordinates in. We drew our own test image to try it. The result: large color regions are right, but all detail is blurred and the small text is gone.",
+  "src": "自製實驗 A none_8x256 重建圖"
+ },
+ {
+  "id": "s2_04",
+  "seg": 2,
+  "zh": "我們用 PSNR 來量它和原圖有多像，單位是 dB，數字越高越接近。這裡只有 17.4。",
+  "en": "We measure similarity to the original with PSNR, in dB; higher is closer. Here it is only 17.4.",
+  "src": "自製實驗 A/summary.csv none_8x256 final_psnr_mean=17.41"
+ },
+ {
+  "id": "s2_05",
+  "seg": 2,
+  "zh": "原因是，MLP 天生偏好平滑的函數。變化很快的細節，它學得非常慢。",
+  "en": "The reason is that an MLP naturally prefers smooth functions. Rapidly changing detail is very slow for it to learn."
+ },
+ {
+  "id": "s2_06",
+  "seg": 2,
+  "zh": "第一種解法叫 frequency encoding：先把座標換成一串頻率越來越高的 sin 和 cos，再交給網路。",
+  "en": "The first fix is called frequency encoding: turn the coordinates into a series of sines and cosines of increasing frequency before handing them to the network."
+ },
+ {
+  "id": "s2_07",
+  "seg": 2,
+  "zh": "細節出來了，PSNR 升到 32.6 左右。",
+  "en": "Detail appears, and PSNR rises to about 32.6.",
+  "src": "自製實驗 A/summary.csv freq_8x256 final_psnr_mean=32.55±0.63"
+ },
+ {
+  "id": "s2_08",
+  "seg": 2,
+  "zh": "但代價是網路要夠大，而且每訓練一步，整個網路的權重全部都要更新。",
+  "en": "But the network has to be large, and every training step updates every weight in it."
+ },
+ {
+  "id": "s2_09",
+  "seg": 2,
+  "zh": "能不能讓「記住細節」這件事，不要全部壓在網路身上？",
+  "en": "Could the job of remembering detail be taken off the network?"
+ },
+ {
+  "id": "s3_01",
+  "seg": 3,
+  "zh": "換個想法：在圖上鋪一張格子，每個格點存一小組可以學習的數字，叫做特徵向量。",
+  "en": "Here is another idea: lay a grid over the image, and at each grid vertex store a small set of learnable numbers, called a feature vector."
+ },
+ {
+  "id": "s3_02",
+  "seg": 3,
+  "zh": "要查某個位置的時候，找到它周圍的四個格點，離得越近權重越大，把四組數字混在一起。這叫雙線性內插。",
+  "en": "To query a position, find the four vertices around it and blend their four vectors, with closer vertices weighted more. This is bilinear interpolation."
+ },
+ {
+  "id": "s3_03",
+  "seg": 3,
+  "zh": "混出來的結果，再交給一個很小的 MLP 翻譯成顏色。",
+  "en": "The blended result goes to a very small MLP, which translates it into a color."
+ },
+ {
+  "id": "s3_04",
+  "seg": 3,
+  "zh": "這樣做有個很大的好處：每一筆訓練資料只會動到四個格點，其他的完全不用碰。",
+  "en": "This has a big advantage: each training sample touches only four vertices and leaves all the others alone."
+ },
+ {
+  "id": "s3_05",
+  "seg": 3,
+  "zh": "可是格子要切多細？太粗，細節存不下來；太細，格點的數量是平方成長，到了 3D 更是立方成長。",
+  "en": "But how fine should the grid be? Too coarse and detail cannot be stored; too fine and the number of vertices grows quadratically, or cubically in 3D."
+ },
+ {
+  "id": "s3_06",
+  "seg": 3,
+  "zh": "到了 3D 還有另一個問題：大部分格點落在空無一物的地方。論文舉的例子是，把空間切成 128 的三次方個格子，只有 2.57% 碰得到物體的表面。",
+  "en": "In 3D there is a further problem: most vertices sit in empty space. The paper's example: in a grid of 128 cubed cells, only 2.57% touch the visible surface."
+ },
+ {
+  "id": "s3_07",
+  "seg": 3,
+  "zh": "另一個觀察是，圖片在各種尺度都有結構：大的色塊、中等的形狀、很細的線條。",
+  "en": "Another observation: images have structure at every scale. Large color regions, medium shapes, very fine texture."
+ },
+ {
+  "id": "s3_08",
+  "seg": 3,
+  "zh": "所以就直接疊很多層格子，從粗到細。每一層各自內插，再把結果全部接成一條長向量。",
+  "en": "So stack many grids, from coarse to fine. Interpolate in each one separately, then concatenate all the results into one long vector."
+ },
+ {
+  "id": "s3_09",
+  "seg": 3,
+  "zh": "粗的層負責輪廓，細的層補上細節。",
+  "en": "Coarse levels carry the outline; fine levels add the detail."
+ },
+ {
+  "id": "s4_01",
+  "seg": 4,
+  "zh": "但問題還在：最細的那幾層，格點還是太多。",
+  "en": "But the problem remains: the finest levels still have far too many vertices."
+ },
+ {
+  "id": "s4_02",
+  "seg": 4,
+  "zh": "Instant-NGP 的做法很乾脆：不管哪一層，都只給一張固定大小的表，大小記作 T。",
+  "en": "Instant-NGP's answer is blunt: every level gets one table of a fixed size, written T."
+ },
+ {
+  "id": "s4_03",
+  "seg": 4,
+  "zh": "粗的層格點少，表放得下，就一個格點對一格。",
+  "en": "Coarse levels have few vertices, so the table has room: one vertex, one slot."
+ },
+ {
+  "id": "s4_04",
+  "seg": 4,
+  "zh": "細的層格點比表還多，怎麼辦？用一個 hash function，把格點的整數座標直接算成表裡的位置。",
+  "en": "Fine levels have more vertices than slots. What then? A hash function turns a vertex's integer coordinates directly into a position in the table."
+ },
+ {
+  "id": "s4_05",
+  "seg": 4,
+  "zh": "算法是這樣：第一維的座標保持不變，其他維各乘上一個很大的質數，互相做 XOR，最後除以 T 取餘數。",
+  "en": "It works like this: keep the first coordinate as is, multiply each of the others by a large prime, XOR them all together, and take the remainder modulo T."
+ },
+ {
+  "id": "s4_06",
+  "seg": 4,
+  "zh": "格點比格子多，就一定會有不同的格點被分到同一格。這就是 hash collision，雜湊碰撞。",
+  "en": "With more vertices than slots, different vertices must land in the same slot. That is a hash collision."
+ },
+ {
+  "id": "s4_07",
+  "seg": 4,
+  "zh": "用論文參數範圍裡最小的那組設定算一次：一共 16 層，每張表 2 的 14 次方格。在 2D 裡，前 9 層是一對一，後面 7 層會碰撞。",
+  "en": "Take the smallest settings in the paper's parameter range: 16 levels, 2 to the 14th slots per table. In 2D, the first 9 levels are one-to-one and the last 7 collide."
+ },
+ {
+  "id": "s4_08",
+  "seg": 4,
+  "zh": "每一層的解析度是等比例放大的，所以 16 層就夠從很粗一路蓋到很細。",
+  "en": "Resolution grows geometrically from level to level, so 16 levels are enough to span from very coarse to very fine."
+ },
+ {
+  "id": "s5_01",
+  "seg": 5,
+  "zh": "一般的 hash table 遇到碰撞，會想辦法把資料錯開。這篇論文什麼都不做。",
+  "en": "An ordinary hash table resolves collisions by moving data elsewhere. This paper does nothing at all."
+ },
+ {
+  "id": "s5_02",
+  "seg": 5,
+  "zh": "而且碰撞一點也不少。我們實際數過：在剛才那組設定下，最細的一層，平均每一格擠了 16 個格點。",
+  "en": "And collisions are far from rare. We counted: with the settings above, each slot of the finest level is shared by 16 vertices on average.",
+  "src": "自製實驗 C/collision_by_level.csv xor_prime log2T=14 level=15 mean_per_slot=16.06"
+ },
+ {
+  "id": "s5_03",
+  "seg": 5,
+  "zh": "不處理的好處是程式沒有分支、記憶體配置固定又可預測，在 GPU 上跑得快。可是資料撞成這樣，為什麼還能用？",
+  "en": "Not handling them means no branching and a fixed, predictable memory layout, which runs fast on a GPU. But with this many collisions, why does it still work?",
+  "src": "p.3 §2"
+ },
+ {
+  "id": "s5_04",
+  "seg": 5,
+  "zh": "第一個理由：粗的層根本不會撞，細的層撞的位置每一層都不一樣。兩個點要在每一層都撞在一起，機率非常低。",
+  "en": "Reason one: coarse levels never collide, and in fine levels the collisions fall in different places on each level. Two points colliding on every level at once is very unlikely.",
+  "src": "p.5 §3 Implicit hash collision resolution"
+ },
+ {
+  "id": "s5_05",
+  "seg": 5,
+  "zh": "我們隨機抽了一百萬對點來檢查，兩個點落在同一格的那一層不算。結果在某一層拿到完全相同四個位置的，只有 1 對；兩層以上都撞在一起的，一對也沒有。",
+  "en": "We checked a million random pairs of points, not counting any level where the two points fall in the same cell. Only 1 pair received exactly the same four slots on some level, and no pair did so on two or more levels.",
+  "src": "自製實驗 C/pair_shared_levels_xor_prime_genuine.csv，log2T=14；定義見 C2_meta.json definition_genuine"
+ },
+ {
+  "id": "s5_06",
+  "seg": 5,
+  "zh": "第二個理由：撞在同一格的格點，更新的時候梯度會被平均。論文用 3D 場景解釋：物體表面的點梯度大，空無一物的地方梯度小，所以那一格最後會偏向表面。",
+  "en": "Reason two: gradients from vertices sharing a slot are averaged during training. The paper explains with a 3D scene: points on a surface have large gradients, points in empty space have small ones, so the slot ends up serving the surface.",
+  "src": "p.5 §3"
+ },
+ {
+  "id": "s5_07",
+  "seg": 5,
+  "zh": "第三個理由：後面的 MLP 會幫忙把混在一起的資訊分開。論文在 3D 重建的實驗裡，試過把它換成單一的線性層，畫質就明顯變差。",
+  "en": "Reason three: the MLP that follows helps untangle the mixed information. In its 3D reconstruction experiments, the paper tried replacing it with a single linear layer, and quality dropped noticeably.",
+  "src": "p.10 §5.4；p.9 Fig. 11（NeRF 消融）"
+ },
+ {
+  "id": "s5_08",
+  "seg": 5,
+  "zh": "不過，一張圖片沒有「空的地方」，每個像素都一樣重要。第二個理由在圖片上還成立嗎？我們自己做了實驗。",
+  "en": "But an image has no empty space; every pixel matters equally. Does reason two still hold for images? We ran our own experiment."
+ },
+ {
+  "id": "s5_09",
+  "seg": 5,
+  "zh": "我們把測試圖左半邊的權重調到百分之一，假裝它不重要。在碰撞很多的小表上，右半邊的 PSNR 多了超過 8 dB。",
+  "en": "We scaled the loss weight of the left half of the test image down to one percent, pretending it does not matter. With a small, collision-heavy table, PSNR on the right half rose by more than 8 dB.",
+  "src": "自製實驗 C/weighted_psnr.csv T=2^12：38.61 vs 30.23，+8.39 dB（逐 seed +8.43／+8.37／+8.37）"
+ },
+ {
+  "id": "s5_10",
+  "seg": 5,
+  "zh": "同樣的權重，用在沒有碰撞的大表上，增加的少很多：平均 1.6 dB，而且每次實驗差很多。所以這個機制是真的，但前提是樣本的重要性有差別。每個像素都一樣重要的時候，碰撞就只是單純的損失。",
+  "en": "The same weighting on a large, collision-free table adds far less: 1.6 dB on average, and it varies a lot from run to run. So the mechanism is real, but only when samples differ in importance. When every pixel matters equally, a collision is simply a loss.",
+  "src": "自製實驗 C/weighted_psnr_control_T20_dense.csv：+1.61 dB（逐 seed +3.96／+0.80／+0.08）；小表 +8.39"
+ },
+ {
+  "id": "s6_01",
+  "seg": 6,
+  "zh": "現在把整條流程寫成式子。",
+  "en": "Now let us write the whole pipeline as formulas."
+ },
+ {
+  "id": "s6_02",
+  "seg": 6,
+  "zh": "第一步，決定每一層的解析度：從最粗的開始，每一層乘上固定的倍數 b。",
+  "en": "Step one, choose each level's resolution: start from the coarsest and multiply by a fixed factor b at every level."
+ },
+ {
+  "id": "s6_03",
+  "seg": 6,
+  "zh": "第二步，把座標乘上這一層的解析度，往下、往上取整，就得到周圍的格點。",
+  "en": "Step two, scale the coordinate by this level's resolution, then round down and up to get the surrounding vertices."
+ },
+ {
+  "id": "s6_04",
+  "seg": 6,
+  "zh": "第三步，格點座標經過 hash function，變成表裡的位置，查出特徵。",
+  "en": "Step three, pass the vertex coordinates through the hash function to get a table position, and look up the feature."
+ },
+ {
+  "id": "s6_05",
+  "seg": 6,
+  "zh": "第四步，用座標的小數部分當權重，做內插。",
+  "en": "Step four, interpolate, using the fractional part of the coordinate as the weight."
+ },
+ {
+  "id": "s6_06",
+  "seg": 6,
+  "zh": "最後，16 層、每層 2 個數字接起來，一共 32 個數字，送進 MLP。",
+  "en": "Finally, 16 levels with 2 numbers each are concatenated into 32 numbers and sent to the MLP."
+ },
+ {
+  "id": "s6_07",
+  "seg": 6,
+  "zh": "整個方法的超參數就這麼一張表。論文說，需要依任務調整的只有兩個：表的大小 T，和最細那一層的解析度。",
+  "en": "These are all the hyperparameters. The paper says only two need tuning per task: the table size T and the resolution of the finest level."
+ },
+ {
+  "id": "s7_01",
+  "seg": 7,
+  "zh": "先看我們自己的實驗。同一張測試圖，每種方法都訓練一萬步。",
+  "en": "First, our own experiment. The same test image, ten thousand training steps for every method.",
+  "src": "自製實驗 A/meta.json steps=10000"
+ },
+ {
+  "id": "s7_02",
+  "seg": 7,
+  "zh": "不編碼，17.4 dB。frequency encoding 大約 32.6，而且每一步花的時間大約是 hash 版的三倍。",
+  "en": "No encoding: 17.4 dB. Frequency encoding: about 32.6, and each step takes roughly three times as long as the hash version.",
+  "src": "自製實驗 A/summary.csv：none_8x256 17.41；freq 32.55±0.63（32.68／31.87／33.11）；ms/step freq ÷ hash_T14 = 3.45×、÷ hash_T18 = 2.79×"
+ },
+ {
+  "id": "s7_03",
+  "seg": 7,
+  "zh": "hash 表取 2 的 18 次方格，40.1 dB，小字清清楚楚。",
+  "en": "A hash table with 2 to the 18th slots: 40.1 dB, and the small text is crisp.",
+  "src": "自製實驗 A/summary.csv hash_T18 40.10±0.25"
+ },
+ {
+  "id": "s7_04",
+  "seg": 7,
+  "zh": "不過有個結果要老實講：在這張圖上，完全不用 hash、每一層都存完整格子的版本至少一樣好，平均 40.7 dB。兩者的差距，比它自己重複實驗之間的起伏還小。",
+  "en": "But one result should be stated plainly: on this image, the version with no hashing at all, storing a full grid at every level, does at least as well: 40.7 dB on average. The gap is smaller than the variation between its own repeated runs.",
+  "src": "自製實驗 A/summary.csv dense_multi 40.74±1.01（39.59／41.42／41.23）vs hash_T18 40.10±0.25；差 0.65 dB < dense_multi std；dense 在 3 個 seed 中贏 2 個"
+ },
+ {
+  "id": "s7_05",
+  "seg": 7,
+  "zh": "原因很簡單：這張圖只有 1024 乘 1024，完整的格子本來就放得下。我們的解讀是，hash 的價值在格子放不下的時候才出現。",
+  "en": "The reason is simple: the image is only 1024 by 1024 pixels, so the full grids fit anyway. Our reading is that hashing pays off only when the grids do not fit.",
+  "src": "本頻道的解讀；dense_multi enc_params=1,423,328"
+ },
+ {
+  "id": "s7_06",
+  "seg": 7,
+  "zh": "把表降到 2 的 14 次方格，參數只剩五分之一，PSNR 還有 32.7。再往下降，畫質就掉得很快。",
+  "en": "Shrink the table to 2 to the 14th slots and only a fifth of the parameters remain, yet PSNR is still 32.7. Shrink it further and quality falls quickly.",
+  "src": "自製實驗 A：hash_T14 32.73，enc_params 285,310 / 1,423,328 = 20.0%；B/sweep.csv T12 25.48、T10 21.15、T8 19.13"
+ },
+ {
+  "id": "s7_07",
+  "seg": 7,
+  "zh": "再看論文自己的結果。這張表不只用在圖片。",
+  "en": "Now the paper's own results. The table is not only for images."
+ },
+ {
+  "id": "s7_08",
+  "seg": 7,
+  "zh": "最有名的應用是 NeRF：從照片重建 3D 場景的方法。原始的版本要訓練好幾個小時，平均 PSNR 是 31.0。",
+  "en": "The best-known application is NeRF, a method that reconstructs 3D scenes from photos. The original version trains for hours and reports an average PSNR of 31.0.",
+  "src": "p.10 Table 2 avg：NeRF 31.005（~hours）"
+ },
+ {
+  "id": "s7_09",
+  "seg": 7,
+  "zh": "Instant-NGP 訓練 15 秒就到 31.4，5 分鐘到 33.2。",
+  "en": "Instant-NGP reaches 31.4 after 15 seconds of training, and 33.2 after 5 minutes.",
+  "src": "p.10 Table 2 avg：Hash 15 s 31.407、5 min 33.176",
+  "say_en": "Instant Ngp reaches 31.4 after 15 seconds of training, and 33.2 after 5 minutes."
+ },
+ {
+  "id": "s7_10",
+  "seg": 7,
+  "zh": "論文還做了一個對照：同一套程式，把 hash encoding 換回 frequency encoding，MLP 也跟著放大，訓練 5 分鐘只有 30.1。",
+  "en": "The paper also runs a control: the same implementation with the hash encoding swapped back to frequency encoding and the MLP enlarged to match reaches only 30.1 after 5 minutes.",
+  "src": "p.10 Table 2：Frequency 5 min 30.056；caption MLP correspondingly enlarged"
+ },
+ {
+  "id": "s7_11",
+  "seg": 7,
+  "zh": "也就是說，快不只是因為程式寫得好。關鍵是 hash encoding 配上小 MLP 這個組合。",
+  "en": "In other words, the speed is not only good engineering. The key is the combination of the hash encoding with a small MLP.",
+  "src": "p.10 §5.4"
+ },
+ {
+  "id": "s8_01",
+  "seg": 8,
+  "zh": "最後講限制。",
+  "en": "Finally, the limitations."
+ },
+ {
+  "id": "s8_02",
+  "seg": 8,
+  "zh": "第一，碰撞是有代價的。在我們的測試圖上，表太小的時候小字會糊成一片；表大一點，字讀得出來，卻帶著一粒一粒的雜點。",
+  "en": "First, collisions have a cost. On our test image, a table that is too small smears the small text; a somewhat larger one keeps the text readable but leaves grainy speckles.",
+  "src": "自製實驗 B/recon T8、T10、T12、T14 放大框"
+ },
+ {
+  "id": "s8_03",
+  "seg": 8,
+  "zh": "論文也提到，這種顆粒感在 3D 形狀上最明顯，延長訓練時間也沒有消失。",
+  "en": "The paper also notes that this graininess is most visible on 3D shapes, and did not disappear with longer training.",
+  "src": "p.11 §6 most visible on the learned SDF；p.9 §5.2 does not disappear with longer training"
+ },
+ {
+  "id": "s8_04",
+  "seg": 8,
+  "zh": "第二，MLP 很小。在 3D 重建的實驗裡，遇到反光很複雜的場景，它輸給另外兩個方法；作者認為原因是 MLP 太小。",
+  "en": "Second, the MLP is small. In the 3D reconstruction experiments, on a scene with complex reflections it loses to two other methods, and the authors attribute this to the much smaller MLP.",
+  "src": "p.10 §5.4：Materials 場景 mip-NeRF 與 NSVF outperform；we attribute this to the much smaller MLP"
+ },
+ {
+  "id": "s8_05",
+  "seg": 8,
+  "zh": "第三，速度和硬體綁在一起。論文觀察到，在他們的顯示卡上，表超過一定大小之後會明顯變慢，並把原因歸給快取裝不下。",
+  "en": "Third, speed is tied to hardware. The paper observes that on their GPU, performance drops clearly once the table passes a certain size, and attributes this to the table no longer fitting in the cache.",
+  "src": "p.6 §4：RTX 3090、6 MB L2 cache、T > 2^19；p.5 Fig. 4"
+ },
+ {
+  "id": "s8_06",
+  "seg": 8,
+  "zh": "還有一件事。論文的圖上寫 hash 版本快了「8 倍以上」，可是用同一張圖上的時間自己算：12 分 45 秒除以 1 分 48 秒，大約是 7.1 倍。",
+  "en": "One more thing. A figure in the paper says the hash version is \"over 8× faster\", but dividing the times printed in that same figure, 12:45 by 1:48, gives about 7.1×.",
+  "src": "p.3 Fig. 2 caption；(b) 12:45、(e) 1:48",
+  "say_en": "One more thing. A figure in the paper says the hash version is \"over 8× faster\", but dividing the times printed in that same figure, 12:45 by 1:48, gives about seven point one times."
+ },
+ {
+  "id": "s8_07",
+  "seg": 8,
+  "zh": "結論沒有變，但讀論文的時候，值得回頭看原始數字。",
+  "en": "The conclusion stands, but when reading a paper it is worth going back to the raw numbers."
+ },
+ {
+  "id": "s8_08",
+  "seg": 8,
+  "zh": "這些「幾秒、幾分鐘」的數字也有前提：那是高度最佳化的 GPU 程式。論文自己提到，它比沒有最佳化的 Python 實作快十倍左右。",
+  "en": "These \"seconds and minutes\" figures also come with a condition: that is heavily optimized GPU code. The paper itself notes speed-ups on the order of ten times over a naive Python implementation.",
+  "src": "p.6 footnote 1：speed-ups on the order of 10× over naïve Python implementation"
+ },
+ {
+  "id": "s9_01",
+  "seg": 9,
+  "zh": "總結一下：讓一張固定大小、允許碰撞的表去記細節，小小的 MLP 只負責解讀。多層解析度，讓碰撞不會同時發生在每一層。",
+  "en": "To sum up: a fixed-size table that tolerates collisions remembers the detail, and a tiny MLP only interprets it. Multiple resolutions keep collisions from happening on every level at once."
+ },
+ {
+  "id": "s9_02",
+  "seg": 9,
+  "zh": "下一集，我們把這張表搬進 3D，看它怎麼從幾張照片重建出一個場景。",
+  "en": "Next time, we take this table into 3D and see how it rebuilds a scene from a handful of photos."
+ }
+]

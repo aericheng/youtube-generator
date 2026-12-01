@@ -1,0 +1,443 @@
+[
+ [
+  "NGP",
+  "Instant-NGP",
+  1000,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant-NGP",
+  1001,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant-NGP",
+  1002,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant N G P",
+  1000,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant N G P",
+  1001,
+  true,
+  "接下來我們來看 instant ngp這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant N G P",
+  1002,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant-N G P",
+  1000,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant-N G P",
+  1001,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NGP",
+  "Instant-N G P",
+  1002,
+  true,
+  "接下來我們來看 instant ngp 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "NeRF",
+  1000,
+  false,
+  "接下來我們來看 erf 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "NeRF",
+  1001,
+  false,
+  "接下來我們來看 nrf 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "NeRF",
+  1002,
+  false,
+  "接下來我們來看 nrf 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "N e R F",
+  1000,
+  true,
+  "接下來我們來看 nerf 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "N e R F",
+  1001,
+  false,
+  "接下來我們來看 n, 1, 2, f這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "N e R F",
+  1002,
+  true,
+  "接下來我們來看 nerf 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "Nerf",
+  1000,
+  false,
+  "接下來我們來看 nerve 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "Nerf",
+  1001,
+  false,
+  "接下來我們來看 nerve這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "Nerf",
+  1002,
+  false,
+  "接下來我們來看 nerve這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "奈 R F",
+  1000,
+  null,
+  "接下來我們來看 9RF 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "奈 R F",
+  1001,
+  null,
+  "接下來我們來看 9RF 這個東西它很重要"
+ ],
+ [
+  "NeRF",
+  "奈 R F",
+  1002,
+  null,
+  "接下來我們來看 night rf 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "MLP",
+  1000,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "MLP",
+  1001,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "MLP",
+  1002,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "M L P",
+  1000,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "M L P",
+  1001,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "MLP",
+  "M L P",
+  1002,
+  true,
+  "接下來我們來看 mlp 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash",
+  1000,
+  true,
+  "接下來我們來看 hash 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash",
+  1001,
+  true,
+  "接下來我們來看 hash 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash",
+  1002,
+  true,
+  "接下來我們來看 hash這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash function",
+  1000,
+  true,
+  "接下來我們來看 hash function 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash function",
+  1001,
+  true,
+  "接下來我們來看 hash function這個東西它很重要"
+ ],
+ [
+  "hash",
+  "hash function",
+  1002,
+  true,
+  "接下來我們來看 hash function這個東西它很重要"
+ ],
+ [
+  "hash",
+  "哈希",
+  1000,
+  null,
+  "接下來我們來看 hashi 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "哈希",
+  1001,
+  null,
+  "接下來我們來看 hashi 這個東西它很重要"
+ ],
+ [
+  "hash",
+  "哈希",
+  1002,
+  null,
+  "接下來我們來看 hashi 這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIGGRAPH",
+  1000,
+  false,
+  "接下來我們來看 sigraph 這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIGGRAPH",
+  1001,
+  false,
+  "接下來我們來看 seagraph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIGGRAPH",
+  1002,
+  true,
+  "接下來我們來看 sig graph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sig graph",
+  1000,
+  true,
+  "接下來我們來看 sig graph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sig graph",
+  1001,
+  false,
+  "接下來我們來看 seagraph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sig graph",
+  1002,
+  true,
+  "接下來我們來看 sig graph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIG Graph",
+  1000,
+  true,
+  "接下來我們來看 is ig graph 這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIG Graph",
+  1001,
+  false,
+  "接下來我們來看 sake graph 這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "SIG Graph",
+  1002,
+  false,
+  "接下來我們來看 segigraph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sigh graph",
+  1000,
+  null,
+  "接下來我們來看 side graph這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sigh graph",
+  1001,
+  null,
+  "接下來我們來看 side graph 這個東西它很重要"
+ ],
+ [
+  "SIGGRAPH",
+  "Sigh graph",
+  1002,
+  null,
+  "接下來我們來看 side graph這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "PSNR",
+  1000,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "PSNR",
+  1001,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "PSNR",
+  1002,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "P S N R",
+  1000,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "P S N R",
+  1001,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "PSNR",
+  "P S N R",
+  1002,
+  true,
+  "接下來我們來看 PSNR 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "NVIDIA",
+  1000,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "NVIDIA",
+  1001,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "NVIDIA",
+  1002,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "Nvidia",
+  1000,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "Nvidia",
+  1001,
+  true,
+  "接下來我們來看 Nvidia這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "Nvidia",
+  1002,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "N Vidia",
+  1000,
+  true,
+  "接下來我們來看 nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "N Vidia",
+  1001,
+  true,
+  "接下來我們來看 Nvidia 這個東西它很重要"
+ ],
+ [
+  "NVIDIA",
+  "N Vidia",
+  1002,
+  true,
+  "接下來我們來看 nvidia這個東西它很重要"
+ ]
+]

@@ -1,0 +1,230 @@
+=== run_all start 2026-11-24 21:18:40 image=C:\Users\user\Desktop\dev\videos\cs-explainer-pilot\s4\ep01\exp\input\poster.png steps=10000 batch=2^16 seeds=[0, 1, 2] seeds_bc=[0, 1, 2]
+  [run] none_2x64 seed=0 lr=0.01 -> 15.603 dB, 1.02 ms/step
+  [run] none_2x64 seed=0 lr=0.001 -> 14.841 dB, 1.02 ms/step
+  [run] none_2x64 seed=0 lr=0.0001 -> 13.007 dB, 0.98 ms/step
+  [run] none_8x256 seed=0 lr=0.01 -> 16.734 dB, 11.65 ms/step
+  [run] none_8x256 seed=0 lr=0.001 -> 16.843 dB, 11.79 ms/step
+  [run] none_8x256 seed=0 lr=0.0001 -> 16.159 dB, 11.83 ms/step
+  [run] freq_8x256 seed=0 lr=0.01 -> 9.913 dB, 11.70 ms/step
+  [run] freq_8x256 seed=0 lr=0.001 -> 23.295 dB, 11.91 ms/step
+  [run] freq_8x256 seed=0 lr=0.0001 -> 20.140 dB, 11.98 ms/step
+  [run] dense_single seed=0 lr=0.01 -> 32.019 dB, 2.23 ms/step
+  [run] dense_single seed=0 lr=0.001 -> 22.050 dB, 2.05 ms/step
+  [run] dense_single seed=0 lr=0.0001 -> 20.493 dB, 2.03 ms/step
+  [run] dense_multi seed=0 lr=0.01 -> 35.541 dB, 3.83 ms/step
+  [run] dense_multi seed=0 lr=0.001 -> 28.063 dB, 3.78 ms/step
+  [run] dense_multi seed=0 lr=0.0001 -> 21.393 dB, 3.78 ms/step
+lr search chosen: {'none_2x64': 0.01, 'none_8x256': 0.001, 'freq_8x256': 0.001, 'dense_single': 0.01, 'dense_multi': 0.01}
+stage lrsearch took 197.5 s
+  [run] none_2x64 seed=0 lr=0.01 -> 15.704 dB, 1.16 ms/step
+  [run] none_2x64 seed=1 lr=0.01 -> 15.954 dB, 0.96 ms/step
+  [run] none_2x64 seed=2 lr=0.01 -> 16.019 dB, 0.95 ms/step
+  [run] none_8x256 seed=0 lr=0.001 -> 17.572 dB, 11.80 ms/step
+  [run] none_8x256 seed=1 lr=0.001 -> 17.600 dB, 11.83 ms/step
+  [run] none_8x256 seed=2 lr=0.001 -> 17.514 dB, 11.82 ms/step
+  [run] freq_8x256 seed=0 lr=0.001 -> 27.373 dB, 11.94 ms/step
+  [run] freq_8x256 seed=1 lr=0.001 -> 33.435 dB, 11.97 ms/step
+  [run] freq_8x256 seed=2 lr=0.001 -> 33.596 dB, 11.97 ms/step
+  [run] dense_single seed=0 lr=0.01 -> 36.755 dB, 1.76 ms/step
+  [run] dense_single seed=1 lr=0.01 -> 36.701 dB, 1.76 ms/step
+  [run] dense_single seed=2 lr=0.01 -> 36.573 dB, 1.72 ms/step
+  [run] dense_multi seed=0 lr=0.01 -> 40.422 dB, 3.78 ms/step
+  [run] dense_multi seed=1 lr=0.01 -> 41.050 dB, 3.78 ms/step
+  [run] dense_multi seed=2 lr=0.01 -> 40.098 dB, 3.79 ms/step
+  [run] hash_T14 seed=0 lr=0.01 -> 32.874 dB, 3.45 ms/step
+  [run] hash_T14 seed=1 lr=0.01 -> 32.454 dB, 3.43 ms/step
+  [run] hash_T14 seed=2 lr=0.01 -> 32.967 dB, 3.44 ms/step
+  [run] hash_T18 seed=0 lr=0.01 -> 39.992 dB, 4.28 ms/step
+  [run] hash_T18 seed=1 lr=0.01 -> 38.110 dB, 4.28 ms/step
+  [run] hash_T18 seed=2 lr=0.01 -> 39.585 dB, 4.30 ms/step
+A done
+stage A took 1231.5 s
+  [run] hash_T8 seed=0 lr=0.01 -> 19.262 dB, 3.23 ms/step
+  [run] hash_T8 seed=1 lr=0.01 -> 19.249 dB, 3.18 ms/step
+  [run] hash_T8 seed=2 lr=0.01 -> 19.241 dB, 3.20 ms/step
+  [run] hash_T10 seed=0 lr=0.01 -> 21.121 dB, 3.23 ms/step
+  [run] hash_T10 seed=1 lr=0.01 -> 20.922 dB, 3.25 ms/step
+  [run] hash_T10 seed=2 lr=0.01 -> 20.983 dB, 3.22 ms/step
+  [run] hash_T12 seed=0 lr=0.01 -> 25.808 dB, 3.29 ms/step
+  [run] hash_T12 seed=1 lr=0.01 -> 25.403 dB, 3.32 ms/step
+  [run] hash_T12 seed=2 lr=0.01 -> 25.785 dB, 3.34 ms/step
+  [cache] hash_T14 seed=0 -> 32.874 dB
+  [cache] hash_T14 seed=1 -> 32.454 dB
+  [cache] hash_T14 seed=2 -> 32.967 dB
+  [run] hash_T16 seed=0 lr=0.01 -> 38.722 dB, 3.81 ms/step
+  [run] hash_T16 seed=1 lr=0.01 -> 38.139 dB, 3.78 ms/step
+  [run] hash_T16 seed=2 lr=0.01 -> 37.512 dB, 3.76 ms/step
+  [cache] hash_T18 seed=0 -> 39.992 dB
+  [cache] hash_T18 seed=1 -> 38.110 dB
+  [cache] hash_T18 seed=2 -> 39.585 dB
+  [run] hash_T20 seed=0 lr=0.01 -> 40.422 dB, 4.21 ms/step
+  [run] hash_T20 seed=1 lr=0.01 -> 41.050 dB, 4.21 ms/step
+  [run] hash_T20 seed=2 lr=0.01 -> 40.098 dB, 4.21 ms/step
+B done
+stage B took 584.4 s
+C1 done
+stage C1 took 0.1 s
+C2 done
+stage C2 took 0.5 s
+  [run] C3_hash_T12_uniform seed=0 lr=0.01 -> 25.808 dB, 4.32 ms/step
+  [run] C3_hash_T12_uniform seed=1 lr=0.01 -> 25.403 dB, 4.32 ms/step
+  [run] C3_hash_T12_uniform seed=2 lr=0.01 -> 25.785 dB, 4.30 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=0 lr=0.01 -> 20.829 dB, 4.36 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=1 lr=0.01 -> 20.812 dB, 4.35 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=2 lr=0.01 -> 20.913 dB, 4.37 ms/step
+C3 done
+stage C3 took 281.3 s
+levels done
+stage levels took 1.3 s
+=== run_all total 2296.6 s
+  [run] hash_T14 seed=0 lr=0.01 -> 23.900 dB, 3.53 ms/step
+  [run] hash_T14 seed=0 lr=0.01 -> 23.900 dB, 3.40 ms/step
+  [cache] C3_hash_T12_uniform seed=0
+  [cache] C3_hash_T12_uniform seed=1
+  [cache] C3_hash_T12_uniform seed=2
+  [cache] C3_hash_T12_left_half_w0.01 seed=0
+  [cache] C3_hash_T12_left_half_w0.01 seed=1
+  [cache] C3_hash_T12_left_half_w0.01 seed=2
+  [run] C3ctrl_dense_T20_uniform seed=0 lr=0.01 -> 40.422 dB, 4.26 ms/step
+  [run] C3ctrl_dense_T20_uniform seed=1 lr=0.01 -> 41.050 dB, 4.28 ms/step
+  [run] C3ctrl_dense_T20_uniform seed=2 lr=0.01 -> 40.098 dB, 4.26 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=0 lr=0.01 -> 36.741 dB, 4.32 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=1 lr=0.01 -> 36.989 dB, 4.28 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=2 lr=0.01 -> 35.896 dB, 4.25 ms/step
+C3 done
+stage C3 took 279.4 s
+=== run_all start 2026-11-26 17:49:37 image=C:\Users\user\Desktop\dev\videos\cs-explainer-pilot\s4\ep01\exp\input\poster.png steps=10000 batch=2^16 seeds=[0, 1, 2] seeds_bc=[0, 1, 2]
+  [run] none_2x64 seed=0 lr=0.01 -> 15.339 dB, 2.25 ms/step
+  [run] none_2x64 seed=0 lr=0.001 -> 14.803 dB, 2.40 ms/step
+  [run] none_2x64 seed=0 lr=0.0001 -> 12.861 dB, 2.21 ms/step
+  [run] none_8x256 seed=0 lr=0.01 -> 16.674 dB, 20.58 ms/step
+  [run] none_8x256 seed=0 lr=0.001 -> 16.559 dB, 19.97 ms/step
+  [run] none_8x256 seed=0 lr=0.0001 -> 15.905 dB, 13.60 ms/step
+  [run] freq_8x256 seed=0 lr=0.01 -> 20.220 dB, 12.03 ms/step
+  [run] freq_8x256 seed=0 lr=0.001 -> 23.280 dB, 12.24 ms/step
+  [run] freq_8x256 seed=0 lr=0.0001 -> 20.128 dB, 12.28 ms/step
+  [run] dense_single seed=0 lr=0.01 -> 32.198 dB, 3.48 ms/step
+  [run] dense_single seed=0 lr=0.001 -> 22.068 dB, 3.73 ms/step
+  [run] dense_single seed=0 lr=0.0001 -> 20.468 dB, 4.05 ms/step
+  [run] dense_multi seed=0 lr=0.01 -> 35.381 dB, 5.35 ms/step
+  [run] dense_multi seed=0 lr=0.001 -> 28.214 dB, 5.56 ms/step
+  [run] dense_multi seed=0 lr=0.0001 -> 21.446 dB, 5.16 ms/step
+lr search chosen: {'none_2x64': 0.01, 'none_8x256': 0.01, 'freq_8x256': 0.001, 'dense_single': 0.01, 'dense_multi': 0.01}
+stage lrsearch took 272.3 s
+  [run] none_2x64 seed=0 lr=0.01 -> 15.679 dB, 2.39 ms/step
+  [run] none_2x64 seed=1 lr=0.01 -> 15.642 dB, 2.32 ms/step
+  [run] none_2x64 seed=2 lr=0.01 -> 15.549 dB, 2.27 ms/step
+  [run] none_8x256 seed=0 lr=0.01 -> 17.521 dB, 16.06 ms/step
+  [run] none_8x256 seed=1 lr=0.01 -> 17.239 dB, 14.40 ms/step
+  [run] none_8x256 seed=2 lr=0.01 -> 17.459 dB, 16.48 ms/step
+  [run] freq_8x256 seed=0 lr=0.001 -> 32.679 dB, 16.13 ms/step
+  [run] freq_8x256 seed=1 lr=0.001 -> 31.865 dB, 14.31 ms/step
+  [run] freq_8x256 seed=2 lr=0.001 -> 33.113 dB, 12.92 ms/step
+  [run] dense_single seed=0 lr=0.01 -> 35.543 dB, 3.09 ms/step
+  [run] dense_single seed=1 lr=0.01 -> 38.102 dB, 2.81 ms/step
+  [run] dense_single seed=2 lr=0.01 -> 37.137 dB, 2.89 ms/step
+  [run] dense_multi seed=0 lr=0.01 -> 39.585 dB, 3.86 ms/step
+  [run] dense_multi seed=1 lr=0.01 -> 41.416 dB, 3.87 ms/step
+  [run] dense_multi seed=2 lr=0.01 -> 41.229 dB, 3.89 ms/step
+  [run] hash_T14 seed=0 lr=0.01 -> 33.162 dB, 4.15 ms/step
+  [run] hash_T14 seed=1 lr=0.01 -> 32.331 dB, 3.63 ms/step
+  [run] hash_T14 seed=2 lr=0.01 -> 32.710 dB, 4.00 ms/step
+  [run] hash_T18 seed=0 lr=0.01 -> 40.265 dB, 6.61 ms/step
+  [run] hash_T18 seed=1 lr=0.01 -> 40.217 dB, 7.54 ms/step
+  [run] hash_T18 seed=2 lr=0.01 -> 39.813 dB, 4.52 ms/step
+A done
+stage A took 1601.4 s
+  [run] hash_T8 seed=0 lr=0.01 -> 19.066 dB, 3.49 ms/step
+  [run] hash_T8 seed=1 lr=0.01 -> 19.211 dB, 3.62 ms/step
+  [run] hash_T8 seed=2 lr=0.01 -> 19.120 dB, 4.95 ms/step
+  [run] hash_T10 seed=0 lr=0.01 -> 21.398 dB, 5.99 ms/step
+  [run] hash_T10 seed=1 lr=0.01 -> 21.027 dB, 4.14 ms/step
+  [run] hash_T10 seed=2 lr=0.01 -> 21.019 dB, 3.61 ms/step
+  [run] hash_T12 seed=0 lr=0.01 -> 25.661 dB, 3.41 ms/step
+  [run] hash_T12 seed=1 lr=0.01 -> 25.366 dB, 3.44 ms/step
+  [run] hash_T12 seed=2 lr=0.01 -> 25.416 dB, 5.64 ms/step
+  [cache] hash_T14 seed=0 -> 33.162 dB
+  [cache] hash_T14 seed=1 -> 32.331 dB
+  [cache] hash_T14 seed=2 -> 32.710 dB
+  [run] hash_T16 seed=0 lr=0.01 -> 37.946 dB, 7.00 ms/step
+  [run] hash_T16 seed=1 lr=0.01 -> 38.877 dB, 3.83 ms/step
+  [run] hash_T16 seed=2 lr=0.01 -> 37.650 dB, 3.78 ms/step
+  [cache] hash_T18 seed=0 -> 40.265 dB
+  [cache] hash_T18 seed=1 -> 40.217 dB
+  [cache] hash_T18 seed=2 -> 39.813 dB
+  [run] hash_T20 seed=0 lr=0.01 -> 39.585 dB, 4.28 ms/step
+  [run] hash_T20 seed=1 lr=0.01 -> 41.416 dB, 4.29 ms/step
+  [run] hash_T20 seed=2 lr=0.01 -> 41.229 dB, 4.29 ms/step
+B done
+stage B took 721.4 s
+C1 done
+stage C1 took 0.2 s
+C2 done
+stage C2 took 0.6 s
+  [run] C3_hash_T12_uniform seed=0 lr=0.01 -> 25.661 dB, 5.20 ms/step
+  [run] C3_hash_T12_uniform seed=1 lr=0.01 -> 25.366 dB, 5.32 ms/step
+  [run] C3_hash_T12_uniform seed=2 lr=0.01 -> 25.416 dB, 5.29 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=0 lr=0.01 -> 20.788 dB, 5.42 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=1 lr=0.01 -> 20.729 dB, 5.37 ms/step
+  [run] C3_hash_T12_left_half_w0.01 seed=2 lr=0.01 -> 20.896 dB, 5.17 ms/step
+  [run] C3ctrl_dense_T20_uniform seed=0 lr=0.01 -> 39.585 dB, 4.29 ms/step
+  [run] C3ctrl_dense_T20_uniform seed=1 lr=0.01 -> 41.416 dB, 4.30 ms/step
+  [run] C3ctrl_dense_T20_uniform seed=2 lr=0.01 -> 41.229 dB, 4.29 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=0 lr=0.01 -> 36.602 dB, 4.36 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=1 lr=0.01 -> 36.479 dB, 4.37 ms/step
+  [run] C3ctrl_dense_T20_left_half_w0.01 seed=2 lr=0.01 -> 35.088 dB, 4.40 ms/step
+C3 done
+stage C3 took 622.3 s
+levels done
+stage levels took 2.1 s
+=== run_all total 3220.2 s
+  [run] none_2x64 seed=0 lr=0.01 -> 15.679 dB, 1.47 ms/step
+  [run] none_2x64 seed=1 lr=0.01 -> 15.642 dB, 1.71 ms/step
+  [run] none_2x64 seed=2 lr=0.01 -> 15.549 dB, 1.63 ms/step
+  [run] none_8x256 seed=0 lr=0.01 -> 17.521 dB, 11.66 ms/step
+  [run] none_8x256 seed=1 lr=0.01 -> 17.239 dB, 11.58 ms/step
+  [run] none_8x256 seed=2 lr=0.01 -> 17.459 dB, 11.57 ms/step
+  [run] freq_8x256 seed=0 lr=0.001 -> 32.679 dB, 11.85 ms/step
+  [run] freq_8x256 seed=1 lr=0.001 -> 31.865 dB, 11.85 ms/step
+  [run] freq_8x256 seed=2 lr=0.001 -> 33.113 dB, 11.86 ms/step
+  [run] dense_single seed=0 lr=0.01 -> 35.543 dB, 3.05 ms/step
+  [run] dense_single seed=1 lr=0.01 -> 38.102 dB, 3.07 ms/step
+  [run] dense_single seed=2 lr=0.01 -> 37.137 dB, 3.00 ms/step
+  [run] dense_multi seed=0 lr=0.01 -> 39.585 dB, 3.80 ms/step
+  [run] dense_multi seed=1 lr=0.01 -> 41.416 dB, 3.80 ms/step
+  [run] dense_multi seed=2 lr=0.01 -> 41.229 dB, 3.80 ms/step
+  [run] hash_T14 seed=0 lr=0.01 -> 33.162 dB, 3.45 ms/step
+  [run] hash_T14 seed=1 lr=0.01 -> 32.331 dB, 3.43 ms/step
+  [run] hash_T14 seed=2 lr=0.01 -> 32.710 dB, 3.43 ms/step
+  [run] hash_T18 seed=0 lr=0.01 -> 40.265 dB, 4.27 ms/step
+  [run] hash_T18 seed=1 lr=0.01 -> 40.217 dB, 4.24 ms/step
+  [run] hash_T18 seed=2 lr=0.01 -> 39.813 dB, 4.24 ms/step
+A done
+stage A took 1292.7 s
+  [cache] hash_T8 seed=0 -> 19.066 dB
+  [cache] hash_T8 seed=1 -> 19.211 dB
+  [cache] hash_T8 seed=2 -> 19.120 dB
+  [cache] hash_T10 seed=0 -> 21.398 dB
+  [cache] hash_T10 seed=1 -> 21.027 dB
+  [cache] hash_T10 seed=2 -> 21.019 dB
+  [cache] hash_T12 seed=0 -> 25.661 dB
+  [cache] hash_T12 seed=1 -> 25.366 dB
+  [cache] hash_T12 seed=2 -> 25.416 dB
+  [cache] hash_T14 seed=0 -> 33.162 dB
+  [cache] hash_T14 seed=1 -> 32.331 dB
+  [cache] hash_T14 seed=2 -> 32.710 dB
+  [cache] hash_T16 seed=0 -> 37.946 dB
+  [cache] hash_T16 seed=1 -> 38.877 dB
+  [cache] hash_T16 seed=2 -> 37.650 dB
+  [cache] hash_T18 seed=0 -> 40.265 dB
+  [cache] hash_T18 seed=1 -> 40.217 dB
+  [cache] hash_T18 seed=2 -> 39.813 dB
+  [cache] hash_T20 seed=0 -> 39.585 dB
+  [cache] hash_T20 seed=1 -> 41.416 dB
+  [cache] hash_T20 seed=2 -> 41.229 dB
+B done
+stage B took 1.2 s
+levels done
+stage levels took 2.1 s
+  [run] hash_T14 seed=0 lr=0.01 -> 24.178 dB, 3.63 ms/step
+  [run] hash_T14 seed=0 lr=0.01 -> 24.178 dB, 3.41 ms/step

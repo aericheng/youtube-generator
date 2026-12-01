@@ -1,0 +1,570 @@
+[
+ {
+  "id": "s1_01",
+  "seg": 1,
+  "start": 0.0,
+  "end": 4.0649,
+  "dur": 4.0649,
+  "en": "Imagine asking a neural network to memorize an enormous panoramic photo."
+ },
+ {
+  "id": "s1_02",
+  "seg": 1,
+  "start": 4.4149,
+  "end": 8.6816,
+  "dur": 4.2668,
+  "en": "Give it a pixel coordinate, and it must answer with the color at that position."
+ },
+ {
+  "id": "s1_03",
+  "seg": 1,
+  "start": 9.0316,
+  "end": 14.0405,
+  "dur": 5.0089,
+  "en": "The earlier method the paper compares against trained for 36.9 hours."
+ },
+ {
+  "id": "s1_04",
+  "seg": 1,
+  "start": 14.3905,
+  "end": 18.3679,
+  "dur": 3.9774,
+  "en": "Instant-NGP reached the same quality in two and a half minutes."
+ },
+ {
+  "id": "s1_05",
+  "seg": 1,
+  "start": 18.7179,
+  "end": 24.0348,
+  "dur": 5.3169,
+  "en": "And its neural network is tiny: just two hidden layers of 64 neurons each."
+ },
+ {
+  "id": "s1_06",
+  "seg": 1,
+  "start": 24.3848,
+  "end": 35.5939,
+  "dur": 11.209,
+  "en": "The secret is a table placed in front of the network. It has a design that looks like a bug: data from different positions collide in the same slot, and the authors deliberately leave it that way."
+ },
+ {
+  "id": "s1_07",
+  "seg": 1,
+  "start": 35.9439,
+  "end": 38.923,
+  "dur": 2.9791,
+  "en": "In this episode, we look at why that table works."
+ },
+ {
+  "id": "s2_01",
+  "seg": 2,
+  "start": 39.273,
+  "end": 47.4785,
+  "dur": 8.2056,
+  "en": "First, the problem. An image is really a function: coordinates x and y go in, three numbers for red, green and blue come out."
+ },
+ {
+  "id": "s2_02",
+  "seg": 2,
+  "start": 47.8285,
+  "end": 53.3127,
+  "dur": 5.4842,
+  "en": "We want to train an MLP, the most basic fully connected network, to imitate that function."
+ },
+ {
+  "id": "s2_03",
+  "seg": 2,
+  "start": 53.6627,
+  "end": 66.2443,
+  "dur": 12.5816,
+  "en": "The most direct approach is to feed the raw coordinates in. We drew our own test image to try it. The result: large color regions are right, but all detail is blurred and the small text is gone."
+ },
+ {
+  "id": "s2_04",
+  "seg": 2,
+  "start": 66.5943,
+  "end": 74.5021,
+  "dur": 7.9078,
+  "en": "We measure similarity to the original with PSNR, in dB; higher is closer. Here it is only 17.4."
+ },
+ {
+  "id": "s2_05",
+  "seg": 2,
+  "start": 74.8521,
+  "end": 82.3071,
+  "dur": 7.455,
+  "en": "The reason is that an MLP naturally prefers smooth functions. Rapidly changing detail is very slow for it to learn."
+ },
+ {
+  "id": "s2_06",
+  "seg": 2,
+  "start": 82.6571,
+  "end": 92.357,
+  "dur": 9.6999,
+  "en": "The first fix is called frequency encoding: turn the coordinates into a series of sines and cosines of increasing frequency before handing them to the network."
+ },
+ {
+  "id": "s2_07",
+  "seg": 2,
+  "start": 92.707,
+  "end": 97.0758,
+  "dur": 4.3688,
+  "en": "Detail appears, and PSNR rises to about 32.6."
+ },
+ {
+  "id": "s2_08",
+  "seg": 2,
+  "start": 97.4258,
+  "end": 102.0726,
+  "dur": 4.6468,
+  "en": "But the network has to be large, and every training step updates every weight in it."
+ },
+ {
+  "id": "s2_09",
+  "seg": 2,
+  "start": 102.4226,
+  "end": 105.5876,
+  "dur": 3.165,
+  "en": "Could the job of remembering detail be taken off the network?"
+ },
+ {
+  "id": "s3_01",
+  "seg": 3,
+  "start": 105.9376,
+  "end": 114.4156,
+  "dur": 8.478,
+  "en": "Here is another idea: lay a grid over the image, and at each grid vertex store a small set of learnable numbers, called a feature vector."
+ },
+ {
+  "id": "s3_02",
+  "seg": 3,
+  "start": 114.7656,
+  "end": 124.389,
+  "dur": 9.6235,
+  "en": "To query a position, find the four vertices around it and blend their four vectors, with closer vertices weighted more. This is bilinear interpolation."
+ },
+ {
+  "id": "s3_03",
+  "seg": 3,
+  "start": 124.739,
+  "end": 129.8688,
+  "dur": 5.1297,
+  "en": "The blended result goes to a very small MLP, which translates it into a color."
+ },
+ {
+  "id": "s3_04",
+  "seg": 3,
+  "start": 130.2188,
+  "end": 136.7999,
+  "dur": 6.5811,
+  "en": "This has a big advantage: each training sample touches only four vertices and leaves all the others alone."
+ },
+ {
+  "id": "s3_05",
+  "seg": 3,
+  "start": 137.1499,
+  "end": 146.5882,
+  "dur": 9.4383,
+  "en": "But how fine should the grid be? Too coarse and detail cannot be stored; too fine and the number of vertices grows quadratically, or cubically in 3D."
+ },
+ {
+  "id": "s3_06",
+  "seg": 3,
+  "start": 146.9382,
+  "end": 159.7323,
+  "dur": 12.7941,
+  "en": "In 3D there is a further problem: most vertices sit in empty space. The paper's example: in a grid of 128 cubed cells, only 2.57% touch the visible surface."
+ },
+ {
+  "id": "s3_07",
+  "seg": 3,
+  "start": 160.0823,
+  "end": 168.2232,
+  "dur": 8.1409,
+  "en": "Another observation: images have structure at every scale. Large color regions, medium shapes, very fine texture."
+ },
+ {
+  "id": "s3_08",
+  "seg": 3,
+  "start": 168.5732,
+  "end": 177.0325,
+  "dur": 8.4593,
+  "en": "So stack many grids, from coarse to fine. Interpolate in each one separately, then concatenate all the results into one long vector."
+ },
+ {
+  "id": "s3_09",
+  "seg": 3,
+  "start": 177.3825,
+  "end": 181.2226,
+  "dur": 3.8401,
+  "en": "Coarse levels carry the outline; fine levels add the detail."
+ },
+ {
+  "id": "s4_01",
+  "seg": 4,
+  "start": 181.5726,
+  "end": 186.2564,
+  "dur": 4.6838,
+  "en": "But the problem remains: the finest levels still have far too many vertices."
+ },
+ {
+  "id": "s4_02",
+  "seg": 4,
+  "start": 186.6064,
+  "end": 192.9272,
+  "dur": 6.3208,
+  "en": "Instant-NGP's answer is blunt: every level gets one table of a fixed size, written T."
+ },
+ {
+  "id": "s4_03",
+  "seg": 4,
+  "start": 193.2772,
+  "end": 198.8691,
+  "dur": 5.5919,
+  "en": "Coarse levels have few vertices, so the table has room: one vertex, one slot."
+ },
+ {
+  "id": "s4_04",
+  "seg": 4,
+  "start": 199.2191,
+  "end": 208.6752,
+  "dur": 9.4561,
+  "en": "Fine levels have more vertices than slots. What then? A hash function turns a vertex's integer coordinates directly into a position in the table."
+ },
+ {
+  "id": "s4_05",
+  "seg": 4,
+  "start": 209.0252,
+  "end": 218.761,
+  "dur": 9.7357,
+  "en": "It works like this: keep the first coordinate as is, multiply each of the others by a large prime, XOR them all together, and take the remainder modulo T."
+ },
+ {
+  "id": "s4_06",
+  "seg": 4,
+  "start": 219.111,
+  "end": 226.1639,
+  "dur": 7.0529,
+  "en": "With more vertices than slots, different vertices must land in the same slot. That is a hash collision."
+ },
+ {
+  "id": "s4_07",
+  "seg": 4,
+  "start": 226.5139,
+  "end": 238.2378,
+  "dur": 11.7239,
+  "en": "Take the smallest settings in the paper's parameter range: 16 levels, 2 to the 14th slots per table. In 2D, the first 9 levels are one-to-one and the last 7 collide."
+ },
+ {
+  "id": "s4_08",
+  "seg": 4,
+  "start": 238.5878,
+  "end": 246.0637,
+  "dur": 7.476,
+  "en": "Resolution grows geometrically from level to level, so 16 levels are enough to span from very coarse to very fine."
+ },
+ {
+  "id": "s5_01",
+  "seg": 5,
+  "start": 246.4137,
+  "end": 252.3088,
+  "dur": 5.895,
+  "en": "An ordinary hash table resolves collisions by moving data elsewhere. This paper does nothing at all."
+ },
+ {
+  "id": "s5_02",
+  "seg": 5,
+  "start": 252.6587,
+  "end": 261.6226,
+  "dur": 8.9638,
+  "en": "And collisions are far from rare. We counted: with the settings above, each slot of the finest level is shared by 16 vertices on average."
+ },
+ {
+  "id": "s5_03",
+  "seg": 5,
+  "start": 261.9726,
+  "end": 272.2279,
+  "dur": 10.2554,
+  "en": "Not handling them means no branching and a fixed, predictable memory layout, which runs fast on a GPU. But with this many collisions, why does it still work?"
+ },
+ {
+  "id": "s5_04",
+  "seg": 5,
+  "start": 272.5779,
+  "end": 283.2581,
+  "dur": 10.6802,
+  "en": "Reason one: coarse levels never collide, and in fine levels the collisions fall in different places on each level. Two points colliding on every level at once is very unlikely."
+ },
+ {
+  "id": "s5_05",
+  "seg": 5,
+  "start": 283.6081,
+  "end": 296.6017,
+  "dur": 12.9936,
+  "en": "We checked a million random pairs of points, not counting any level where the two points fall in the same cell. Only 1 pair received exactly the same four slots on some level, and no pair did so on two or more levels."
+ },
+ {
+  "id": "s5_06",
+  "seg": 5,
+  "start": 296.9517,
+  "end": 312.1872,
+  "dur": 15.2355,
+  "en": "Reason two: gradients from vertices sharing a slot are averaged during training. The paper explains with a 3D scene: points on a surface have large gradients, points in empty space have small ones, so the slot ends up serving the surface."
+ },
+ {
+  "id": "s5_07",
+  "seg": 5,
+  "start": 312.5372,
+  "end": 324.8564,
+  "dur": 12.3192,
+  "en": "Reason three: the MLP that follows helps untangle the mixed information. In its 3D reconstruction experiments, the paper tried replacing it with a single linear layer, and quality dropped noticeably."
+ },
+ {
+  "id": "s5_08",
+  "seg": 5,
+  "start": 325.2064,
+  "end": 333.7094,
+  "dur": 8.503,
+  "en": "But an image has no empty space; every pixel matters equally. Does reason two still hold for images? We ran our own experiment."
+ },
+ {
+  "id": "s5_09",
+  "seg": 5,
+  "start": 334.0594,
+  "end": 346.5641,
+  "dur": 12.5047,
+  "en": "We scaled the loss weight of the left half of the test image down to one percent, pretending it does not matter. With a small, collision-heavy table, PSNR on the right half rose by more than 8 dB."
+ },
+ {
+  "id": "s5_10",
+  "seg": 5,
+  "start": 346.9141,
+  "end": 362.9866,
+  "dur": 16.0725,
+  "en": "The same weighting on a large, collision-free table adds far less: 1.6 dB on average, and it varies a lot from run to run. So the mechanism is real, but only when samples differ in importance. When every pixel matters equally, a collision is simply a loss."
+ },
+ {
+  "id": "s6_01",
+  "seg": 6,
+  "start": 363.3366,
+  "end": 365.9446,
+  "dur": 2.608,
+  "en": "Now let us write the whole pipeline as formulas."
+ },
+ {
+  "id": "s6_02",
+  "seg": 6,
+  "start": 366.2946,
+  "end": 373.7675,
+  "dur": 7.4728,
+  "en": "Step one, choose each level's resolution: start from the coarsest and multiply by a fixed factor b at every level."
+ },
+ {
+  "id": "s6_03",
+  "seg": 6,
+  "start": 374.1175,
+  "end": 380.9656,
+  "dur": 6.8481,
+  "en": "Step two, scale the coordinate by this level's resolution, then round down and up to get the surrounding vertices."
+ },
+ {
+  "id": "s6_04",
+  "seg": 6,
+  "start": 381.3156,
+  "end": 387.7217,
+  "dur": 6.4062,
+  "en": "Step three, pass the vertex coordinates through the hash function to get a table position, and look up the feature."
+ },
+ {
+  "id": "s6_05",
+  "seg": 6,
+  "start": 388.0718,
+  "end": 393.4181,
+  "dur": 5.3463,
+  "en": "Step four, interpolate, using the fractional part of the coordinate as the weight."
+ },
+ {
+  "id": "s6_06",
+  "seg": 6,
+  "start": 393.7681,
+  "end": 401.0651,
+  "dur": 7.2971,
+  "en": "Finally, 16 levels with 2 numbers each are concatenated into 32 numbers and sent to the MLP."
+ },
+ {
+  "id": "s6_07",
+  "seg": 6,
+  "start": 401.4151,
+  "end": 410.0392,
+  "dur": 8.6241,
+  "en": "These are all the hyperparameters. The paper says only two need tuning per task: the table size T and the resolution of the finest level."
+ },
+ {
+  "id": "s7_01",
+  "seg": 7,
+  "start": 410.3892,
+  "end": 416.1739,
+  "dur": 5.7846,
+  "en": "First, our own experiment. The same test image, ten thousand training steps for every method."
+ },
+ {
+  "id": "s7_02",
+  "seg": 7,
+  "start": 416.5239,
+  "end": 427.0377,
+  "dur": 10.5139,
+  "en": "No encoding: 17.4 dB. Frequency encoding: about 32.6, and each step takes roughly three times as long as the hash version."
+ },
+ {
+  "id": "s7_03",
+  "seg": 7,
+  "start": 427.3877,
+  "end": 433.7767,
+  "dur": 6.389,
+  "en": "A hash table with 2 to the 18th slots: 40.1 dB, and the small text is crisp."
+ },
+ {
+  "id": "s7_04",
+  "seg": 7,
+  "start": 434.1267,
+  "end": 449.8546,
+  "dur": 15.7279,
+  "en": "But one result should be stated plainly: on this image, the version with no hashing at all, storing a full grid at every level, does at least as well: 40.7 dB on average. The gap is smaller than the variation between its own repeated runs."
+ },
+ {
+  "id": "s7_05",
+  "seg": 7,
+  "start": 450.2046,
+  "end": 461.1677,
+  "dur": 10.9631,
+  "en": "The reason is simple: the image is only 1024 by 1024 pixels, so the full grids fit anyway. Our reading is that hashing pays off only when the grids do not fit."
+ },
+ {
+  "id": "s7_06",
+  "seg": 7,
+  "start": 461.5177,
+  "end": 472.7743,
+  "dur": 11.2566,
+  "en": "Shrink the table to 2 to the 14th slots and only a fifth of the parameters remain, yet PSNR is still 32.7. Shrink it further and quality falls quickly."
+ },
+ {
+  "id": "s7_07",
+  "seg": 7,
+  "start": 473.1243,
+  "end": 477.0665,
+  "dur": 3.9422,
+  "en": "Now the paper's own results. The table is not only for images."
+ },
+ {
+  "id": "s7_08",
+  "seg": 7,
+  "start": 477.4165,
+  "end": 488.6281,
+  "dur": 11.2116,
+  "en": "The best-known application is NeRF, a method that reconstructs 3D scenes from photos. The original version trains for hours and reports an average PSNR of 31.0."
+ },
+ {
+  "id": "s7_09",
+  "seg": 7,
+  "start": 488.9781,
+  "end": 496.6407,
+  "dur": 7.6626,
+  "en": "Instant-NGP reaches 31.4 after 15 seconds of training, and 33.2 after 5 minutes."
+ },
+ {
+  "id": "s7_10",
+  "seg": 7,
+  "start": 496.9907,
+  "end": 508.417,
+  "dur": 11.4263,
+  "en": "The paper also runs a control: the same implementation with the hash encoding swapped back to frequency encoding and the MLP enlarged to match reaches only 30.1 after 5 minutes."
+ },
+ {
+  "id": "s7_11",
+  "seg": 7,
+  "start": 508.767,
+  "end": 515.6586,
+  "dur": 6.8917,
+  "en": "In other words, the speed is not only good engineering. The key is the combination of the hash encoding with a small MLP."
+ },
+ {
+  "id": "s8_01",
+  "seg": 8,
+  "start": 516.0086,
+  "end": 517.722,
+  "dur": 1.7133,
+  "en": "Finally, the limitations."
+ },
+ {
+  "id": "s8_02",
+  "seg": 8,
+  "start": 518.072,
+  "end": 528.9509,
+  "dur": 10.879,
+  "en": "First, collisions have a cost. On our test image, a table that is too small smears the small text; a somewhat larger one keeps the text readable but leaves grainy speckles."
+ },
+ {
+  "id": "s8_03",
+  "seg": 8,
+  "start": 529.3009,
+  "end": 536.6147,
+  "dur": 7.3138,
+  "en": "The paper also notes that this graininess is most visible on 3D shapes, and did not disappear with longer training."
+ },
+ {
+  "id": "s8_04",
+  "seg": 8,
+  "start": 536.9647,
+  "end": 549.1376,
+  "dur": 12.1729,
+  "en": "Second, the MLP is small. In the 3D reconstruction experiments, on a scene with complex reflections it loses to two other methods, and the authors attribute this to the much smaller MLP."
+ },
+ {
+  "id": "s8_05",
+  "seg": 8,
+  "start": 549.4876,
+  "end": 562.426,
+  "dur": 12.9384,
+  "en": "Third, speed is tied to hardware. The paper observes that on their GPU, performance drops clearly once the table passes a certain size, and attributes this to the table no longer fitting in the cache."
+ },
+ {
+  "id": "s8_06",
+  "seg": 8,
+  "start": 562.776,
+  "end": 575.7737,
+  "dur": 12.9976,
+  "en": "One more thing. A figure in the paper says the hash version is \"over 8× faster\", but dividing the times printed in that same figure, 12:45 by 1:48, gives about 7.1×."
+ },
+ {
+  "id": "s8_07",
+  "seg": 8,
+  "start": 576.1237,
+  "end": 581.1125,
+  "dur": 4.9888,
+  "en": "The conclusion stands, but when reading a paper it is worth going back to the raw numbers."
+ },
+ {
+  "id": "s8_08",
+  "seg": 8,
+  "start": 581.4625,
+  "end": 594.3976,
+  "dur": 12.9351,
+  "en": "These \"seconds and minutes\" figures also come with a condition: that is heavily optimized GPU code. The paper itself notes speed-ups on the order of ten times over a naive Python implementation."
+ },
+ {
+  "id": "s9_01",
+  "seg": 9,
+  "start": 594.7476,
+  "end": 606.0386,
+  "dur": 11.291,
+  "en": "To sum up: a fixed-size table that tolerates collisions remembers the detail, and a tiny MLP only interprets it. Multiple resolutions keep collisions from happening on every level at once."
+ },
+ {
+  "id": "s9_02",
+  "seg": 9,
+  "start": 606.3886,
+  "end": 612.3862,
+  "dur": 5.9976,
+  "en": "Next time, we take this table into 3D and see how it rebuilds a scene from a handful of photos."
+ }
+]

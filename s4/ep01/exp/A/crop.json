@@ -1,0 +1,20 @@
+{
+ "boxes": {
+  "crop": {
+   "x0": 520,
+   "y0": 296,
+   "w": 128,
+   "h": 128,
+   "desc": "small text: 12 px down to 8 px lines (English)"
+  },
+  "crop2": {
+   "x0": 286,
+   "y0": 30,
+   "w": 128,
+   "h": 128,
+   "desc": "fractal edge: Mandelbrot upper bulb and filaments"
+  }
+ },
+ "units": "pixels, origin top-left, x = column, y = row",
+ "files": "{method}_step{N}_crop.png uses box 'crop'; {method}_step{N}_crop2.png uses box 'crop2'"
+}

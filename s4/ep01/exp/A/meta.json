@@ -1,0 +1,399 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "tf32_matmul": false
+ },
+ "image": {
+  "path": "C:\\Users\\user\\Desktop\\dev\\videos\\cs-explainer-pilot\\s4\\ep01\\exp\\input\\poster.png",
+  "sha256": "e452b99a22780a57a65c0734ba5aad72634c380b9b6edca5ea7f6f9760a23373",
+  "H": 1024,
+  "W": 1024
+ },
+ "encoding": {
+  "L": 16,
+  "F": 2,
+  "N_min": 16,
+  "N_max": 512,
+  "b": 1.2599210498948732,
+  "N_l_raw_float": [
+   16.0,
+   20.15873679831797,
+   25.398416831491193,
+   32.0,
+   40.31747359663594,
+   50.79683366298239,
+   64.00000000000001,
+   80.6349471932719,
+   101.59366732596479,
+   128.00000000000003,
+   161.2698943865438,
+   203.18733465192958,
+   256.00000000000006,
+   322.5397887730876,
+   406.3746693038592,
+   512.0000000000001
+  ],
+  "N_l_naive_floor": [
+   16,
+   20,
+   25,
+   32,
+   40,
+   50,
+   64,
+   80,
+   101,
+   128,
+   161,
+   203,
+   256,
+   322,
+   406,
+   512
+  ],
+  "N_l_used": [
+   16,
+   20,
+   25,
+   32,
+   40,
+   50,
+   64,
+   80,
+   101,
+   128,
+   161,
+   203,
+   256,
+   322,
+   406,
+   512
+  ],
+  "N_l_rule": "floor(N_min*b^l), snapped to the nearest integer when within 1e-6 (guards against 511.9999 -> 511)",
+  "hash": "h = ((x*1) XOR (y*2654435761)) mod 2^32 mod T  (Eq. 4, uint32 semantics; int64 in PyTorch, verified by test_hash.py)",
+  "dense_rule": "level is 1:1 (index x + y*(N_l+1)) when (N_l+1)^2 <= T",
+  "interpolation": "bilinear, our own (4 corners, weights w and 1-w); no grid_sample",
+  "coords": "pixel centres ((i+0.5)/W, (j+0.5)/H) in [0,1]^2; x = column, y = row"
+ },
+ "mlp": {
+  "hidden_layers_default": 2,
+  "width_default": 64,
+  "activation": "ReLU",
+  "output_layer": "linear followed by sigmoid (our choice; paper does not state it for images)",
+  "init": "Glorot/Xavier uniform weights, zero biases"
+ },
+ "training": {
+  "optimizer": "Adam",
+  "betas": [
+   0.9,
+   0.99
+  ],
+  "eps": 1e-15,
+  "mlp_weight_l2": 1e-06,
+  "l2_impl": "Adam weight_decay=1e-6 on MLP weight matrices only (coupled L2); no decay on biases or encoding tables",
+  "table_init": "U(-1e-4, 1e-4)",
+  "loss": "L2 (mean squared error over RGB)",
+  "steps": 10000,
+  "batch": 65536,
+  "batch_log2": 16,
+  "batch_note": "2^16 instead of the paper's 2^18 to fit the ~90 min GPU budget (2^18: 8x256 MLPs 45 ms/step, hash 15 ms/step on this GPU)",
+  "sampling": "uniform random pixel indices (with replacement) each step, torch.Generator seeded with 10000+seed",
+  "zero_grad_skip": "not implemented: plain dense Adam updates every table row (the paper skips rows whose gradient is exactly 0, Sec. 4)",
+  "lr_schedule": "constant",
+  "determinism": "torch.use_deterministic_algorithms(True, warn_only=True), TF32 disabled, cudnn.benchmark off"
+ },
+ "psnr": {
+  "definition": "-10 log10(MSE) over the full-resolution image, all 3 channels, MAX = 1, float prediction vs float target (uint8/255)",
+  "eval_every": 100
+ },
+ "wall_clock": "wall_s = cumulative training time (CUDA-synchronised), excluding the full-image evaluations and PNG writing",
+ "experiment": "A: encoding comparison",
+ "methods": {
+  "none_2x64": {
+   "name": "none_2x64",
+   "kind": "none",
+   "depth": 2,
+   "width": 64
+  },
+  "none_8x256": {
+   "name": "none_8x256",
+   "kind": "none",
+   "depth": 8,
+   "width": 256
+  },
+  "freq_8x256": {
+   "name": "freq_8x256",
+   "kind": "freq",
+   "n_freq": 10,
+   "depth": 8,
+   "width": 256
+  },
+  "dense_single": {
+   "name": "dense_single",
+   "kind": "dense_single",
+   "F": 5,
+   "N": 512,
+   "depth": 2,
+   "width": 64
+  },
+  "dense_multi": {
+   "name": "dense_multi",
+   "kind": "dense_multi",
+   "F": 2,
+   "depth": 2,
+   "width": 64
+  },
+  "hash_T14": {
+   "name": "hash_T14",
+   "kind": "hash",
+   "log2T": 14,
+   "F": 2,
+   "depth": 2,
+   "width": 64
+  },
+  "hash_T18": {
+   "name": "hash_T18",
+   "kind": "hash",
+   "log2T": 18,
+   "F": 2,
+   "depth": 2,
+   "width": 64
+  }
+ },
+ "dense_single": {
+  "F_single": 5,
+  "matched_to": "hash_T18 enc params",
+  "hash18_enc_params": 1421278
+ },
+ "lr": {
+  "none_2x64": 0.01,
+  "none_8x256": 0.01,
+  "freq_8x256": 0.001,
+  "dense_single": 0.01,
+  "dense_multi": 0.01,
+  "hash_T14": 0.01,
+  "hash_T18": 0.01
+ },
+ "lr_search": {
+  "chosen": {
+   "none_2x64": 0.01,
+   "none_8x256": 0.01,
+   "freq_8x256": 0.001,
+   "dense_single": 0.01,
+   "dense_multi": 0.01
+  },
+  "grid": [
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "seed": 0,
+  "steps": 2000,
+  "rule": "highest full-image PSNR after `steps` steps, seed 0",
+  "csv": "A/lr_search.csv"
+ },
+ "lr_note": "hash methods use the paper's 1e-2 without search; baselines use the lr-search winner",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "std": "sample standard deviation (ddof=1) over seeds",
+ "frequency_encoding": "Eq. 1 per dimension, 10 frequencies, x mapped to [-1,1], sin/cos(2^k*pi*x), k=0..9, no raw xy passthrough -> 40 inputs",
+ "no_encoding": "MLP input (2x-1, 2y-1)",
+ "recon_steps": [
+  0,
+  10,
+  20,
+  50,
+  100,
+  200,
+  300,
+  500,
+  1000,
+  2000,
+  3000,
+  5000,
+  10000
+ ],
+ "recon_seed": 0,
+ "run_keys": {
+  "none_2x64_s0": "f02600b2fc32eda5",
+  "none_2x64_s1": "ad8fb36ea8355b92",
+  "none_2x64_s2": "881d80fb71113ecd",
+  "none_8x256_s0": "cab17cbc08def1fe",
+  "none_8x256_s1": "ef6d7163b905f443",
+  "none_8x256_s2": "ed7d0e54e0680ac3",
+  "freq_8x256_s0": "7acd6275a91cde9d",
+  "freq_8x256_s1": "bbfccd8a5370e115",
+  "freq_8x256_s2": "c8eebd019e39a184",
+  "dense_single_s0": "6858048d4f613fab",
+  "dense_single_s1": "eb4a816dae00989b",
+  "dense_single_s2": "b92ef20a4d755843",
+  "dense_multi_s0": "1b99550876f9e640",
+  "dense_multi_s1": "81b57195df501365",
+  "dense_multi_s2": "93e32aee02efafd0",
+  "hash_T14_s0": "1eccc62c8df73df0",
+  "hash_T14_s1": "083d2aff7b9980b1",
+  "hash_T14_s2": "4805f06ad8f09d67",
+  "hash_T18_s0": "4f52166fcc79b471",
+  "hash_T18_s1": "613538a17d10ab95",
+  "hash_T18_s2": "5cefb8a3a2a465c1"
+ },
+ "hash_T14_seed0_model": "_cache\\runs\\1eccc62c8df73df0\\model.pt",
+ "per_run": [
+  {
+   "method": "none_2x64",
+   "seed": 0,
+   "final_psnr_db": 15.67927336179915,
+   "ms_per_step": 1.4730025900236796,
+   "wall_s": 14.730025900236797
+  },
+  {
+   "method": "none_2x64",
+   "seed": 1,
+   "final_psnr_db": 15.642449428899383,
+   "ms_per_step": 1.705572140001459,
+   "wall_s": 17.05572140001459
+  },
+  {
+   "method": "none_2x64",
+   "seed": 2,
+   "final_psnr_db": 15.549023426038033,
+   "ms_per_step": 1.6273535800457466,
+   "wall_s": 16.273535800457466
+  },
+  {
+   "method": "none_8x256",
+   "seed": 0,
+   "final_psnr_db": 17.52110338299005,
+   "ms_per_step": 11.66036213999032,
+   "wall_s": 116.6036213999032
+  },
+  {
+   "method": "none_8x256",
+   "seed": 1,
+   "final_psnr_db": 17.238702964819083,
+   "ms_per_step": 11.579420139972353,
+   "wall_s": 115.79420139972353
+  },
+  {
+   "method": "none_8x256",
+   "seed": 2,
+   "final_psnr_db": 17.45941760411457,
+   "ms_per_step": 11.56773674004944,
+   "wall_s": 115.6773674004944
+  },
+  {
+   "method": "freq_8x256",
+   "seed": 0,
+   "final_psnr_db": 32.67949347872292,
+   "ms_per_step": 11.849763630016241,
+   "wall_s": 118.49763630016241
+  },
+  {
+   "method": "freq_8x256",
+   "seed": 1,
+   "final_psnr_db": 31.865295335052316,
+   "ms_per_step": 11.850963980011874,
+   "wall_s": 118.50963980011875
+  },
+  {
+   "method": "freq_8x256",
+   "seed": 2,
+   "final_psnr_db": 33.112737316197205,
+   "ms_per_step": 11.855149720021291,
+   "wall_s": 118.5514972002129
+  },
+  {
+   "method": "dense_single",
+   "seed": 0,
+   "final_psnr_db": 35.54296729824715,
+   "ms_per_step": 3.0451897299557458,
+   "wall_s": 30.45189729955746
+  },
+  {
+   "method": "dense_single",
+   "seed": 1,
+   "final_psnr_db": 38.10200221622155,
+   "ms_per_step": 3.070165890007047,
+   "wall_s": 30.70165890007047
+  },
+  {
+   "method": "dense_single",
+   "seed": 2,
+   "final_psnr_db": 37.13698965448342,
+   "ms_per_step": 3.0020584500336556,
+   "wall_s": 30.020584500336554
+  },
+  {
+   "method": "dense_multi",
+   "seed": 0,
+   "final_psnr_db": 39.58513357433541,
+   "ms_per_step": 3.8007099500042387,
+   "wall_s": 38.007099500042386
+  },
+  {
+   "method": "dense_multi",
+   "seed": 1,
+   "final_psnr_db": 41.41623472808676,
+   "ms_per_step": 3.8007072300242726,
+   "wall_s": 38.007072300242726
+  },
+  {
+   "method": "dense_multi",
+   "seed": 2,
+   "final_psnr_db": 41.22862654796751,
+   "ms_per_step": 3.800182700017467,
+   "wall_s": 38.00182700017467
+  },
+  {
+   "method": "hash_T14",
+   "seed": 0,
+   "final_psnr_db": 33.16226499543528,
+   "ms_per_step": 3.4533600000257136,
+   "wall_s": 34.53360000025714
+  },
+  {
+   "method": "hash_T14",
+   "seed": 1,
+   "final_psnr_db": 32.330762670666005,
+   "ms_per_step": 3.4341810599900784,
+   "wall_s": 34.34181059990078
+  },
+  {
+   "method": "hash_T14",
+   "seed": 2,
+   "final_psnr_db": 32.70975395264106,
+   "ms_per_step": 3.4327498900238425,
+   "wall_s": 34.327498900238425
+  },
+  {
+   "method": "hash_T18",
+   "seed": 0,
+   "final_psnr_db": 40.264595248832016,
+   "ms_per_step": 4.273463570012245,
+   "wall_s": 42.73463570012245
+  },
+  {
+   "method": "hash_T18",
+   "seed": 1,
+   "final_psnr_db": 40.21670301049903,
+   "ms_per_step": 4.239030830014963,
+   "wall_s": 42.39030830014963
+  },
+  {
+   "method": "hash_T18",
+   "seed": 2,
+   "final_psnr_db": 39.81294408659264,
+   "ms_per_step": 4.242280649975873,
+   "wall_s": 42.422806499758735
+  }
+ ]
+}

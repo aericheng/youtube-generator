@@ -1,0 +1,17 @@
+{
+ "chosen": {
+  "none_2x64": 0.01,
+  "none_8x256": 0.01,
+  "freq_8x256": 0.001,
+  "dense_single": 0.01,
+  "dense_multi": 0.01
+ },
+ "grid": [
+  0.01,
+  0.001,
+  0.0001
+ ],
+ "seed": 0,
+ "steps": 2000,
+ "rule": "highest full-image PSNR after `steps` steps, seed 0"
+}

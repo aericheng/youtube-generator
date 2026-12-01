@@ -1,0 +1,703 @@
+1
+00:00:00,000 --> 00:00:04,065
+Imagine asking a neural network to
+memorize an enormous panoramic photo.
+
+2
+00:00:04,415 --> 00:00:08,682
+Give it a pixel coordinate, and it must
+answer with the color at that position.
+
+3
+00:00:09,032 --> 00:00:14,040
+The earlier method the paper compares
+against trained for 36.9 hours.
+
+4
+00:00:14,390 --> 00:00:18,368
+Instant-NGP reached the same quality in
+two and a half minutes.
+
+5
+00:00:18,718 --> 00:00:24,035
+And its neural network is tiny: just two
+hidden layers of 64 neurons each.
+
+6
+00:00:24,385 --> 00:00:27,967
+The secret is a table placed in front of
+the network. It has a
+
+7
+00:00:27,967 --> 00:00:31,838
+design that looks like a bug: data from
+different positions collide
+
+8
+00:00:31,838 --> 00:00:35,594
+in the same slot, and the authors
+deliberately leave it that way.
+
+9
+00:00:35,944 --> 00:00:38,923
+In this episode, we look at why that table
+works.
+
+10
+00:00:39,273 --> 00:00:43,376
+First, the problem. An image is really a
+function: coordinates
+
+11
+00:00:43,376 --> 00:00:47,478
+x and y go in, three numbers for red,
+green and blue come out.
+
+12
+00:00:47,828 --> 00:00:50,601
+We want to train an MLP, the most basic
+fully
+
+13
+00:00:50,601 --> 00:00:53,313
+connected network, to imitate that
+function.
+
+14
+00:00:53,663 --> 00:00:57,726
+The most direct approach is to feed the
+raw coordinates in. We
+
+15
+00:00:57,726 --> 00:01:02,050
+drew our own test image to try it. The
+result: large color regions
+
+16
+00:01:02,050 --> 00:01:06,244
+are right, but all detail is blurred and
+the small text is gone.
+
+17
+00:01:06,594 --> 00:01:10,632
+We measure similarity to the original with
+PSNR,
+
+18
+00:01:10,632 --> 00:01:14,502
+in dB; higher is closer. Here it is only
+17.4.
+
+19
+00:01:14,852 --> 00:01:18,841
+The reason is that an MLP naturally
+prefers smooth functions.
+
+20
+00:01:18,841 --> 00:01:22,307
+Rapidly changing detail is very slow for
+it to learn.
+
+21
+00:01:22,657 --> 00:01:25,870
+The first fix is called frequency
+encoding: turn the
+
+22
+00:01:25,870 --> 00:01:28,897
+coordinates into a series of sines and
+cosines of
+
+23
+00:01:28,897 --> 00:01:32,357
+increasing frequency before handing them
+to the network.
+
+24
+00:01:32,707 --> 00:01:37,076
+Detail appears, and PSNR rises to about
+32.6.
+
+25
+00:01:37,426 --> 00:01:42,073
+But the network has to be large, and every
+training step updates every weight in it.
+
+26
+00:01:42,423 --> 00:01:45,588
+Could the job of remembering detail be
+taken off the network?
+
+27
+00:01:45,938 --> 00:01:49,990
+Here is another idea: lay a grid over the
+image, and at each grid
+
+28
+00:01:49,990 --> 00:01:54,416
+vertex store a small set of learnable
+numbers, called a feature vector.
+
+29
+00:01:54,766 --> 00:01:59,513
+To query a position, find the four
+vertices around it and blend their four
+
+30
+00:01:59,513 --> 00:02:04,389
+vectors, with closer vertices weighted
+more. This is bilinear interpolation.
+
+31
+00:02:04,739 --> 00:02:09,869
+The blended result goes to a very small
+MLP, which translates it into a color.
+
+32
+00:02:10,219 --> 00:02:13,603
+This has a big advantage: each training
+sample touches
+
+33
+00:02:13,603 --> 00:02:16,800
+only four vertices and leaves all the
+others alone.
+
+34
+00:02:17,150 --> 00:02:21,997
+But how fine should the grid be? Too
+coarse and detail cannot be stored; too
+
+35
+00:02:21,997 --> 00:02:26,588
+fine and the number of vertices grows
+quadratically, or cubically in 3D.
+
+36
+00:02:26,938 --> 00:02:33,459
+In 3D there is a further problem: most
+vertices sit in empty space. The paper's
+
+37
+00:02:33,459 --> 00:02:39,732
+example: in a grid of 128 cubed cells,
+only 2.57% touch the visible surface.
+
+38
+00:02:40,082 --> 00:02:44,298
+Another observation: images have structure
+at every scale.
+
+39
+00:02:44,298 --> 00:02:48,223
+Large color regions, medium shapes, very
+fine texture.
+
+40
+00:02:48,573 --> 00:02:52,771
+So stack many grids, from coarse to fine.
+Interpolate in each one
+
+41
+00:02:52,771 --> 00:02:57,032
+separately, then concatenate all the
+results into one long vector.
+
+42
+00:02:57,382 --> 00:03:01,223
+Coarse levels carry the outline; fine
+levels add the detail.
+
+43
+00:03:01,573 --> 00:03:06,256
+But the problem remains: the finest levels
+still have far too many vertices.
+
+44
+00:03:06,606 --> 00:03:09,767
+Instant-NGP's answer is blunt: every level
+
+45
+00:03:09,767 --> 00:03:12,927
+gets one table of a fixed size, written T.
+
+46
+00:03:13,277 --> 00:03:18,869
+Coarse levels have few vertices, so the
+table has room: one vertex, one slot.
+
+47
+00:03:19,219 --> 00:03:24,144
+Fine levels have more vertices than slots.
+What then? A hash function turns
+
+48
+00:03:24,144 --> 00:03:28,675
+a vertex's integer coordinates directly
+into a position in the table.
+
+49
+00:03:29,025 --> 00:03:33,670
+It works like this: keep the first
+coordinate as is, multiply each of the
+
+50
+00:03:33,670 --> 00:03:38,761
+others by a large prime, XOR them all
+together, and take the remainder modulo T.
+
+51
+00:03:39,111 --> 00:03:42,499
+With more vertices than slots, different
+vertices
+
+52
+00:03:42,499 --> 00:03:46,164
+must land in the same slot. That is a hash
+collision.
+
+53
+00:03:46,514 --> 00:03:52,447
+Take the smallest settings in the paper's
+parameter range: 16 levels, 2 to the 14th
+
+54
+00:03:52,447 --> 00:03:58,238
+slots per table. In 2D, the first 9 levels
+are one-to-one and the last 7 collide.
+
+55
+00:03:58,588 --> 00:04:02,359
+Resolution grows geometrically from level
+to level, so 16
+
+56
+00:04:02,359 --> 00:04:06,064
+levels are enough to span from very coarse
+to very fine.
+
+57
+00:04:06,414 --> 00:04:09,510
+An ordinary hash table resolves collisions
+by moving
+
+58
+00:04:09,510 --> 00:04:12,309
+data elsewhere. This paper does nothing at
+all.
+
+59
+00:04:12,659 --> 00:04:17,272
+And collisions are far from rare. We
+counted: with the settings above,
+
+60
+00:04:17,272 --> 00:04:21,623
+each slot of the finest level is shared by
+16 vertices on average.
+
+61
+00:04:21,973 --> 00:04:26,969
+Not handling them means no branching and a
+fixed, predictable memory layout,
+
+62
+00:04:26,969 --> 00:04:32,228
+which runs fast on a GPU. But with this
+many collisions, why does it still work?
+
+63
+00:04:32,578 --> 00:04:36,199
+Reason one: coarse levels never collide,
+and in fine levels
+
+64
+00:04:36,199 --> 00:04:39,759
+the collisions fall in different places on
+each level. Two
+
+65
+00:04:39,759 --> 00:04:43,258
+points colliding on every level at once is
+very unlikely.
+
+66
+00:04:43,608 --> 00:04:48,020
+We checked a million random pairs of
+points, not counting any level where
+
+67
+00:04:48,020 --> 00:04:52,250
+the two points fall in the same cell. Only
+1 pair received exactly the
+
+68
+00:04:52,250 --> 00:04:56,602
+same four slots on some level, and no pair
+did so on two or more levels.
+
+69
+00:04:56,952 --> 00:05:01,036
+Reason two: gradients from vertices
+sharing a slot are averaged
+
+70
+00:05:01,036 --> 00:05:05,056
+during training. The paper explains with a
+3D scene: points on
+
+71
+00:05:05,056 --> 00:05:08,816
+a surface have large gradients, points in
+empty space have
+
+72
+00:05:08,816 --> 00:05:12,187
+small ones, so the slot ends up serving
+the surface.
+
+73
+00:05:12,537 --> 00:05:17,040
+Reason three: the MLP that follows helps
+untangle the mixed information.
+
+74
+00:05:17,040 --> 00:05:21,480
+In its 3D reconstruction experiments, the
+paper tried replacing it with
+
+75
+00:05:21,480 --> 00:05:24,856
+a single linear layer, and quality dropped
+noticeably.
+
+76
+00:05:25,206 --> 00:05:29,323
+But an image has no empty space; every
+pixel matters equally.
+
+77
+00:05:29,323 --> 00:05:33,709
+Does reason two still hold for images? We
+ran our own experiment.
+
+78
+00:05:34,059 --> 00:05:38,442
+We scaled the loss weight of the left half
+of the test image down to
+
+79
+00:05:38,442 --> 00:05:42,117
+one percent, pretending it does not
+matter. With a small,
+
+80
+00:05:42,117 --> 00:05:46,564
+collision-heavy table, PSNR on the right
+half rose by more than 8 dB.
+
+81
+00:05:46,914 --> 00:05:51,107
+The same weighting on a large,
+collision-free table adds far less:
+
+82
+00:05:51,107 --> 00:05:55,046
+1.6 dB on average, and it varies a lot
+from run to run. So the
+
+83
+00:05:55,046 --> 00:05:58,984
+mechanism is real, but only when samples
+differ in importance.
+
+84
+00:05:58,984 --> 00:06:02,987
+When every pixel matters equally, a
+collision is simply a loss.
+
+85
+00:06:03,337 --> 00:06:05,945
+Now let us write the whole pipeline as
+formulas.
+
+86
+00:06:06,295 --> 00:06:09,998
+Step one, choose each level's resolution:
+start from the
+
+87
+00:06:09,998 --> 00:06:13,768
+coarsest and multiply by a fixed factor b
+at every level.
+
+88
+00:06:14,118 --> 00:06:17,632
+Step two, scale the coordinate by this
+level's resolution,
+
+89
+00:06:17,632 --> 00:06:20,966
+then round down and up to get the
+surrounding vertices.
+
+90
+00:06:21,316 --> 00:06:24,462
+Step three, pass the vertex coordinates
+through the hash
+
+91
+00:06:24,462 --> 00:06:27,722
+function to get a table position, and look
+up the feature.
+
+92
+00:06:28,072 --> 00:06:30,976
+Step four, interpolate, using the
+fractional
+
+93
+00:06:30,976 --> 00:06:33,418
+part of the coordinate as the weight.
+
+94
+00:06:33,768 --> 00:06:37,136
+Finally, 16 levels with 2 numbers each are
+
+95
+00:06:37,136 --> 00:06:41,065
+concatenated into 32 numbers and sent to
+the MLP.
+
+96
+00:06:41,415 --> 00:06:45,854
+These are all the hyperparameters. The
+paper says only two need tuning
+
+97
+00:06:45,854 --> 00:06:50,039
+per task: the table size T and the
+resolution of the finest level.
+
+98
+00:06:50,389 --> 00:06:53,344
+First, our own experiment. The same test
+image,
+
+99
+00:06:53,344 --> 00:06:56,174
+ten thousand training steps for every
+method.
+
+100
+00:06:56,524 --> 00:07:01,911
+No encoding: 17.4 dB. Frequency encoding:
+about 32.6, and each
+
+101
+00:07:01,911 --> 00:07:07,038
+step takes roughly three times as long as
+the hash version.
+
+102
+00:07:07,388 --> 00:07:13,777
+A hash table with 2 to the 18th slots:
+40.1 dB, and the small text is crisp.
+
+103
+00:07:14,127 --> 00:07:19,635
+But one result should be stated plainly:
+on this image, the version with no hashing
+
+104
+00:07:19,635 --> 00:07:24,745
+at all, storing a full grid at every
+level, does at least as well: 40.7 dB on
+
+105
+00:07:24,745 --> 00:07:29,855
+average. The gap is smaller than the
+variation between its own repeated runs.
+
+106
+00:07:30,205 --> 00:07:35,617
+The reason is simple: the image is only
+1024 by 1024 pixels, so the full grids
+
+107
+00:07:35,617 --> 00:07:41,168
+fit anyway. Our reading is that hashing
+pays off only when the grids do not fit.
+
+108
+00:07:41,518 --> 00:07:47,071
+Shrink the table to 2 to the 14th slots
+and only a fifth of the parameters
+
+109
+00:07:47,071 --> 00:07:52,774
+remain, yet PSNR is still 32.7. Shrink it
+further and quality falls quickly.
+
+110
+00:07:53,124 --> 00:07:57,066
+Now the paper's own results. The table is
+not only for images.
+
+111
+00:07:57,416 --> 00:08:02,846
+The best-known application is NeRF, a
+method that reconstructs 3D scenes from
+
+112
+00:08:02,846 --> 00:08:08,628
+photos. The original version trains for
+hours and reports an average PSNR of 31.0.
+
+113
+00:08:08,978 --> 00:08:16,641
+Instant-NGP reaches 31.4 after 15 seconds
+of training, and 33.2 after 5 minutes.
+
+114
+00:08:16,991 --> 00:08:20,843
+The paper also runs a control: the same
+implementation with
+
+115
+00:08:20,843 --> 00:08:24,761
+the hash encoding swapped back to
+frequency encoding and the
+
+116
+00:08:24,761 --> 00:08:28,417
+MLP enlarged to match reaches only 30.1
+after 5 minutes.
+
+117
+00:08:28,767 --> 00:08:32,155
+In other words, the speed is not only good
+engineering. The
+
+118
+00:08:32,155 --> 00:08:35,659
+key is the combination of the hash
+encoding with a small MLP.
+
+119
+00:08:36,009 --> 00:08:37,722
+Finally, the limitations.
+
+120
+00:08:38,072 --> 00:08:41,720
+First, collisions have a cost. On our test
+image, a table
+
+121
+00:08:41,720 --> 00:08:45,431
+that is too small smears the small text; a
+somewhat larger
+
+122
+00:08:45,431 --> 00:08:48,951
+one keeps the text readable but leaves
+grainy speckles.
+
+123
+00:08:49,301 --> 00:08:52,958
+The paper also notes that this graininess
+is most visible
+
+124
+00:08:52,958 --> 00:08:56,615
+on 3D shapes, and did not disappear with
+longer training.
+
+125
+00:08:56,965 --> 00:09:01,133
+Second, the MLP is small. In the 3D
+reconstruction experiments,
+
+126
+00:09:01,133 --> 00:09:04,904
+on a scene with complex reflections it
+loses to two other
+
+127
+00:09:04,904 --> 00:09:09,138
+methods, and the authors attribute this to
+the much smaller MLP.
+
+128
+00:09:09,488 --> 00:09:13,800
+Third, speed is tied to hardware. The
+paper observes that on their
+
+129
+00:09:13,800 --> 00:09:18,244
+GPU, performance drops clearly once the
+table passes a certain size,
+
+130
+00:09:18,244 --> 00:09:22,426
+and attributes this to the table no longer
+fitting in the cache.
+
+131
+00:09:22,776 --> 00:09:29,433
+One more thing. A figure in the paper says
+the hash version is "over 8× faster", but
+
+132
+00:09:29,433 --> 00:09:35,774
+dividing the times printed in that same
+figure, 12:45 by 1:48, gives about 7.1×.
+
+133
+00:09:36,124 --> 00:09:38,758
+The conclusion stands, but when reading a
+paper
+
+134
+00:09:38,758 --> 00:09:41,112
+it is worth going back to the raw numbers.
+
+135
+00:09:41,462 --> 00:09:46,044
+These "seconds and minutes" figures also
+come with a condition: that
+
+136
+00:09:46,044 --> 00:09:50,490
+is heavily optimized GPU code. The paper
+itself notes speed-ups on
+
+137
+00:09:50,490 --> 00:09:54,398
+the order of ten times over a naive Python
+implementation.
+
+138
+00:09:54,748 --> 00:09:58,693
+To sum up: a fixed-size table that
+tolerates collisions remembers
+
+139
+00:09:58,693 --> 00:10:02,032
+the detail, and a tiny MLP only interprets
+it. Multiple
+
+140
+00:10:02,032 --> 00:10:06,039
+resolutions keep collisions from happening
+on every level at once.
+
+141
+00:10:06,389 --> 00:10:09,515
+Next time, we take this table into 3D and
+see how
+
+142
+00:10:09,515 --> 00:10:12,386
+it rebuilds a scene from a handful of
+photos.
