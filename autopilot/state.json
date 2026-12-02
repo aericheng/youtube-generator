@@ -1,0 +1,53 @@
+{
+ "note": "Explainer autopilot state. Edited by each scheduled run (see RUNBOOK.md). paused=true stops all work.",
+ "paused": false,
+ "lock": {
+  "since": "2026-12-03T03:18:43+08:00",
+  "by": "scheduled run"
+ },
+ "current": {
+  "ep": "s4/ep03",
+  "paper": "Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields",
+  "arxiv": "2111.12077",
+  "stage": "S2",
+  "started": "2026-12-03T03:18:43+08:00",
+  "notes": [
+   "S1 done 2026-12-03 03:40: paper.pdf v3 (18 p), facts.md 670 lines, verifier PASS after 2nd round (tilde quotes, p.13, ICCV refs fixed)"
+  ]
+ },
+ "queue": [
+  {
+   "ep": "s4/ep04",
+   "paper": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+   "arxiv": "2308.04079"
+  },
+  {
+   "ep": "s4/ep05",
+   "paper": "DUSt3R: Geometric 3D Vision Made Easy",
+   "arxiv": "2312.14132"
+  },
+  {
+   "ep": "s4/ep06",
+   "paper": "VGGT: Visual Geometry Grounded Transformer",
+   "arxiv": "2503.11651"
+  },
+  {
+   "ep": "s4/ep07",
+   "paper": "Efficiently Reconstructing Dynamic Scenes One D4RT at a Time",
+   "arxiv": "2512.08924"
+  }
+ ],
+ "done": [
+  {
+   "ep": "s4/ep01",
+   "video_id": "iu6-ULTrlhc",
+   "public": true
+  },
+  {
+   "ep": "s4/ep02",
+   "video_id": "__k5CY8sNQo",
+   "public": true
+  }
+ ],
+ "history": []
+}

@@ -66,3 +66,6 @@ TASK-STATE.local.md
 secrets/
 publish/branding/out/Avatar*.png
 publish/branding/out/Banner*.png
+autopilot/heartbeat.txt
+autopilot/notices/
+s*/ep*/TASK-STATE.md
