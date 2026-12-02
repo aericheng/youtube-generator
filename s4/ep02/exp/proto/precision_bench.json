@@ -1,0 +1,102 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch_compile": "not used: triton is not installed in this venv (Windows)"
+ },
+ "results": [
+  {
+   "model": "hash",
+   "precision": "fp32",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 32.51204319996759,
+   "mean_loss_last20": 0.0015836760692764073,
+   "finite": true,
+   "peak_mem_gib": 2.3234424591064453
+  },
+  {
+   "model": "hash",
+   "precision": "tf32",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 30.06966120004654,
+   "mean_loss_last20": 0.0015559618477709591,
+   "finite": true,
+   "peak_mem_gib": 2.3234424591064453
+  },
+  {
+   "model": "hash",
+   "precision": "bf16",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 26.527347599621862,
+   "mean_loss_last20": 0.0016198416939005255,
+   "finite": true,
+   "peak_mem_gib": 2.3234424591064453
+  },
+  {
+   "model": "hash",
+   "precision": "fp16",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 26.962748399935663,
+   "mean_loss_last20": 0.0015446081524714828,
+   "finite": true,
+   "peak_mem_gib": 2.3234434127807617
+  },
+  {
+   "model": "freq",
+   "precision": "fp32",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 120.46780199976638,
+   "mean_loss_last20": 0.013519353698939085,
+   "finite": true,
+   "peak_mem_gib": 6.406130313873291
+  },
+  {
+   "model": "freq",
+   "precision": "tf32",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 97.50020679971203,
+   "mean_loss_last20": 0.013837097957730294,
+   "finite": true,
+   "peak_mem_gib": 6.406130313873291
+  },
+  {
+   "model": "freq",
+   "precision": "bf16",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 57.910371200181544,
+   "mean_loss_last20": 0.013656226126477123,
+   "finite": true,
+   "peak_mem_gib": 3.3726682662963867
+  },
+  {
+   "model": "freq",
+   "precision": "fp16",
+   "batch_rays": 4096,
+   "n_samples": 128,
+   "steps": 300,
+   "ms_per_step": 59.25225200038403,
+   "mean_loss_last20": 0.0137637157458812,
+   "finite": true,
+   "peak_mem_gib": 3.372669219970703
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "written": "2026-12-02 13:44:06",
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch_compile": "not used: triton is not installed in this venv (Windows)",
+  "deterministic_algorithms": false,
+  "tf32_matmul": false
+ },
+ "code_sha256_now": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+ },
+ "depth_definitions": {
+  "exp": "E[t] = sum_i w_i (t_i + delta_i/2): expected depth with the centre of each quadrature interval [t_i, t_i + delta_i]; columns depth_* / exp_*",
+  "med": "t where the transmittance T(t) falls to 0.5, sigma piecewise constant on each interval: t_i + ln(2 T_i) / sigma_i in the first interval with T_i > 0.5 >= T_{i+1}; pixels where T never reaches 0.5 are left out (fraction in med_valid_frac); columns med_*",
+  "exp_start": "prototype definition sum_i w_i t_i (interval start), kept for comparison; columns exp_start_*",
+  "expn": "exp / acc (acc = sum_i w_i): removes the pull towards the camera by the white remainder when acc < 1 (experiment D: expn_signed_med; acc_med = median of acc over GT-surface pixels)",
+  "cov1": "_cov1 = mean |error| only over GT-surface pixels with GT alpha = 1 (excludes partly covered silhouette pixels)",
+  "errors": "prediction - GT on pixels where the GT depth is finite; signed median < 0 = prediction nearer"
+ },
+ "psnr_definition": "per test view PSNR (MAX = 1, prediction clipped to [0,1], composited on white), then the mean over the views",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "variants": {
+  "with_dir": "experiment A hash_T19 (same seeds, final evaluation at step 10000)",
+  "no_dir": "F/runs/nodir_s{seed}: colour MLP sees only the 16 features"
+ },
+ "highlight_rule": "GT sphere pixels with min(R,G,B) > 0.6",
+ "highlight_scores": {
+  "0": 55,
+  "1": 50,
+  "2": 66,
+  "3": 63,
+  "4": 55,
+  "5": 52,
+  "6": 54,
+  "7": 62,
+  "8": 35,
+  "9": 64,
+  "10": 57,
+  "11": 33,
+  "12": 57,
+  "13": 46,
+  "14": 62,
+  "15": 59,
+  "16": 68,
+  "17": 37,
+  "18": 60,
+  "19": 35,
+  "20": 49,
+  "21": 54,
+  "22": 66,
+  "23": 63,
+  "24": 43
+ },
+ "variant_cfg": {
+  "model": "hash",
+  "L": 16,
+  "F": 2,
+  "log2T": 19,
+  "n_min": 16,
+  "n_max": 512,
+  "density_act": "trunc_exp",
+  "init_scale": 0.0001,
+  "grad_mode": "atomic",
+  "color_dir": "none"
+ },
+ "region_definition": "sphere = test pixels whose GT id (centre ray) is 3; rest = all other pixels incl. background; per view PSNR of the region's mean squared error, then the mean over views",
+ "recon_views": [
+  23,
+  8,
+  16
+ ],
+ "recon_rule": "the 2 fixed C1 test views + the other test view with the most GT sphere pixels whose min(R,G,B) > 0.6 (specular highlight); seed 0 final models rendered with 128 samples",
+ "runs": {
+  "nodir_s0": {
+   "name": "nodir_s0",
+   "cfg": {
+    "model": "hash",
+    "L": 16,
+    "F": 2,
+    "log2T": 19,
+    "n_min": 16,
+    "n_max": 512,
+    "density_act": "trunc_exp",
+    "init_scale": 0.0001,
+    "grad_mode": "atomic",
+    "color_dir": "none"
+   },
+   "train": {
+    "seed": 0,
+    "steps": 10000,
+    "batch_rays": 4096,
+    "n_samples": 128,
+    "precision": "bf16",
+    "lr": 0.01,
+    "betas": [
+     0.9,
+     0.99
+    ],
+    "eps": 1e-15,
+    "mlp_weight_decay": 1e-06,
+    "train_views": "all",
+    "eval_samples": null,
+    "eval_chunk_rays": 8192,
+    "warmup_steps": 50,
+    "eval_extras": true,
+    "final_eval_s512": false,
+    "cache_code_key": true
+   },
+   "eval_steps": [],
+   "data": "C:\\Users\\user\\Desktop\\dev\\youtube generator\\s4\\ep02\\exp\\data",
+   "ckpt_steps": null,
+   "code_sha256": {
+    "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+    "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+    "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+    "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+   },
+   "finished": "2026-12-02 13:34:31",
+   "levels_N_l": [
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    64,
+    80,
+    101,
+    128,
+    161,
+    203,
+    256,
+    322,
+    406,
+    512
+   ],
+   "dense_levels": 7,
+   "params": {
+    "encoding": 10524952,
+    "mlp": 8595
+   },
+   "ms_per_step": 25.62089734666293,
+   "ms_per_step_definition": "mean over steps 51..10000 (evaluation time excluded)",
+   "wall_s_total": 256.22612179932185,
+   "peak_mem_train_gib": 2.374220848083496,
+   "n_train_views": 100,
+   "train_view_indices": null,
+   "env": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch_compile": "not used: triton is not installed in this venv (Windows)",
+    "deterministic_algorithms": false,
+    "tf32_matmul": false
+   }
+  },
+  "nodir_s1": {
+   "name": "nodir_s1",
+   "cfg": {
+    "model": "hash",
+    "L": 16,
+    "F": 2,
+    "log2T": 19,
+    "n_min": 16,
+    "n_max": 512,
+    "density_act": "trunc_exp",
+    "init_scale": 0.0001,
+    "grad_mode": "atomic",
+    "color_dir": "none"
+   },
+   "train": {
+    "seed": 1,
+    "steps": 10000,
+    "batch_rays": 4096,
+    "n_samples": 128,
+    "precision": "bf16",
+    "lr": 0.01,
+    "betas": [
+     0.9,
+     0.99
+    ],
+    "eps": 1e-15,
+    "mlp_weight_decay": 1e-06,
+    "train_views": "all",
+    "eval_samples": null,
+    "eval_chunk_rays": 8192,
+    "warmup_steps": 50,
+    "eval_extras": true,
+    "final_eval_s512": false,
+    "cache_code_key": true
+   },
+   "eval_steps": [],
+   "data": "C:\\Users\\user\\Desktop\\dev\\youtube generator\\s4\\ep02\\exp\\data",
+   "ckpt_steps": null,
+   "code_sha256": {
+    "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+    "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+    "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+    "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+   },
+   "finished": "2026-12-02 13:39:12",
+   "levels_N_l": [
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    64,
+    80,
+    101,
+    128,
+    161,
+    203,
+    256,
+    322,
+    406,
+    512
+   ],
+   "dense_levels": 7,
+   "params": {
+    "encoding": 10524952,
+    "mlp": 8595
+   },
+   "ms_per_step": 25.624084271368893,
+   "ms_per_step_definition": "mean over steps 51..10000 (evaluation time excluded)",
+   "wall_s_total": 256.26160020020325,
+   "peak_mem_train_gib": 2.3739919662475586,
+   "n_train_views": 100,
+   "train_view_indices": null,
+   "env": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch_compile": "not used: triton is not installed in this venv (Windows)",
+    "deterministic_algorithms": false,
+    "tf32_matmul": false
+   }
+  },
+  "nodir_s2": {
+   "name": "nodir_s2",
+   "cfg": {
+    "model": "hash",
+    "L": 16,
+    "F": 2,
+    "log2T": 19,
+    "n_min": 16,
+    "n_max": 512,
+    "density_act": "trunc_exp",
+    "init_scale": 0.0001,
+    "grad_mode": "atomic",
+    "color_dir": "none"
+   },
+   "train": {
+    "seed": 2,
+    "steps": 10000,
+    "batch_rays": 4096,
+    "n_samples": 128,
+    "precision": "bf16",
+    "lr": 0.01,
+    "betas": [
+     0.9,
+     0.99
+    ],
+    "eps": 1e-15,
+    "mlp_weight_decay": 1e-06,
+    "train_views": "all",
+    "eval_samples": null,
+    "eval_chunk_rays": 8192,
+    "warmup_steps": 50,
+    "eval_extras": true,
+    "final_eval_s512": false,
+    "cache_code_key": true
+   },
+   "eval_steps": [],
+   "data": "C:\\Users\\user\\Desktop\\dev\\youtube generator\\s4\\ep02\\exp\\data",
+   "ckpt_steps": null,
+   "code_sha256": {
+    "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+    "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+    "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+    "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+   },
+   "finished": "2026-12-02 13:43:54",
+   "levels_N_l": [
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    64,
+    80,
+    101,
+    128,
+    161,
+    203,
+    256,
+    322,
+    406,
+    512
+   ],
+   "dense_levels": 7,
+   "params": {
+    "encoding": 10524952,
+    "mlp": 8595
+   },
+   "ms_per_step": 25.61821589949564,
+   "ms_per_step_definition": "mean over steps 51..10000 (evaluation time excluded)",
+   "wall_s_total": 256.20297330000903,
+   "peak_mem_train_gib": 2.3739919662475586,
+   "n_train_views": 100,
+   "train_view_indices": null,
+   "env": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch_compile": "not used: triton is not installed in this venv (Windows)",
+    "deterministic_algorithms": false,
+    "tf32_matmul": false
+   }
+  }
+ }
+}

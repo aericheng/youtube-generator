@@ -1,0 +1,100 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "written": "2026-12-02 10:56:17",
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch_compile": "not used: triton is not installed in this venv (Windows)",
+  "deterministic_algorithms": false,
+  "tf32_matmul": false
+ },
+ "code_sha256_now": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+ },
+ "depth_definitions": {
+  "exp": "E[t] = sum_i w_i (t_i + delta_i/2): expected depth with the centre of each quadrature interval [t_i, t_i + delta_i]; columns depth_* / exp_*",
+  "med": "t where the transmittance T(t) falls to 0.5, sigma piecewise constant on each interval: t_i + ln(2 T_i) / sigma_i in the first interval with T_i > 0.5 >= T_{i+1}; pixels where T never reaches 0.5 are left out (fraction in med_valid_frac); columns med_*",
+  "exp_start": "prototype definition sum_i w_i t_i (interval start), kept for comparison; columns exp_start_*",
+  "expn": "exp / acc (acc = sum_i w_i): removes the pull towards the camera by the white remainder when acc < 1 (experiment D: expn_signed_med; acc_med = median of acc over GT-surface pixels)",
+  "cov1": "_cov1 = mean |error| only over GT-surface pixels with GT alpha = 1 (excludes partly covered silhouette pixels)",
+  "errors": "prediction - GT on pixels where the GT depth is finite; signed median < 0 = prediction nearer"
+ },
+ "psnr_definition": "per test view PSNR (MAX = 1, prediction clipped to [0,1], composited on white), then the mean over the views",
+ "source_run": "A/runs/hash_T19_s0 (checkpoints ckpt_step{N}.pt saved during that run)",
+ "source_run_code_sha256": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "84ab8e698a96c15d9878e71e20c4d3c23422ba972c8b531c2fbf2506c9ec5d5c"
+ },
+ "snapshot_steps": [
+  0,
+  10,
+  30,
+  100,
+  300,
+  1000,
+  3000,
+  10000
+ ],
+ "test_view_ids": [
+  23,
+  8
+ ],
+ "snapshot_render": "128 samples per ray; depth png = med depth, turbo colour map clipped to the GT depth range of that view, blended onto white with the accumulated opacity; acc png = grey",
+ "depth_colour_range": {
+  "23": {
+   "lo": 2.372314929962158,
+   "hi": 4.185508728027344
+  },
+  "8": {
+   "lo": 2.4945168495178223,
+   "hi": 4.0496368408203125
+  }
+ },
+ "slice": {
+  "z": -0.1,
+  "why": "between the sphere centre (z = -0.08) and the box centre (z = -0.12)",
+  "x_range": [
+   -1,
+   1
+  ],
+  "y_range": [
+   -1,
+   1
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "sample": "pixel centres",
+  "orientation": "row 0 = +y, column 0 = -x",
+  "png": "magma colour map of alpha0 = 1 - exp(-sigma delta0)"
+ },
+ "delta0": 0.01257446268860726,
+ "delta0_definition": "mean (far - near)/128 over all 15316671 training rays",
+ "iou_definition": "IoU of {alpha0 > 0.5} and GT occupancy (sdf < 0) on the 512x512 slice",
+ "floater_definition": "fraction of the {alpha0 > 0.5} cells with sdf > 0.05 (outside every object, farther than 0.05 from the surface)",
+ "rays_file": "C/rays.json",
+ "ray_w_steps": [
+  0,
+  100,
+  1000,
+  10000
+ ],
+ "pred_occupied_definition": {
+  "rule": "predicted occupied <=> alpha0 = 1 - exp(-sigma * delta0) > 0.5 <=> sigma > ln 2 / delta0",
+  "delta0": 0.01257446268860726,
+  "sigma_threshold": 55.1234034984216,
+  "why": "alpha0 is the opacity of one average sample interval of the 128-sample training rays (delta0 = mean (far - near)/128 over the training rays); > 0.5 = that interval alone stops more than half of the light. Same definition as n_pred_occupied / iou / floater_frac in C/slice_metrics.csv."
+ }
+}

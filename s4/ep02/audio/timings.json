@@ -1,0 +1,506 @@
+[
+ {
+  "id": "s1_01",
+  "seg": 1,
+  "start": 0.0,
+  "end": 3.4776,
+  "dur": 3.4776,
+  "en": "Can a network learn a 3D scene just from photos of it?"
+ },
+ {
+  "id": "s1_02",
+  "seg": 1,
+  "start": 3.8276,
+  "end": 12.8576,
+  "dur": 9.0299,
+  "en": "We give it 100 photos, each camera's position, direction and focal length, and a box around the scene. No 3D model, no depth."
+ },
+ {
+  "id": "s1_03",
+  "seg": 1,
+  "start": 13.2076,
+  "end": 19.9118,
+  "dur": 6.7043,
+  "en": "A correction: last episode we said a handful of photos; we actually use 100. Fewer photos come later."
+ },
+ {
+  "id": "s1_04",
+  "seg": 1,
+  "start": 20.2618,
+  "end": 26.3281,
+  "dur": 6.0663,
+  "en": "After training, it renders views no camera took, and a depth map, without ever seeing depth."
+ },
+ {
+  "id": "s1_05",
+  "seg": 1,
+  "start": 26.6781,
+  "end": 41.1369,
+  "dur": 14.4588,
+  "en": "This is NeRF. The original paper trains each scene for about 1 to 2 days on one V100. Last episode's Instant-NGP reports seconds to minutes, on its own setup; the times can't simply be divided."
+ },
+ {
+  "id": "s1_06",
+  "seg": 1,
+  "start": 41.4869,
+  "end": 47.4299,
+  "dur": 5.943,
+  "en": "Today: how NeRF works, what the hash table does in 3D, and last episode's open question."
+ },
+ {
+  "id": "s2_01",
+  "seg": 2,
+  "start": 47.7799,
+  "end": 53.0753,
+  "dur": 5.2954,
+  "en": "Last episode, an image was a function: x and y go in, a color comes out."
+ },
+ {
+  "id": "s2_02",
+  "seg": 2,
+  "start": 53.4253,
+  "end": 66.4679,
+  "dur": 13.0426,
+  "en": "This time, a whole 3D scene is a function. In go a position and a viewing direction. Out come a density, σ, and a color. The paper calls this a neural radiance field, or NeRF."
+ },
+ {
+  "id": "s2_03",
+  "seg": 2,
+  "start": 66.8179,
+  "end": 75.9393,
+  "dur": 9.1214,
+  "en": "In the paper, density is the chance, per unit distance, that a ray stops at that point. Zero is empty air; large is solid."
+ },
+ {
+  "id": "s2_04",
+  "seg": 2,
+  "start": 76.2892,
+  "end": 83.5893,
+  "dur": 7.3001,
+  "en": "Color depends on direction: a point can look different from different angles, like a highlight. Only our red sphere has one."
+ },
+ {
+  "id": "s2_05",
+  "seg": 2,
+  "start": 83.9393,
+  "end": 92.9465,
+  "dur": 9.0072,
+  "en": "Last time, every pixel had an answer. Here, nobody can tell us the density or color at a mid-air point; we only have photos."
+ },
+ {
+  "id": "s3_01",
+  "seg": 3,
+  "start": 93.2965,
+  "end": 105.6796,
+  "dur": 12.3831,
+  "en": "Think of a pinhole camera: each pixel gets one ray, from the camera's center through that pixel. The camera's position, direction and focal length fix every ray; that's why we need camera poses."
+ },
+ {
+  "id": "s3_02",
+  "seg": 3,
+  "start": 106.0296,
+  "end": 114.5237,
+  "dur": 8.4941,
+  "en": "Write a ray as r(t) = o + td: o is the camera center, d the direction, t the distance traveled."
+ },
+ {
+  "id": "s3_03",
+  "seg": 3,
+  "start": 114.8737,
+  "end": 122.134,
+  "dur": 7.2604,
+  "en": "We only keep the part between near and far: in our setup, where the ray enters and leaves the scene box."
+ },
+ {
+  "id": "s3_04",
+  "seg": 3,
+  "start": 122.484,
+  "end": 128.7046,
+  "dur": 6.2206,
+  "en": "Along it, we take a row of samples and ask the function at each one: what are your density and color?"
+ },
+ {
+  "id": "s3_05",
+  "seg": 3,
+  "start": 129.0546,
+  "end": 137.8118,
+  "dur": 8.7572,
+  "en": "A rule, coming next, combines these answers into the pixel's color. It's differentiable, so photo errors flow back to every sample."
+ },
+ {
+  "id": "s3_06",
+  "seg": 3,
+  "start": 138.1618,
+  "end": 150.7127,
+  "dur": 12.5509,
+  "en": "The photos we measure with are 400 by 400, so 160,000 rays each. Each training step draws 4,096 random rays from all photos, as the paper does."
+ },
+ {
+  "id": "s4_01",
+  "seg": 4,
+  "start": 151.0627,
+  "end": 158.9645,
+  "dur": 7.9018,
+  "en": "In continuous form, the pixel color sums along the ray: density, times the chance light gets there unblocked, times color."
+ },
+ {
+  "id": "s4_02",
+  "seg": 4,
+  "start": 159.3145,
+  "end": 167.3575,
+  "dur": 8.043,
+  "en": "With samples instead: δ is the gap between neighbors, and α is how much light each short stretch blocks, from 0 to 1."
+ },
+ {
+  "id": "s4_03",
+  "seg": 4,
+  "start": 167.7075,
+  "end": 179.5771,
+  "dur": 11.8695,
+  "en": "T is the light left at a sample: earlier stretches' leftover fractions, multiplied. Each sample's weight, w, is T times α, and the pixel color is the weighted sum of sample colors."
+ },
+ {
+  "id": "s4_04",
+  "seg": 4,
+  "start": 179.9271,
+  "end": 185.7617,
+  "dur": 5.8346,
+  "en": "The paper calls this classic alpha compositing, stacking see-through layers, and it's differentiable."
+ },
+ {
+  "id": "s4_05",
+  "seg": 4,
+  "start": 186.1117,
+  "end": 194.9117,
+  "dur": 8.8,
+  "en": "Toy example: four samples, 0.1 apart. The first is blue air, density zero; the other three each block half the light."
+ },
+ {
+  "id": "s4_06",
+  "seg": 4,
+  "start": 195.2617,
+  "end": 210.9371,
+  "dur": 15.6754,
+  "en": "Weights: 0, 0.5, 0.25, 0.125. Air's color never reaches the pixel, and later solid samples are partly hidden by earlier ones. So the weight peaks at the first solid sample, marking the surface."
+ },
+ {
+  "id": "s4_07",
+  "seg": 4,
+  "start": 211.2871,
+  "end": 219.1078,
+  "dur": 7.8207,
+  "en": "In training, each ray is cut into equal bins, one random point per bin, so the network sees continuous positions."
+ },
+ {
+  "id": "s4_08",
+  "seg": 4,
+  "start": 219.4578,
+  "end": 229.0686,
+  "dur": 9.6107,
+  "en": "Now a real ray in our trained model. Nobody told the network where the surface is. The triangle marks the half-blocked point: where half the light has been blocked."
+ },
+ {
+  "id": "s4_09",
+  "seg": 4,
+  "start": 229.4186,
+  "end": 238.3236,
+  "dur": 8.9051,
+  "en": "On this ray, the weight peaks 0.003 scene units from the true surface, about 0.2 training sampling gaps."
+ },
+ {
+  "id": "s4_10",
+  "seg": 4,
+  "start": 238.6736,
+  "end": 244.4837,
+  "dur": 5.8101,
+  "en": "Here's the same ray at steps 0, 100, 1,000 and 10,000."
+ },
+ {
+  "id": "s5_01",
+  "seg": 5,
+  "start": 244.8337,
+  "end": 251.5424,
+  "dur": 6.7086,
+  "en": "The loss only compares rendered pixels with photo pixels, as squared error; depth and shape never appear."
+ },
+ {
+  "id": "s5_02",
+  "seg": 5,
+  "start": 251.8924,
+  "end": 257.9866,
+  "dur": 6.0943,
+  "en": "Error flows back to every sample; by our math, each correction is capped by that sample's weight."
+ },
+ {
+  "id": "s5_03",
+  "seg": 5,
+  "start": 258.3366,
+  "end": 271.5245,
+  "dur": 13.1879,
+  "en": "The color correction scales with the weight. In models that output log-density, like ours and Instant-NGP's, the density correction is at most the weight. So empty air with near-zero weight gets almost none."
+ },
+ {
+  "id": "s5_04",
+  "seg": 5,
+  "start": 271.8745,
+  "end": 281.5754,
+  "dur": 9.701,
+  "en": "With one photo, an orange pixel could come from orange stuff anywhere along its ray. Add a second camera, and in this toy setup only the crossing point fits both."
+ },
+ {
+  "id": "s5_05",
+  "seg": 5,
+  "start": 281.9254,
+  "end": 289.99,
+  "dur": 8.0645,
+  "en": "A hundred photos, a hundred such constraints; and the paper makes density depend on position alone, for consistency across views."
+ },
+ {
+  "id": "s5_06",
+  "seg": 5,
+  "start": 290.34,
+  "end": 305.3067,
+  "dur": 14.9667,
+  "en": "The network never saw the true shape; we built the scene. At step 10,000 the slice's overlap with it, the IoU, is 0.46: 74% of the outline band is filled, and 33% of the inside."
+ },
+ {
+  "id": "s5_07",
+  "seg": 5,
+  "start": 305.6567,
+  "end": 311.3624,
+  "dur": 5.7057,
+  "en": "Median depth error first gets within 10% of its final value at step 2,500."
+ },
+ {
+  "id": "s5_08",
+  "seg": 5,
+  "start": 311.7124,
+  "end": 322.321,
+  "dur": 10.6086,
+  "en": "With 3 photos, we get 44.7 dB on training photos and 10.4 dB on new views, far below the 34.6 dB with 100."
+ },
+ {
+  "id": "s5_09",
+  "seg": 5,
+  "start": 322.671,
+  "end": 328.6691,
+  "dur": 5.998,
+  "en": "For 3 photos, the test score is highest at our first check, step 500, then falls."
+ },
+ {
+  "id": "s6_01",
+  "seg": 6,
+  "start": 329.0191,
+  "end": 344.763,
+  "dur": 15.7439,
+  "en": "The original NeRF feeds position, after a positional encoding like last episode's frequency encoding, into one large MLP: eight layers of 256, then a few more. Every sample on every ray passes through it, so it's slow."
+ },
+ {
+  "id": "s6_02",
+  "seg": 6,
+  "start": 345.113,
+  "end": 360.4917,
+  "dur": 15.3788,
+  "en": "Now add last episode's table. A square's 4 corners become a cube's 8: bilinear becomes trilinear. The hash gets one more prime, for z. Each sample: 16 levels times 8 corners, 128 lookups, 32 numbers."
+ },
+ {
+  "id": "s6_03",
+  "seg": 6,
+  "start": 360.8417,
+  "end": 372.0809,
+  "dur": 11.2391,
+  "en": "Then two small MLPs. The first maps those numbers to 16 values, the first being log-density. The second alone adds the view direction and outputs color."
+ },
+ {
+  "id": "s6_04",
+  "seg": 6,
+  "start": 372.4309,
+  "end": 383.4895,
+  "dur": 11.0586,
+  "en": "How much does direction matter? NeRF's ablation removes one part at a time: the full model scores about 31 dB; without positional encoding, down by about 2.2."
+ },
+ {
+  "id": "s6_05",
+  "seg": 6,
+  "start": 383.8395,
+  "end": 392.1449,
+  "dur": 8.3054,
+  "en": "Without view direction, down by about 3.4: in PSNR, worse than losing the encoding. The paper names both as its biggest gains."
+ },
+ {
+  "id": "s6_06",
+  "seg": 6,
+  "start": 392.4949,
+  "end": 402.6752,
+  "dur": 10.1803,
+  "en": "In our scene, dropping direction changed sphere PSNR by −0.6 dB, with standard deviations of 0.5 and 1.1 dB."
+ },
+ {
+  "id": "s7_01",
+  "seg": 7,
+  "start": 403.0252,
+  "end": 412.4741,
+  "dur": 9.4489,
+  "en": "Last time's image had no empty space. Instant-NGP says a visible surface point has high visibility and density, both scaling its gradients."
+ },
+ {
+  "id": "s7_02",
+  "seg": 7,
+  "start": 412.8241,
+  "end": 428.5291,
+  "dur": 15.705,
+  "en": "Our reading: a sample's weight is visibility times its own opacity. And in a model that outputs log-density, like theirs and ours, no sample gets a correction bigger than its weight. But a cap is not a share, and every slot is shared, so we measure."
+ },
+ {
+  "id": "s7_03",
+  "seg": 7,
+  "start": 428.8791,
+  "end": 438.9111,
+  "dur": 10.032,
+  "en": "Our model starts as a uniform fog, so early on, empty space carries weight too; we measure at steps 100, 1,000 and 5,000."
+ },
+ {
+  "id": "s7_04",
+  "seg": 7,
+  "start": 439.2611,
+  "end": 449.2533,
+  "dur": 9.9922,
+  "en": "At step 100, empty space holds 94% of the corners and gets 53% of the gradient; at 5,000, 94% and 22%."
+ },
+ {
+  "id": "s7_05",
+  "seg": 7,
+  "start": 449.6033,
+  "end": 460.4064,
+  "dur": 10.8031,
+  "en": "At step 100, empty space gets about its share of the gradient, per corner and per visit; by step 5,000 it gets far less on both counts, as the paper says."
+ },
+ {
+  "id": "s8_01",
+  "seg": 8,
+  "start": 460.7564,
+  "end": 475.479,
+  "dur": 14.7226,
+  "en": "Our comparison: same code, scene and sampling; hash with two small MLPs versus frequency encoding with an 8 by 256 MLP, each with its own optimizer. Our NeRF-style model isn't the original NeRF."
+ },
+ {
+  "id": "s8_02",
+  "seg": 8,
+  "start": 475.829,
+  "end": 487.7002,
+  "dur": 11.8711,
+  "en": "In the 265 seconds hash needs for 10,000 steps, reaching 35.0 dB, the frequency model gets about 4,600 steps in, at 30.7 dB."
+ },
+ {
+  "id": "s8_03",
+  "seg": 8,
+  "start": 488.0502,
+  "end": 495.5294,
+  "dur": 7.4793,
+  "en": "Our numbers aren't comparable to the paper's: different hardware, pure PyTorch, our own 400 by 400 scene."
+ },
+ {
+  "id": "s8_04",
+  "seg": 8,
+  "start": 495.8794,
+  "end": 511.2422,
+  "dur": 15.3628,
+  "en": "In the paper's table, hash at 15 seconds is higher than NeRF's about 31, and by 5 minutes matches mip-NeRF, another listed method. With frequency encoding and a bigger MLP, the same code reaches about 30.1 in 5 minutes."
+ },
+ {
+  "id": "s8_05",
+  "seg": 8,
+  "start": 511.5922,
+  "end": 518.9196,
+  "dur": 7.3274,
+  "en": "The paper calls this a 20 to 60 times gain, comparing hash at 5 to 15 seconds with frequency at 5 minutes."
+ },
+ {
+  "id": "s8_06",
+  "seg": 8,
+  "start": 519.2696,
+  "end": 539.6306,
+  "dur": 20.361,
+  "en": "At 15 seconds, hash averages higher and is higher in 7 of 8 scenes; 20 times holds. At 5 seconds it averages about 29.3, below frequency, and is higher in 2; by average PSNR, 60 times doesn't hold. The conclusion stands, but as last time, check the raw numbers."
+ },
+ {
+  "id": "s9_01",
+  "seg": 9,
+  "start": 539.9806,
+  "end": 547.6952,
+  "dur": 7.7146,
+  "en": "NeRF needs known camera poses and one network per static scene. Fewer photos lower its scores, with no stated minimum."
+ },
+ {
+  "id": "s9_02",
+  "seg": 9,
+  "start": 548.0452,
+  "end": 550.4321,
+  "dur": 2.387,
+  "en": "With very few photos, ours breaks."
+ },
+ {
+  "id": "s9_03",
+  "seg": 9,
+  "start": 550.7821,
+  "end": 564.7163,
+  "dur": 13.9341,
+  "en": "NeRF renders one image with 150 to 200 million network queries, about 30 seconds on a V100. Instant-NGP's small MLP scores below mip-NeRF and NSVF on the reflective Materials scene."
+ },
+ {
+  "id": "s9_04",
+  "seg": 9,
+  "start": 565.0663,
+  "end": 569.2934,
+  "dur": 4.2271,
+  "en": "Our expected depth: distances along the ray, weighted and summed."
+ },
+ {
+  "id": "s9_05",
+  "seg": 9,
+  "start": 569.6434,
+  "end": 582.351,
+  "dur": 12.7076,
+  "en": "Divided by total weight, expected depth sits 0.014 scene units in front of the true surface, about 1.1 training sampling gaps; the half-blocked point sits almost exactly on the surface."
+ },
+ {
+  "id": "s9_06",
+  "seg": 9,
+  "start": 582.701,
+  "end": 590.4512,
+  "dur": 7.7502,
+  "en": "A thin spread of weight in front of the surface pulls the average toward the camera, and the offset shrinks when we train with denser sampling."
+ },
+ {
+  "id": "s9_07",
+  "seg": 9,
+  "start": 590.8012,
+  "end": 599.1803,
+  "dur": 8.3791,
+  "en": "Our code lacks the paper's two-pass sampling, an occupancy grid to skip empty space, and learning-rate decay; timings aren't comparable."
+ },
+ {
+  "id": "s10_01",
+  "seg": 10,
+  "start": 599.5303,
+  "end": 612.7006,
+  "dur": 13.1703,
+  "en": "Nobody showed the network any 3D; getting 100 photos right was enough for the surfaces to appear. Instant-NGP hands that memory to a hash table and reports seconds to minutes, on its own setup."
+ },
+ {
+  "id": "s10_02",
+  "seg": 10,
+  "start": 613.0506,
+  "end": 618.6123,
+  "dur": 5.5617,
+  "en": "In NeRF, the synthetic scenes sit in a small box; the real ones all face forward."
+ },
+ {
+  "id": "s10_03",
+  "seg": 10,
+  "start": 618.9623,
+  "end": 626.1704,
+  "dur": 7.2081,
+  "en": "Next: Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. Sources are in the description."
+ }
+]

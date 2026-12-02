@@ -1,0 +1,25 @@
+{
+ "note": "SPEC judgement item 16: added on 2026-12-02 after the formal C2 slices had been seen; descriptive only, not pre-registered",
+ "shell_width": 0.05,
+ "shell": "GT occupied pixels with -0.05 <= SDF < 0",
+ "interior": "GT occupied pixels with SDF < -0.05",
+ "sdf": "min over the scene.py objects of each exact object SDF (attrib.scene_sdf); approximate inside where objects touch or overlap",
+ "recall": "fraction of the class's pixels predicted occupied",
+ "precision": "fraction of the predicted occupied pixels that are GT occupied (SDF < 0)",
+ "predicted_occupied": {
+  "rule": "predicted occupied <=> alpha0 = 1 - exp(-sigma * delta0) > 0.5 <=> sigma > ln 2 / delta0",
+  "delta0": 0.01257446268860726,
+  "sigma_threshold": 55.1234034984216,
+  "why": "alpha0 is the opacity of one average sample interval of the 128-sample training rays (delta0 = mean (far - near)/128 over the training rays); > 0.5 = that interval alone stops more than half of the light. Same definition as n_pred_occupied / iou / floater_frac in C/slice_metrics.csv."
+ },
+ "slice_z": -0.1,
+ "grid": 512,
+ "final_step": 10000,
+ "thresholds": {
+  "shell_recall_min": 0.8,
+  "interior_recall_max": 0.5,
+  "precision_min": 0.9
+ },
+ "hollow_wording_ok": false,
+ "checks": "SDF < 0 reproduces C/slice/gt.npy; the predicted-occupied count equals n_pred_occupied of C/slice_metrics.csv at every step"
+}

@@ -1,0 +1,40 @@
+{
+ "n_views": 16,
+ "train_view_ids": [
+  0,
+  2,
+  3,
+  10,
+  11,
+  13,
+  17,
+  21,
+  30,
+  35,
+  59,
+  77,
+  79,
+  92,
+  93,
+  98
+ ],
+ "fps_order": [
+  0,
+  59,
+  13,
+  92,
+  77,
+  3,
+  17,
+  79,
+  98,
+  10,
+  35,
+  2,
+  21,
+  11,
+  30,
+  93
+ ],
+ "rule": "greedy farthest-point sampling on the training camera directions (angular distance), starting from train view 0; ids index frames.train of data/transforms.json"
+}

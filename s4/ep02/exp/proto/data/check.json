@@ -1,0 +1,37 @@
+{
+ "what": "|SDF| of the back-projected point o + depth*d w.r.t. the object id stored at that pixel",
+ "views": 125,
+ "points": 25000,
+ "samples_per_view": 200,
+ "rng_seed": 123,
+ "own_object_abs_sdf": {
+  "mean": 9.090140658431628e-07,
+  "median": 1.536900545544284e-07,
+  "p99": 1.789737138679805e-05,
+  "max": 0.00010549844475830905
+ },
+ "nearest_object_abs_sdf_max": 0.00010549844475830905,
+ "per_object_max": {
+  "ground": 1.030829506531994e-06,
+  "box": 5.907957292827781e-07,
+  "sphere": 6.691812644732398e-06,
+  "pillar_thick": 3.75755618563095e-05,
+  "pillar_mid": 6.737828713948221e-05,
+  "pillar_thin": 0.00010549844475830905,
+  "bar": 7.120371266003053e-05
+ },
+ "per_object_points": {
+  "ground": 14226,
+  "box": 5483,
+  "sphere": 4085,
+  "pillar_thick": 488,
+  "pillar_mid": 273,
+  "pillar_thin": 184,
+  "bar": 261
+ },
+ "background_pixels": 12424407,
+ "mask_id_mismatch_pixels": 0,
+ "points_outside_unit_cube": 0,
+ "passed": true,
+ "threshold": "own-object |SDF| < 1e-3 scene units (float32 renderer), no mask/id mismatch"
+}

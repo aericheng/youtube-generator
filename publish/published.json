@@ -1,0 +1,20 @@
+{
+ "s4e01": {
+  "video_id": "iu6-ULTrlhc",
+  "title": "Instant-NGP Explained: Why a Hash Table With Collisions Still Works",
+  "privacy": "public",
+  "captions": [
+   "zh-Hant",
+   "en"
+  ]
+ },
+ "s4e02": {
+  "video_id": "__k5CY8sNQo",
+  "title": "NeRF Explained: How 100 Photos Become a 3D Scene",
+  "privacy": "public",
+  "captions": [
+   "zh-Hant",
+   "en"
+  ]
+ }
+}

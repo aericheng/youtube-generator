@@ -1,0 +1,84 @@
+{
+ "config": "hash_T19, seed 0, first 2000 steps, 4096 rays x 128 samples, bf16, evaluation every 500 steps",
+ "original_run": "A/runs/hash_T19_s0",
+ "original_code_sha256": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "84ab8e698a96c15d9878e71e20c4d3c23422ba972c8b531c2fbf2506c9ec5d5c"
+ },
+ "rerun": "repro/runs/hash_T19_s0_2000",
+ "rerun_code_sha256": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+ },
+ "deterministic_algorithms": false,
+ "rows": [
+  {
+   "step": 500,
+   "psnr_orig": 30.33148224,
+   "psnr_rerun": 30.267999991103675,
+   "psnr_diff_db": -0.06348224889632448,
+   "exp_signed_orig": 0.00224257,
+   "exp_signed_rerun": 0.0020117759704589844,
+   "med_signed_orig": 0.01139402,
+   "med_signed_rerun": 0.011179924011230469,
+   "med_abs_med_orig": 0.01417089,
+   "med_abs_med_rerun": 0.014036417007446289
+  },
+  {
+   "step": 1000,
+   "psnr_orig": 32.03640129,
+   "psnr_rerun": 32.07023805932643,
+   "psnr_diff_db": 0.03383676932642743,
+   "exp_signed_orig": -0.00079703,
+   "exp_signed_rerun": -0.00153350830078125,
+   "med_signed_orig": 0.00778556,
+   "med_signed_rerun": 0.0075228214263916016,
+   "med_abs_med_orig": 0.01089001,
+   "med_abs_med_rerun": 0.010935068130493164
+  },
+  {
+   "step": 1500,
+   "psnr_orig": 32.91968685,
+   "psnr_rerun": 32.89892019470222,
+   "psnr_diff_db": -0.020766655297776992,
+   "exp_signed_orig": -0.00122392,
+   "exp_signed_rerun": -0.0023114681243896484,
+   "med_signed_orig": 0.00619006,
+   "med_signed_rerun": 0.006226301193237305,
+   "med_abs_med_orig": 0.00966978,
+   "med_abs_med_rerun": 0.0096435546875
+  },
+  {
+   "step": 2000,
+   "psnr_orig": 33.3242483,
+   "psnr_rerun": 33.24295064586443,
+   "psnr_diff_db": -0.08129765413556811,
+   "exp_signed_orig": -0.00150466,
+   "exp_signed_rerun": -0.0021817684173583984,
+   "med_signed_orig": 0.00715232,
+   "med_signed_rerun": 0.00701749324798584,
+   "med_abs_med_orig": 0.00992966,
+   "med_abs_med_rerun": 0.009896039962768555
+  }
+ ],
+ "max_abs_psnr_diff_db": 0.08129765413556811,
+ "mean_abs_psnr_diff_db": 0.04984583191402425,
+ "max_abs_exp_signed_diff": 0.0010875481243896484,
+ "max_abs_med_signed_diff": 0.00026273857360839883,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch_compile": "not used: triton is not installed in this venv (Windows)",
+  "deterministic_algorithms": false,
+  "tf32_matmul": false
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "written": "2026-12-02 13:16:56",
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch_compile": "not used: triton is not installed in this venv (Windows)",
+  "deterministic_algorithms": false,
+  "tf32_matmul": false
+ },
+ "code_sha256_now": {
+  "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+  "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+  "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+ },
+ "depth_definitions": {
+  "exp": "E[t] = sum_i w_i (t_i + delta_i/2): expected depth with the centre of each quadrature interval [t_i, t_i + delta_i]; columns depth_* / exp_*",
+  "med": "t where the transmittance T(t) falls to 0.5, sigma piecewise constant on each interval: t_i + ln(2 T_i) / sigma_i in the first interval with T_i > 0.5 >= T_{i+1}; pixels where T never reaches 0.5 are left out (fraction in med_valid_frac); columns med_*",
+  "exp_start": "prototype definition sum_i w_i t_i (interval start), kept for comparison; columns exp_start_*",
+  "expn": "exp / acc (acc = sum_i w_i): removes the pull towards the camera by the white remainder when acc < 1 (experiment D: expn_signed_med; acc_med = median of acc over GT-surface pixels)",
+  "cov1": "_cov1 = mean |error| only over GT-surface pixels with GT alpha = 1 (excludes partly covered silhouette pixels)",
+  "errors": "prediction - GT on pixels where the GT depth is finite; signed median < 0 = prediction nearer"
+ },
+ "psnr_definition": "per test view PSNR (MAX = 1, prediction clipped to [0,1], composited on white), then the mean over the views",
+ "test_psnr_db": 34.695294273216945,
+ "turntable_psnr_db": 33.90780566621386,
+ "med_abs_med": 0.007700681686401367,
+ "exp_signed_med": -0.0053310394287109375,
+ "train_wall_s": 1071.1695215998916,
+ "ms_per_step": 53.55655848119819,
+ "steps": 20000,
+ "depth_vmin": 2.3275372982025146,
+ "depth_vmax": 4.226185321807861,
+ "hyperparameters": {
+  "model": {
+   "model": "hash",
+   "L": 16,
+   "F": 2,
+   "log2T": 19,
+   "n_min": 16,
+   "n_max": 1024,
+   "density_act": "trunc_exp",
+   "init_scale": 0.0001,
+   "grad_mode": "atomic"
+  },
+  "train": {
+   "seed": 0,
+   "steps": 20000,
+   "batch_rays": 8192,
+   "n_samples": 128,
+   "precision": "bf16",
+   "lr": 0.01,
+   "betas": [
+    0.9,
+    0.99
+   ],
+   "eps": 1e-15,
+   "mlp_weight_decay": 1e-06,
+   "train_views": "all",
+   "eval_samples": null,
+   "eval_chunk_rays": 8192,
+   "warmup_steps": 50,
+   "eval_extras": true,
+   "final_eval_s512": false,
+   "cache_code_key": true
+  }
+ },
+ "settings": {
+  "cfg": {
+   "model": "hash",
+   "L": 16,
+   "F": 2,
+   "log2T": 19,
+   "n_min": 16,
+   "n_max": 1024,
+   "density_act": "trunc_exp",
+   "init_scale": 0.0001,
+   "grad_mode": "atomic"
+  },
+  "train": {
+   "seed": 0,
+   "steps": 20000,
+   "batch_rays": 8192,
+   "n_samples": 128,
+   "precision": "bf16",
+   "lr": 0.01,
+   "betas": [
+    0.9,
+    0.99
+   ],
+   "eps": 1e-15,
+   "mlp_weight_decay": 1e-06,
+   "train_views": "all",
+   "eval_samples": null,
+   "eval_chunk_rays": 8192,
+   "warmup_steps": 50,
+   "eval_extras": true,
+   "final_eval_s512": false,
+   "cache_code_key": true
+  },
+  "data": "data800 (800x800, 100 train / 25 test)",
+  "why": "8192 rays x 128 samples (about 52 ms/step in the prototype), 20 000 steps, constant lr, inside the 45 min budget incl. 150-frame turntable"
+ },
+ "final_test": {
+  "eval_samples": 128,
+  "psnr_db": 34.695294273216945,
+  "exp_mae": 0.023764275014400482,
+  "exp_abs_med": 0.012105703353881836,
+  "exp_signed_med": -0.0053310394287109375,
+  "med_mae": 0.015059713274240494,
+  "med_abs_med": 0.007700681686401367,
+  "med_signed_med": 0.006297588348388672,
+  "exp_mae_cov1": 0.020758310332894325,
+  "med_mae_cov1": 0.015047473832964897,
+  "med_valid_frac": 0.9995572146453213,
+  "exp_start_signed_med": -0.01262807846069336,
+  "expn_signed_med": -0.00513458251953125,
+  "acc_med": 0.9999992251396179,
+  "front_mass_002": 0.05386906862258911,
+  "front_mass_005": 0.03365273401141167
+ },
+ "final_test_s512": {
+  "eval_samples": 512,
+  "eval_set": "pixel_subset (depth only)",
+  "pixel_subset": {
+   "seed": 12345,
+   "n_surface": 200000,
+   "n_background": 332874,
+   "surface_total": 6005167,
+   "background_total": 9994833,
+   "views": 25,
+   "rule": "numpy default_rng(seed): choice without replacement of n_surface GT-surface pixels among all test views, then background pixels in the full-set proportion"
+  },
+  "exp_mae": 0.026082269847393036,
+  "exp_abs_med": 0.01573193073272705,
+  "exp_signed_med": -0.012572526931762695,
+  "med_mae": 0.012565896846354008,
+  "med_abs_med": 0.005526423454284668,
+  "med_signed_med": 0.002125859260559082,
+  "exp_mae_cov1": 0.023197555914521217,
+  "med_mae_cov1": 0.012572764419019222,
+  "med_valid_frac": 0.99974,
+  "exp_start_signed_med": -0.014443397521972656,
+  "expn_signed_med": -0.012353181838989258,
+  "acc_med": 0.9999973773956299,
+  "front_mass_002": 0.0706474632024765,
+  "front_mass_005": 0.03554914519190788
+ },
+ "peak_mem_train_gib": 4.987766265869141,
+ "turntable": {
+  "frames": 150,
+  "psnr_mean": 33.90780566621386,
+  "psnr_min": 31.413399804311695,
+  "psnr_max": 36.29268521395137,
+  "psnr_definition": "each 8-bit rendered frame vs the 8-bit GT frame (scene.py, 4x4 supersampled), MAX = 1, mean over frames",
+  "depth_png": "depth_*.png: med depth, turbo over the GT depth range of all 150 frames, blended onto white by the accumulated opacity; gtdepth_*.png: GT depth, same colour range, blended by the GT coverage alpha",
+  "depth_range": {
+   "lo": 2.3275372982025146,
+   "hi": 4.226185321807861
+  },
+  "min_angle_to_train_or_test_camera_deg": 0.7538272866066993
+ },
+ "progress_steps": [
+  0,
+  10,
+  30,
+  100,
+  300,
+  1000,
+  3000,
+  20000
+ ],
+ "progress": "turntable frame 0 rendered from the checkpoint at each step; the final step is saved as progress/final.png",
+ "run": {
+  "name": "hero",
+  "cfg": {
+   "model": "hash",
+   "L": 16,
+   "F": 2,
+   "log2T": 19,
+   "n_min": 16,
+   "n_max": 1024,
+   "density_act": "trunc_exp",
+   "init_scale": 0.0001,
+   "grad_mode": "atomic"
+  },
+  "train": {
+   "seed": 0,
+   "steps": 20000,
+   "batch_rays": 8192,
+   "n_samples": 128,
+   "precision": "bf16",
+   "lr": 0.01,
+   "betas": [
+    0.9,
+    0.99
+   ],
+   "eps": 1e-15,
+   "mlp_weight_decay": 1e-06,
+   "train_views": "all",
+   "eval_samples": null,
+   "eval_chunk_rays": 8192,
+   "warmup_steps": 50,
+   "eval_extras": true,
+   "final_eval_s512": false,
+   "cache_code_key": true
+  },
+  "eval_steps": [],
+  "data": "C:\\Users\\user\\Desktop\\dev\\youtube generator\\s4\\ep02\\exp\\data800",
+  "ckpt_steps": [
+   0,
+   10,
+   30,
+   100,
+   300,
+   1000,
+   3000,
+   20000
+  ],
+  "code_sha256": {
+   "nerf.py": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+   "scene.py": "cb575cb3590d60425aa55768bc837c50b0ba726e723cbac42845113f5aca692b",
+   "attrib.py": "65b6f184f6c00f8eae799caa54f0d9d911fccdcad50ea995c72f7b94b6f3c4ff",
+   "experiments.py": "1bd52000cab43aa2af30b2d915dadadf579a65d471e818388fafab2647f0a1e9"
+  },
+  "finished": "2026-12-02 13:09:13",
+  "levels_N_l": [
+   16,
+   21,
+   27,
+   36,
+   48,
+   64,
+   84,
+   111,
+   147,
+   194,
+   256,
+   337,
+   445,
+   588,
+   776,
+   1024
+  ],
+  "dense_levels": 6,
+  "params": {
+   "encoding": 11446640,
+   "mlp": 9619
+  },
+  "ms_per_step": 53.55655848119819,
+  "ms_per_step_definition": "mean over steps 51..20000 (evaluation time excluded)",
+  "wall_s_total": 1071.1695215998916,
+  "peak_mem_train_gib": 4.987766265869141,
+  "n_train_views": 100,
+  "train_view_indices": null,
+  "env": {
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "cudnn": 91002,
+   "python": "3.12.13",
+   "numpy": "2.5.5",
+   "os": "Windows-11-10.0.26300-SP0",
+   "torch_compile": "not used: triton is not installed in this venv (Windows)",
+   "deterministic_algorithms": false,
+   "tf32_matmul": false
+  }
+ }
+}

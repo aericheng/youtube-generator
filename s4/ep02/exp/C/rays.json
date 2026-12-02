@@ -1,0 +1,73 @@
+{
+ "samples": 512,
+ "source_run": "A/runs/hash_T19_s0",
+ "final_step": 10000,
+ "rays": {
+  "box": {
+   "test_view": 23,
+   "row": 187,
+   "col": 267,
+   "rule": "box face pixel nearest the centroid of the eroded box region",
+   "gt_id": 2,
+   "gt_alpha": 1.0,
+   "gt_depth": 3.0592050552368164,
+   "gt_rgb": [
+    0.792156862745098,
+    0.5333333333333333,
+    0.17254901960784313
+   ],
+   "render_rgb_512": [
+    0.8074745535850525,
+    0.5462430119514465,
+    0.17623519897460938
+   ],
+   "exp_depth_512": 3.03696608543396,
+   "med_depth_512": 3.056605339050293,
+   "acc_512": 0.9999980330467224
+  },
+  "sphere_edge": {
+   "test_view": 23,
+   "row": 238,
+   "col": 58,
+   "rule": "sphere silhouette pixel (fully covered) on the left side at the centroid row",
+   "gt_id": 3,
+   "gt_alpha": 1.0,
+   "gt_depth": 3.0801446437835693,
+   "gt_rgb": [
+    0.45098039215686275,
+    0.3176470588235294,
+    0.2823529411764706
+   ],
+   "render_rgb_512": [
+    0.3853946924209595,
+    0.22002023458480835,
+    0.19360603392124176
+   ],
+   "exp_depth_512": 3.2097668647766113,
+   "med_depth_512": 3.098720073699951,
+   "acc_512": 0.9999985694885254
+  },
+  "pillar_thin": {
+   "test_view": 23,
+   "row": 297,
+   "col": 182,
+   "rule": "thinnest pillar pixel with the highest GT coverage, nearest the centroid of the pillar's pixels",
+   "gt_id": 6,
+   "gt_alpha": 1.0,
+   "gt_depth": 2.635173797607422,
+   "gt_rgb": [
+    0.054901960784313725,
+    0.2,
+    0.09019607843137255
+   ],
+   "render_rgb_512": [
+    0.06992104649543762,
+    0.23007389903068542,
+    0.1088699996471405
+   ],
+   "exp_depth_512": 2.634997844696045,
+   "med_depth_512": 2.6400301456451416,
+   "acc_512": 0.9999983310699463
+  }
+ }
+}

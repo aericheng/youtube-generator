@@ -1,0 +1,60 @@
+{
+ "key": {
+  "finished": "2026-12-02 13:09:13",
+  "nerf": "bdc216f040bd824b9d8541fc2b1846be2877f18aebbe5aa2261ccca4c5f8ab81",
+  "pix": [
+   12345,
+   200000,
+   false
+  ],
+  "full_S": null,
+  "pix_S": [
+   512
+  ]
+ },
+ "pixel_subset": {
+  "seed": 12345,
+  "n_surface": 200000,
+  "n_background": 332874,
+  "surface_total": 6005167,
+  "background_total": 9994833,
+  "views": 25,
+  "rule": "numpy default_rng(seed): choice without replacement of n_surface GT-surface pixels among all test views, then background pixels in the full-set proportion"
+ },
+ "pix512": {
+  "eval_samples": 512,
+  "eval_set": "pixel_subset",
+  "n_surface_pixels": 200000,
+  "n_pixels": 532874,
+  "exp_mae": 0.026082269847393036,
+  "exp_abs_med": 0.01573193073272705,
+  "exp_signed_med": -0.012572526931762695,
+  "exp_valid_frac": 1.0,
+  "exp_mae_cov1": 0.023197555914521217,
+  "med_mae": 0.012565896846354008,
+  "med_abs_med": 0.005526423454284668,
+  "med_signed_med": 0.002125859260559082,
+  "med_valid_frac": 0.99974,
+  "med_mae_cov1": 0.012572764419019222,
+  "expn_mae": 0.022281967103481293,
+  "expn_abs_med": 0.01563286781311035,
+  "expn_signed_med": -0.012353181838989258,
+  "expn_valid_frac": 1.0,
+  "expn_mae_cov1": 0.022263526916503906,
+  "norm_mae": 0.023419953882694244,
+  "norm_abs_med": 0.017250537872314453,
+  "norm_signed_med": -0.01423490047454834,
+  "norm_valid_frac": 1.0,
+  "norm_mae_cov1": 0.023399818688631058,
+  "exp_start_mae": 0.027232736349105835,
+  "exp_start_abs_med": 0.01734781265258789,
+  "exp_start_signed_med": -0.014443397521972656,
+  "exp_start_valid_frac": 1.0,
+  "exp_start_mae_cov1": 0.024346688762307167,
+  "acc_med": 0.9999973773956299,
+  "front_mass_002": 0.0706474632024765,
+  "front_mass_005": 0.03554914519190788,
+  "psnr_pixsubset_db": 35.303714699959095,
+  "render_s": 8.841587999952026
+ }
+}

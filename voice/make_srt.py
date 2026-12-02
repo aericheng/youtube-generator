@@ -13,22 +13,29 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ZH_MAX = 22
+ZH_SHORT = 4   # cues this short (chars) are merged into a neighbour, see merge_short()
+ZH_TERM = 18   # an English run with spaces up to this long is kept whole in a zh cue
 EN_LINE = 42
 EN_LINES = 2
 
 
-ZH_BREAK = "，。、；：！？"          # a cue may end after these
-ZH_CLOSE = "」』）》】”’" + ZH_BREAK  # never start a cue with these
+ZH_BREAK = "，。；：！？"            # a cue may end after these (not 、: keeps short lists in one cue)
+ZH_CLOSE = "」』）》】”’、" + ZH_BREAK  # never start a cue with these
 ZH_OPEN = "「『（《【“‘"            # never end a cue with these
 # Indivisible units: a short quoted span, a run of Latin/digits (keeps 36.9, 2¹⁴, encoding, Instant-NGP whole),
 # or one other character.
-ATOM = re.compile(r"「[^「」]{1,10}」|[A-Za-z0-9⁰¹²³⁴-⁹][A-Za-z0-9⁰¹²³⁴-⁹.,'’/×^+\-]*[A-Za-z0-9⁰¹²³⁴-⁹%]|.", re.S)
+# A Latin run may contain single spaces between letters, so an English term ("alpha compositing") stays in one cue.
+ATOM = re.compile(r"「[^「」]{1,10}」|[A-Za-z0-9⁰¹²³⁴-⁹](?:[A-Za-z0-9⁰¹²³⁴-⁹.,'’/×^+\-]|(?<=[A-Za-z]) (?=[A-Za-z]))*"
+                  r"[A-Za-z0-9⁰¹²³⁴-⁹%]|.", re.S)
 
 
 def zh_atoms(text: str):
     """Atoms with leading-forbidden characters glued to the previous atom and openers glued to the next."""
     out, carry = [], ""
-    for a in ATOM.findall(text):
+    raw = []
+    for a in ATOM.findall(text):  # a long English run (a paper title) may still break between words
+        raw += re.findall(r"\S+ ?", a) if " " in a and len(a) > ZH_TERM else [a]
+    for a in raw:
         if a in ZH_OPEN:
             carry += a
         elif out and (a in ZH_CLOSE or a.isspace()) and not carry:
@@ -87,7 +94,25 @@ def split_zh(text: str, limit: int = ZH_MAX):
             cur = parts[-1]
     if cur:
         chunks.append(cur)
-    return [c.strip() for c in chunks if c.strip()] or [text]
+    chunks = [c.strip() for c in chunks if c.strip()] or [text]
+    return merge_short(chunks, limit)
+
+
+def merge_short(chunks, limit, short=ZH_SHORT):
+    """A cue of <= `short` chars flashes by (<0.7 s): join it to its neighbour (the next one, or the previous one
+    when it is last); if the pair is then over `limit`, re-cut the pair evenly so neither half is tiny."""
+    i = 0
+    while len(chunks) > 1 and i < len(chunks):
+        if len(chunks[i]) > short:
+            i += 1
+            continue
+        j = i + 1 if i + 1 < len(chunks) else i - 1
+        a, b = sorted((i, j))
+        pair = chunks[a] + chunks[b]
+        parts = [pair] if len(pair) <= limit else balanced(zh_atoms(pair), limit)
+        chunks[a:b + 1] = [p.strip() for p in parts]
+        i = a if len(parts) == 1 else a + len(parts)
+    return chunks
 
 
 def en_lines(chunk: str):

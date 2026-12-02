@@ -1,0 +1,72 @@
+English
+
+How does NeRF turn 100 photos into a 3D scene, when nothing in its loss ever mentions 3D? We build volume rendering from one ray, move last episode's hash table into 3D, and test the Instant-NGP paper's claim that surfaces dominate the hash collisions' gradients — with our own code and our own scene.
+
+Chapters
+0:00 100 photos, no 3D model
+0:47 A scene as a function
+1:33 One pixel, one ray
+2:31 Turning samples into a color
+4:04 Where does the geometry come from?
+5:29 The hash table in 3D
+6:43 Do surfaces really dominate the gradients?
+7:40 Results: our comparison and the paper's table
+8:59 Limits
+9:59 Wrap-up and next episode
+
+Papers
+- B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi, R. Ng. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. ECCV 2020. arXiv:2003.08934 (v2)
+- T. Müller, A. Evans, C. Schied, A. Keller. Instant Neural Graphics Primitives with a Multiresolution Hash Encoding. ACM Trans. Graph. 41(4), Article 102 (SIGGRAPH 2022). arXiv:2201.05989 (v2)
+- mip-NeRF (Barron et al. 2021) and NSVF (Liu et al. 2020): values as listed in Instant-NGP Table 2 (p.10), which takes them from the respective papers.
+- NV, SRN, LLFF (mentioned in the limits section; NeRF p.13 §6.4 and Table 2):
+  - S. Lombardi, T. Simon, J. Saragih, G. Schwartz, A. Lehrmann, Y. Sheikh. Neural Volumes: Learning Dynamic Renderable Volumes from Images. ACM Trans. Graph. (SIGGRAPH) 2019
+  - V. Sitzmann, M. Zollhöfer, G. Wetzstein. Scene Representation Networks: Continuous 3D-Structure-Aware Neural Scene Representations. NeurIPS 2019
+  - B. Mildenhall, P. P. Srinivasan, R. Ortiz-Cayon, N. K. Kalantari, R. Ramamoorthi, R. Ng, A. Kar. Local Light Field Fusion: Practical View Synthesis with Prescriptive Sampling Guidelines. ACM Trans. Graph. (SIGGRAPH) 2019
+- COLMAP (J. L. Schönberger, J.-M. Frahm. Structure-from-Motion Revisited. CVPR 2016): how NeRF gets camera poses for its real scenes.
+- Next episode: J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, P. Hedman. Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. arXiv:2111.12077
+
+What is ours, what is the paper's
+- Every paper figure and table in this video is redrawn; nothing is a screenshot.
+- No official code was used (bmild/nerf, MIT; NVlabs/instant-ngp, NVIDIA Source Code License). All experiments run on our own pure-PyTorch code and our own analytically defined scene.
+- On-screen tags: "Paper" / "Redrawn from" = the paper's own text or numbers; "Our experiment" = our code and scene; "Computed" = we computed it from the paper's or our numbers; "Our reading" = our interpretation of the paper; "Illustration" = a diagram that explains an idea, not an experiment result.
+
+Our experiment setup
+- Scene: our own synthetic scene (Blinn-Phong shading), inside the box [-1, 1]³; 100 training views, 25 test views; measurements at 400 × 400, demo renders at 800 × 800.
+- Hash encoding (table sizes 2^19 and 2^15): one Adam, 3 parameter groups, lr 1e-2 (constant), betas (0.9, 0.99), eps 1e-15, L2 weight decay 1e-6 only on the two MLPs' weight matrices.
+- Frequency encoding (8 × 256 MLP): Adam, lr 5e-4 (constant), betas (0.9, 0.999), eps 1e-8, no weight decay.
+- Neither has learning-rate decay, coarse/fine sampling or an occupancy grid, so our training times are not comparable with the papers'.
+- 3 seeds per method; we report the mean (± sample standard deviation).
+- Thresholds and test plans were written down before running. Deviations to save time: depth evaluations with 512 or 2,048 samples per ray (experiments B, D, F, demo model) use a fixed subset of 200,000 surface pixels plus proportional background; experiment B's training curve is checked every 500 steps on 8 fixed test views (final scores on all 25); the two S = 128 depth runs reuse the step-5,000 checkpoints of the main comparison. The IoU edge-band / interior split was added after seeing the results.
+
+Correction
+- Last episode ended with "a handful of photos"; NeRF uses 100 photos per synthetic scene (corrected at the start of this episode).
+
+Subtitles: English and Traditional Chinese.
+
+繁體中文
+
+NeRF 的 loss 從頭到尾沒提到 3D，為什麼 100 張照片就能學出一個場景？
+
+章節
+0:00 100 張照片，沒有 3D 模型
+0:47 場景是一個函數
+1:33 一個像素就是一條光線
+2:31 把一串樣本變成一個顏色
+4:04 幾何從哪裡來？
+5:29 把 hash 表搬進 3D
+6:43 表面真的主導梯度嗎？
+7:40 結果：我們的對照與論文的表
+8:59 限制
+9:59 收尾與下集預告
+
+論文與參考文獻：見上方英文段。
+
+哪些是我們的、哪些是論文的
+- 片中所有論文圖表都是重畫的，沒有截圖。
+- 沒有使用任何官方程式碼；所有實驗都用我們自己寫的純 PyTorch 程式。
+
+實驗設定與事前規格的差異：見上方英文段。
+
+更正：上一集結尾說「a handful of photos」；NeRF 每個合成場景用 100 張照片。
+
+字幕：英文、繁體中文。

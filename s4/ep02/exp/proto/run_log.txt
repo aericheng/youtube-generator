@@ -1,0 +1,106 @@
+=== 2026-12-02 05:55:00 nerf.py precision
+[precision] hash fp32: 76.55 ms/step, loss(last20) 0.00158, peak 3.87 GiB
+[precision] hash tf32: 74.09 ms/step, loss(last20) 0.00155, peak 3.87 GiB
+[precision] hash bf16: 70.78 ms/step, loss(last20) 0.00160, peak 3.87 GiB
+[precision] hash fp16: 71.46 ms/step, loss(last20) 0.00155, peak 3.87 GiB
+[precision] freq fp32: 120.88 ms/step, loss(last20) 0.01352, peak 6.41 GiB
+[precision] freq tf32: 97.80 ms/step, loss(last20) 0.01384, peak 6.41 GiB
+[precision] freq bf16: 58.43 ms/step, loss(last20) 0.01366, peak 3.37 GiB
+[precision] freq fp16: 60.05 ms/step, loss(last20) 0.01376, peak 3.37 GiB
+=== 2026-12-02 06:00:25 nerf.py precision
+[precision] hash fp32: 32.51 ms/step, loss(last20) 0.00158, peak 2.32 GiB
+[precision] hash tf32: 30.07 ms/step, loss(last20) 0.00156, peak 2.32 GiB
+[precision] hash bf16: 26.53 ms/step, loss(last20) 0.00162, peak 2.32 GiB
+[precision] hash fp16: 26.96 ms/step, loss(last20) 0.00154, peak 2.32 GiB
+[precision] freq fp32: 120.47 ms/step, loss(last20) 0.01352, peak 6.41 GiB
+[precision] freq tf32: 97.50 ms/step, loss(last20) 0.01384, peak 6.41 GiB
+[precision] freq bf16: 57.91 ms/step, loss(last20) 0.01366, peak 3.37 GiB
+[precision] freq fp16: 59.25 ms/step, loss(last20) 0.01376, peak 3.37 GiB
+=== 2026-12-02 06:02:56 nerf.py proto --only hash_main --no-report
+[run] hash_main: hash views=100 B=4096 S=128 lr=0.01 prec=bf16 steps=10000
+  step   500  wall    13.6s  loss 0.00119  test PSNR 30.266 dB  depth MAE 0.0564 med 0.0182
+  step  1000  wall    26.8s  loss 0.00074  test PSNR 31.743 dB  depth MAE 0.0331 med 0.0155
+  step  2000  wall    54.3s  loss 0.00054  test PSNR 33.202 dB  depth MAE 0.0322 med 0.0153
+  step  3000  wall    84.4s  loss 0.00053  test PSNR 33.774 dB  depth MAE 0.0310 med 0.0160
+  step  5000  wall   142.3s  loss 0.00032  test PSNR 34.364 dB  depth MAE 0.0313 med 0.0182
+  step 10000  wall   278.3s  loss 0.00030  test PSNR 35.117 dB  depth MAE 0.0331 med 0.0195
+[done] hash_main: 27.80 ms/step, peak 2.37 GiB
+=== 2026-12-02 06:09:28 nerf.py proto --only hash_main
+[cache] hash_main: 35.117 dB
+[eval-sweep] hash_main S=64: PSNR 30.069  depth MAE 0.0402 med 0.0175  (8.4 s)
+[eval-sweep] hash_main S=128: PSNR 35.117  depth MAE 0.0331 med 0.0195  (16.2 s)
+[eval-sweep] hash_main S=256: PSNR 35.634  depth MAE 0.0335 med 0.0203  (32.2 s)
+[eval-sweep] hash_main S=512: PSNR 35.659  depth MAE 0.0337 med 0.0206  (64.1 s)
+=== 2026-12-02 06:12:34 nerf.py proto
+[cache] hash_main: 35.117 dB
+[eval-sweep] hash_main S=64: PSNR 30.069  depth MAE 0.0402 med 0.0175  (8.3 s)
+[eval-sweep] hash_main S=128: PSNR 35.117  depth MAE 0.0331 med 0.0195  (16.2 s)
+[eval-sweep] hash_main S=256: PSNR 35.634  depth MAE 0.0335 med 0.0203  (32.2 s)
+[eval-sweep] hash_main S=512: PSNR 35.659  depth MAE 0.0337 med 0.0206  (64.2 s)
+[run] freq_main: freq views=100 B=4096 S=128 lr=0.0005 prec=bf16 steps=5000
+  step   500  wall    29.0s  loss 0.00730  test PSNR 21.099 dB  depth MAE 0.2356 med 0.0495
+  step  1000  wall    57.8s  loss 0.00392  test PSNR 24.191 dB  depth MAE 0.0726 med 0.0134
+  step  2000  wall   115.5s  loss 0.00150  test PSNR 28.523 dB  depth MAE 0.0384 med 0.0074
+  step  3000  wall   173.3s  loss 0.00145  test PSNR 29.341 dB  depth MAE 0.0322 med 0.0058
+  step  5000  wall   288.7s  loss 0.00074  test PSNR 31.015 dB  depth MAE 0.0247 med 0.0054
+[done] freq_main: 57.71 ms/step, peak 3.42 GiB
+[eval-sweep] freq_main S=64: PSNR 27.953  depth MAE 0.0364 med 0.0087  (11.2 s)
+[eval-sweep] freq_main S=128: PSNR 31.015  depth MAE 0.0247 med 0.0054  (22.4 s)
+[eval-sweep] freq_main S=256: PSNR 31.333  depth MAE 0.0239 med 0.0057  (44.6 s)
+[eval-sweep] freq_main S=512: PSNR 31.357  depth MAE 0.0239 med 0.0060  (89.2 s)
+[run] hash_b8192_s64: hash views=100 B=8192 S=64 lr=0.01 prec=bf16 steps=2000
+  step  1000  wall    27.5s  loss 0.00138  test PSNR 29.417 dB  depth MAE 0.0452 med 0.0213
+  step  2000  wall    54.9s  loss 0.00109  test PSNR 30.021 dB  depth MAE 0.0450 med 0.0247
+[done] hash_b8192_s64: 27.43 ms/step, peak 2.37 GiB
+[run] hash_b2048_s256: hash views=100 B=2048 S=256 lr=0.01 prec=bf16 steps=2000
+  step  1000  wall    25.2s  loss 0.00073  test PSNR 31.454 dB  depth MAE 0.0316 med 0.0138
+  step  2000  wall    50.7s  loss 0.00048  test PSNR 32.504 dB  depth MAE 0.0230 med 0.0115
+[done] hash_b2048_s256: 25.35 ms/step, peak 2.37 GiB
+[run] hash_b8192_s128: hash views=100 B=8192 S=128 lr=0.01 prec=bf16 steps=2000
+  step  1000  wall    51.9s  loss 0.00059  test PSNR 33.108 dB  depth MAE 0.0292 med 0.0150
+  step  2000  wall   103.8s  loss 0.00047  test PSNR 34.253 dB  depth MAE 0.0304 med 0.0163
+[done] hash_b8192_s128: 51.89 ms/step, peak 4.29 GiB
+[run] hash_b4096_s64: hash views=100 B=4096 S=64 lr=0.01 prec=bf16 steps=2000
+  step  1000  wall    14.0s  loss 0.00136  test PSNR 28.749 dB  depth MAE 0.0448 med 0.0214
+  step  2000  wall    27.9s  loss 0.00121  test PSNR 29.625 dB  depth MAE 0.0467 med 0.0223
+[done] hash_b4096_s64: 13.96 ms/step, peak 1.41 GiB
+[run] hash_views25: hash views=25 B=4096 S=128 lr=0.01 prec=bf16 steps=3000
+  step  1000  wall    26.5s  loss 0.00069  test PSNR 31.616 dB  depth MAE 0.0400 med 0.0230
+  step  3000  wall    79.4s  loss 0.00042  test PSNR 31.955 dB  depth MAE 0.0518 med 0.0311
+[done] hash_views25: 26.46 ms/step, peak 2.23 GiB
+[run] hash_views8: hash views=8 B=4096 S=128 lr=0.01 prec=bf16 steps=3000
+  step  1000  wall    26.4s  loss 0.00059  test PSNR 23.085 dB  depth MAE 0.2039 med 0.0812
+  step  3000  wall    79.1s  loss 0.00023  test PSNR 15.443 dB  depth MAE 0.4131 med 0.0974
+[done] hash_views8: 26.34 ms/step, peak 2.20 GiB
+[run] hash_views3: hash views=3 B=4096 S=128 lr=0.01 prec=bf16 steps=3000
+  step  1000  wall    26.5s  loss 0.00018  test PSNR 14.410 dB  depth MAE 0.5566 med 0.4071
+  step  3000  wall    79.3s  loss 0.00008  test PSNR 10.371 dB  depth MAE 0.6591 med 0.5441
+[done] hash_views3: 26.43 ms/step, peak 2.19 GiB
+[run] hash_repro2000: hash views=100 B=4096 S=128 lr=0.01 prec=bf16 steps=2000
+  step   500  wall    13.3s  loss 0.00114  test PSNR 30.335 dB  depth MAE 0.0501 med 0.0172
+  step  1000  wall    26.5s  loss 0.00070  test PSNR 31.835 dB  depth MAE 0.0327 med 0.0156
+  step  2000  wall    53.0s  loss 0.00051  test PSNR 33.176 dB  depth MAE 0.0320 med 0.0156
+[done] hash_repro2000: 26.47 ms/step, peak 2.37 GiB
+[run] hash_T15: hash views=100 B=4096 S=128 lr=0.01 prec=bf16 steps=5000
+  step   500  wall    11.3s  loss 0.00176  test PSNR 27.606 dB  depth MAE 0.3019 med 0.0470
+  step  1000  wall    22.7s  loss 0.00087  test PSNR 30.424 dB  depth MAE 0.0731 med 0.0190
+  step  2000  wall    45.4s  loss 0.00064  test PSNR 32.001 dB  depth MAE 0.0287 med 0.0120
+  step  5000  wall   113.4s  loss 0.00039  test PSNR 33.597 dB  depth MAE 0.0242 med 0.0112
+[done] hash_T15: 22.68 ms/step, peak 2.22 GiB
+[run] hash_Nmax1024: hash views=100 B=4096 S=128 lr=0.01 prec=bf16 steps=5000
+  step   500  wall    13.9s  loss 0.00105  test PSNR 30.207 dB  depth MAE 0.0473 med 0.0177
+  step  1000  wall    27.7s  loss 0.00072  test PSNR 31.946 dB  depth MAE 0.0322 med 0.0152
+  step  2000  wall    55.5s  loss 0.00056  test PSNR 33.197 dB  depth MAE 0.0317 med 0.0152
+  step  5000  wall   138.7s  loss 0.00032  test PSNR 34.203 dB  depth MAE 0.0308 med 0.0184
+[done] hash_Nmax1024: 27.73 ms/step, peak 2.38 GiB
+[run] hash_binquad: hash views=100 B=4096 S=128 lr=0.01 prec=bf16 steps=5000
+  step   500  wall    13.3s  loss 0.00114  test PSNR 30.144 dB  depth MAE 0.0554 med 0.0182
+  step  1000  wall    26.5s  loss 0.00076  test PSNR 31.927 dB  depth MAE 0.0340 med 0.0163
+  step  2000  wall    52.9s  loss 0.00053  test PSNR 33.035 dB  depth MAE 0.0325 med 0.0159
+  step  5000  wall   132.3s  loss 0.00034  test PSNR 34.438 dB  depth MAE 0.0324 med 0.0189
+[done] hash_binquad: 26.46 ms/step, peak 2.37 GiB
+[eval-sweep] hash_binquad S=64: PSNR 29.687  depth MAE 0.0405 med 0.0173  (8.2 s)
+[eval-sweep] hash_binquad S=128: PSNR 34.438  depth MAE 0.0324 med 0.0189  (16.2 s)
+[eval-sweep] hash_binquad S=256: PSNR 34.941  depth MAE 0.0327 med 0.0197  (32.2 s)
+[eval-sweep] hash_binquad S=512: PSNR 34.971  depth MAE 0.0329 med 0.0200  (64.1 s)
+[report] bench.json (13 runs), contact.jpg, trainviews.jpg, README.md -> C:\Users\user\Desktop\dev\youtube generator\s4\ep02\exp\proto

@@ -1,0 +1,1326 @@
+[
+ {
+  "id": "s1_01",
+  "seg": 1,
+  "en": "Can a network learn a 3D scene just from photos of it?",
+  "zh": "只靠拍它的照片，神經網路能學會一個 3D 場景嗎？",
+  "src": [],
+  "visual": "0:00 照片牆「100 photos + camera poses」：hero/trainviews/ 的 16 張縮圖逐張彈入，右下「16 of 100 shown」；畫面小字「showcase model: 800 × 800 photos · measurements: 400 × 400」"
+ },
+ {
+  "id": "s1_02",
+  "seg": 1,
+  "en": "We give it 100 photos, plus each camera's position, direction and focal length. No 3D model, no depth, nothing else.",
+  "zh": "我們給它 100 張照片，加上每台相機的位置、朝向和焦距。沒有 3D 模型，沒有深度，其他什麼都沒有。",
+  "src": [
+   "NeRF p.1, Abstract",
+   "NeRF p.9, §5.3",
+   "exp: SPEC.md hero | 100 張訓練影像；hero/trainviews/cameras.json（位置、朝向、焦距）"
+  ],
+  "visual": "0:07 縮圖變成相機小三角形飛到位置（cameras.json）；字卡「Known: where each camera was」「Not given: any 3D shape」"
+ },
+ {
+  "id": "s1_03",
+  "seg": 1,
+  "en": "A correction: last episode we said a handful of photos; we actually use 100. Fewer photos come later.",
+  "zh": "更正一下：上一集結尾我們說「幾張照片」，其實我們用的是 100 張。照片變少會怎樣，後面會看到。",
+  "src": [
+   "s4/ep01/script.json s9_02",
+   "exp: SPEC.md hero | 100 張訓練影像",
+   "facts.md §14 item 17"
+  ],
+  "visual": "0:13 更正字卡：「…from a handful of photos」淡入、「a handful」劃線改寫「100」，右下「Correction to episode 1」"
+ },
+ {
+  "id": "s1_04",
+  "seg": 1,
+  "en": "After training, it renders views no camera took, and a depth map, without ever seeing depth.",
+  "zh": "訓練完之後，它能畫出沒有相機拍過的角度，還能給出深度圖，雖然它從沒看過任何深度。",
+  "src": [
+   "exp: hero/turntable/rgb_000..149.png, depth_000..149.png（med 定義）| poses.json 不在訓練或測試視角上（SPEC.md hero）"
+  ],
+  "visual": "0:21 turntable：左「Novel views (never photographed)」、右「Depth (never given as input)」"
+ },
+ {
+  "id": "s1_05",
+  "seg": 1,
+  "en": "This is NeRF. The original paper trains each scene for about 1 to 2 days on one V100. Last episode's Instant-NGP reports seconds to minutes, on its own setup; the times can't simply be divided.",
+  "zh": "這個方法叫 NeRF。原論文在一張 V100 上，每個場景大約要訓練 1 到 2 天。上一集的 Instant-NGP，在它自己的設定下報告的是幾秒到幾分鐘；兩者不能直接相除。",
+  "say_en": "This is nerf. The original paper trains each scene for about one to two days on one V one hundred. Last episode's Instant Ngp reports seconds to minutes, on its own setup; the times can't simply be divided.",
+  "src": [
+   "NeRF p.9, §5.3",
+   "NGP p.10, Table 2",
+   "facts.md §10；§13 item 13（Table 2 未寫 GPU）"
+  ],
+  "visual": "0:33 兩個計時卡「NeRF: about 1–2 days · one V100」「Instant-NGP: seconds to minutes」＋小字「Not the same setup — times as reported by each paper」"
+ },
+ {
+  "id": "s1_06",
+  "seg": 1,
+  "en": "Today: how NeRF works, what the hash table does in 3D, and last episode's open question.",
+  "zh": "這一集講三件事：NeRF 怎麼運作、hash 表搬進 3D 之後做了什麼，以及上一集沒答完的問題。",
+  "say_en": "Today: how nerf works, what the hash table does in three D, and last episode's open question.",
+  "src": [],
+  "visual": "0:43 一排 8 格訓練過程（hero/progress/step{0,10,30,100,300,1000,3000}.png＋final.png）"
+ },
+ {
+  "id": "s2_01",
+  "seg": 2,
+  "en": "Last episode, an image was a function: x and y go in, a color comes out.",
+  "zh": "上一集，一張圖就是一個函數：輸入 x 和 y，輸出一個顏色。",
+  "src": [
+   "s4/ep01/script.json s2_01"
+  ],
+  "visual": "左上角縮圖「Last episode: f(x, y) → color」亮起，之後淡到 30%"
+ },
+ {
+  "id": "s2_02",
+  "seg": 2,
+  "en": "This time, a whole 3D scene is a function. In go a position and a viewing direction. Out come a density, σ, and a color. The paper calls this a neural radiance field, or NeRF.",
+  "zh": "這一集，整個 3D 場景也是一個函數：輸入空間中的一個位置和一個觀看方向，輸出密度 σ 和顏色。論文把它叫做 neural radiance field，簡稱 NeRF。",
+  "say_en": "This time, a whole three D scene is a function. In go a position and a viewing direction. Out come a density, sigma, and a color. The paper calls this a neural radiance field, or nerf.",
+  "src": [
+   "NeRF p.4, §3",
+   "NeRF p.4–5, §3",
+   "NeRF p.5, §3",
+   "NeRF p.1, §1"
+  ],
+  "visual": "中央圓角方塊「F_Θ」：輸入「position x = (x, y, z)」「direction d」，輸出「density σ」「color c = (r, g, b)」；下方小字 5D vs 3D unit vector (NeRF p.4–5)"
+ },
+ {
+  "id": "s2_03",
+  "seg": 2,
+  "en": "In the paper, density is the chance, per unit distance, that a ray stops at that point. Zero is empty air; large is solid.",
+  "zh": "論文對密度的定義是：光線在這一點被擋下來的機率，以每單位距離來算。密度是 0 就是空氣，很大就是實心物體。",
+  "src": [
+   "NeRF p.5, §4",
+   "NeRF p.1, §1"
+  ],
+  "visual": "方塊移到右側，左側場景俯視剖面（C/slice/gt.png 淡顯）；「σ = 0 (empty)」「σ large (solid)」；上方引文「probability of a ray terminating」(NeRF p.5)"
+ },
+ {
+  "id": "s2_04",
+  "seg": 2,
+  "en": "Color depends on direction: a point can look different from different angles, like a highlight. Only our red sphere has one.",
+  "zh": "顏色要看方向：同一個點從不同角度看，顏色可能不一樣，例如高光。我們的場景裡，只有紅色的球有高光。",
+  "src": [
+   "NeRF p.5, §3",
+   "exp/README.md 設計選擇第 1 條（只有球有 Blinn-Phong 高光）"
+  ],
+  "visual": "剖面上球的一點，兩隻眼睛從不同方向看：純紅 vs 帶白色高光；「Same point, different direction → different color」＋「Illustration」"
+ },
+ {
+  "id": "s2_05",
+  "seg": 2,
+  "en": "Last time, every pixel had an answer. Here, nobody can tell us the density or color at a mid-air point; we only have photos.",
+  "zh": "上一集，每個像素都有標準答案。這一集，半空中某一點的密度和顏色，沒有人能告訴我們；我們手上只有照片。",
+  "src": [],
+  "visual": "剖面中央空白處一點，大問號「σ here = ?」；旁邊一張 hero/trainviews/ 照片「All we have: photos」"
+ },
+ {
+  "id": "s3_01",
+  "seg": 3,
+  "en": "Think of a pinhole camera: each pixel gets one ray, from the camera's center through that pixel. The camera's position, direction and focal length fix every ray; that's why we need camera poses.",
+  "zh": "想像一台針孔相機：每個像素對應一條光線，從相機中心出發、穿過那個像素。相機的位置、朝向和焦距決定了所有光線，這就是為什麼要先知道相機位姿。",
+  "src": [
+   "NeRF p.8–9, §5.3（需要 camera poses 與 intrinsic parameters）"
+  ],
+  "visual": "平面國（Illustration）：左側相機點 o＋影像平面 8 格；第 5 格亮起射出一條光線打到方塊，字卡「one pixel = one ray」"
+ },
+ {
+  "id": "s3_02",
+  "seg": 3,
+  "en": "Write a ray as r(t) = o + td: o is the camera center, d the direction, t the distance traveled.",
+  "zh": "把光線寫成 r(t) = o + td：o 是相機中心，d 是方向，t 是沿著光線走了多遠。",
+  "say_en": "Write a ray as R of T equals O plus T times D: O is the camera center, D the direction, T the distance traveled.",
+  "src": [
+   "NeRF p.5, §4"
+  ],
+  "visual": "射線上方浮出 r(t) = o + td，o、d 與圖中同色"
+ },
+ {
+  "id": "s3_03",
+  "seg": 3,
+  "en": "We only keep the part between near and far: in our setup, where the ray enters and leaves the scene box.",
+  "zh": "我們只用 near 到 far 之間那一段；在我們的設定裡，就是光線進入和離開場景邊界方塊的地方。",
+  "src": [
+   "NeRF p.5, §4（t_n、t_f）",
+   "exp/README.md 設計選擇第 6 條（near／far＝光線與 [−1,1]³ 的交點）"
+  ],
+  "visual": "兩面小旗「t_n (near)」「t_f (far)」＋「our setup: where the ray enters / leaves the box」"
+ },
+ {
+  "id": "s3_04",
+  "seg": 3,
+  "en": "Along it, we take a row of samples and ask the function at each one: what are your density and color?",
+  "zh": "沿著這一段取一串樣本點，每一點都去問那個函數：你這裡的密度和顏色是多少？",
+  "src": [
+   "NeRF p.2, §1",
+   "NeRF p.5, Fig. 2"
+  ],
+  "visual": "t_n 到 t_f 之間點亮 16 個樣本（標「we use 128 per ray」），每點氣泡連到 F_Θ，回傳 σ_i 長條與 c_i 色塊"
+ },
+ {
+  "id": "s3_05",
+  "seg": 3,
+  "en": "A rule, coming next, combines these answers into the pixel's color. It's differentiable, so photo errors flow back to every sample.",
+  "zh": "下一段要講的規則，會把這些答案合成像素的顏色。這個規則可微，所以照片上的誤差能一路傳回每個樣本點。",
+  "src": [
+   "NeRF p.2, §1",
+   "NeRF p.6, §4（trivially differentiable）"
+  ],
+  "visual": "16 組長條與色塊沿射線排好，「?」箭頭指回像素「combine → pixel color (next)」"
+ },
+ {
+  "id": "s3_06",
+  "seg": 3,
+  "en": "The photos we measure with are 400 by 400, so 160,000 rays each. Each training step draws 4,096 random rays from all photos, as the paper does.",
+  "zh": "我們做量測用的照片是 400 × 400，每張就是 160,000 條光線。每一步訓練，從所有照片裡隨機抽 4,096 條光線，論文也是這樣做。",
+  "src": [
+   "computed: 400 × 400 = 160,000",
+   "NeRF p.9, §5.3（每次迭代從所有像素隨機抽一批 rays，batch 4096）",
+   "exp: SPEC.md 共同設定（4096 光線／步）",
+   "exp: SPEC.md 共同設定（400 × 400、訓練 100 張、測試 25 張）"
+  ],
+  "visual": "8 條射線成扇形「400 × 400 photo = 160,000 rays」(Computed)；另 3 台相機（cameras.json）各射一束「each training step: 4,096 random rays from all photos」(NeRF p.9 · ours too)"
+ },
+ {
+  "id": "s4_01",
+  "seg": 4,
+  "en": "In continuous form, the pixel color sums along the ray: density, times the chance light gets there unblocked, times color.",
+  "zh": "連續的寫法是：沿著光線，把「密度 × 光走到這裡還沒被擋下的機率 × 這裡的顏色」全部加起來，就是像素顏色。",
+  "src": [
+   "NeRF p.5, Eq. 1",
+   "NeRF p.6, §4（T(t) 的定義）"
+  ],
+  "visual": "2:50 Eq. 1 完整出現約 10 秒，T(t) 黃框＋「T(t): chance the light gets this far unblocked」(NeRF Eq. 1, p.5)，再縮到右上角"
+ },
+ {
+  "id": "s4_02",
+  "seg": 4,
+  "en": "With samples instead: δ is the gap between neighbors, and α is how much light each short stretch blocks, from 0 to 1.",
+  "zh": "換成一串樣本：δ 是相鄰兩個樣本的距離，α 是每一小段把光擋下多少，介於 0 到 1。",
+  "say_en": "With samples instead: delta is the gap between neighbors, and alpha is how much light each short stretch blocks, from zero to one.",
+  "src": [
+   "NeRF p.6, Eq. 3（δ_i = t_{i+1} − t_i）",
+   "NeRF p.6（α_i = 1 − exp(−σ_i δ_i)）"
+  ],
+  "visual": "3:00 水平射線上 4 個等距樣本，相鄰標「δ = 0.1」；公式條「α_i = 1 − exp(−σ_i δ_i)」(NeRF p.6)；α 用小方塊填滿高度表示"
+ },
+ {
+  "id": "s4_03",
+  "seg": 4,
+  "en": "T is the light left at a sample: earlier stretches' leftover fractions, multiplied. Each sample's weight, w, is T times α, and the pixel color is the weighted sum of sample colors.",
+  "zh": "T 是光走到某個樣本時還剩多少：前面每一段剩下的比例連乘起來。每個樣本的權重 w 就是 T 乘以 α，像素顏色就是各樣本顏色依權重加總。",
+  "say_en": "T is the light left at a sample: earlier stretches' leftover fractions, multiplied. Each sample's weight, W, is T times alpha, and the pixel color is the weighted sum of sample colors.",
+  "src": [
+   "NeRF p.6, Eq. 3",
+   "NeRF p.8, Eq. 5",
+   "computed: T_i = Π_{j<i}(1 − α_j)、w_i = T_i α_i（我們的改寫；facts.md §2.3）"
+  ],
+  "visual": "公式條「T_i = exp(−Σ σ_j δ_j)」(NeRF Eq. 3, p.6)＋「= Π(1 − α_j)」(Computed)；「w_i = T_i (1 − exp(−σ_i δ_i))」(NeRF Eq. 5, p.8)＋「= T_i α_i」(Computed)；「Ĉ = Σ w_i c_i」；射線粗細＝T、長條＝w"
+ },
+ {
+  "id": "s4_04",
+  "seg": 4,
+  "en": "The paper calls this classic alpha compositing, stacking see-through layers, and it's differentiable.",
+  "zh": "論文說，這就是傳統的 alpha compositing，也就是一層層疊上半透明的圖，而且整條式子可微。",
+  "src": [
+   "NeRF p.6"
+  ],
+  "visual": "3:20 引文小卡「reduces to traditional alpha compositing」(NeRF p.6)"
+ },
+ {
+  "id": "s4_05",
+  "seg": 4,
+  "en": "Toy example: four samples, 0.1 apart. The first is blue air, density zero; the other three each block half the light.",
+  "zh": "舉個心算例子：四個樣本，間距 0.1。第一個是藍色的空氣，密度是 0；後面三個各擋下一半的光。",
+  "src": [
+   "computed: 心算例子 σ = 0、10 ln 2、10 ln 2、10 ln 2，δ = 0.1 → α = 0、0.5、0.5、0.5（大綱第 4 段第 4 點）"
+  ],
+  "visual": "每個樣本上方數字欄逐列填入「σδ」→「α」（右上角「Computed · toy example」）"
+ },
+ {
+  "id": "s4_06",
+  "seg": 4,
+  "en": "Weights: 0, 0.5, 0.25, 0.125. Air's color never reaches the pixel, and later solid samples are partly hidden by earlier ones. So the weight peaks at the first solid sample, marking the surface.",
+  "zh": "權重分別是 0、0.5、0.25、0.125。空氣的顏色完全到不了像素，後面的實心樣本有一部分被前面的擋住。所以權重的尖峰落在第一個實心樣本上，標出表面在哪裡。",
+  "src": [
+   "computed: T = 1、1、0.5、0.25；w_i = T_i α_i = 0、0.5、0.25、0.125（大綱第 4 段第 4 點）"
+  ],
+  "visual": "數字欄填入「T」「w」「c」；w 長條 0、0.5、0.25、0.125；3:30 色塊沿長條流進像素，藍色碰到 w = 0 消失「empty space: its color doesn't reach the pixel」；白色細流「leftover → white background (our setup)」"
+ },
+ {
+  "id": "s4_07",
+  "seg": 4,
+  "en": "In training, each ray is cut into equal bins, one random point per bin, so the network sees continuous positions.",
+  "zh": "訓練時，每條光線切成等長的幾段，每段裡隨機取一點，所以網路被問到的是連續的位置。",
+  "src": [
+   "NeRF p.6, Eq. 2",
+   "NeRF p.6, §4",
+   "exp: SPEC.md 共同設定（單階段 stratified）"
+  ],
+  "visual": "3:46 射線切成 4 個 bin，樣本點每 0.3 秒跳動（Illustration）「Stratified sampling (NeRF Eq. 2, p.6)」；小字（不唸）「NeRF also resamples: coarse 64 + fine 128 points (NeRF p.8–9) · our experiment uses a single pass」"
+ },
+ {
+  "id": "s4_08",
+  "seg": 4,
+  "en": "Now a real ray in our trained model. Nobody told the network where the surface is. The triangle marks the half-blocked point: where half the light has been blocked.",
+  "zh": "現在換成我們訓練好的模型裡一條真實的光線。從來沒有人告訴網路表面在哪裡。三角形標的是「半遮點」：光被擋掉一半的位置。",
+  "src": [
+   "exp: C/ray_box.csv | t, w | C/rays.json 的 box 光線（experiments.py：box face pixel nearest the centroid of the eroded box region），最終模型（C3）",
+   "exp: SPEC.md 共同設定（loss 只有像素顏色）",
+   "exp: summary.md | 實驗 C 單條光線表「T = 0.5 的位置 − GT」（SPEC.md 判定門檻第 12 條）"
+  ],
+  "visual": "3:54 C3 座標圖：x「distance along the ray t」、y「weight w」；垂直虛線「true surface (ground truth)」；三角形「T = 0.5」；左上角 C/snap/view{id}_step10000_rgb.png＋十字"
+ },
+ {
+  "id": "s4_09",
+  "seg": 4,
+  "en": "On this ray, the weight peaks {{c3_wmax_dist}} scene units from the true surface, about {{c3_wmax_gaps}} training sample gaps. Here's how this profile changed during training.",
+  "zh": "在這條光線上，權重尖峰離真實表面 {{c3_wmax_dist}} 個場景單位，大約是 {{c3_wmax_gaps}} 個訓練取樣間距。再看這條剖面在訓練過程中怎麼變化。",
+  "src": [
+   "exp: summary.md 實驗 C「單條光線」表 box 那一列的「w 最大的位置 − GT」",
+   "exp: summary.md 實驗 D 表 δ̄ 欄（hash_T19、訓練 S 128、評估 S 2048）；第二出處 D/bias.csv | mean_delta",
+   "computed: |w 最大的位置 − GT| ÷ mean_delta",
+   "exp: C/ray_box_step{0,100,1000,10000}.csv（畫面）"
+  ],
+  "visual": "曲線依 C/ray_box_step{0,100,1000,10000}.csv 變形，左下標步數；變形時三角形隱藏，只在最終曲線上顯示",
+  "pending": true,
+  "placeholders": {
+   "c3_wmax_dist": {
+    "source": "summary.md 實驗 C「單條光線」表 box 那一列「w 最大的位置 − GT」，取絕對值（不帶方向詞：大綱第 4 段第 7 點不分支、不下評語）",
+    "format": "3 位小數；四捨五入為 0.000 時改用「less than 0.001」（此時 c3_wmax_gaps 若四捨五入為 0.0，en 寫「less than 0.1」、say_en「less than zero point one」、zh「不到 0.1」）",
+    "en": "0.004；或 less than 0.001",
+    "say_en": "zero point zero zero four；或 less than zero point zero zero one",
+    "zh": "0.004；或 不到 0.001"
+   },
+   "c3_wmax_gaps": {
+    "source": "computed: c3_wmax_dist（未四捨五入）÷ summary.md 實驗 D 表 hash_T19／訓練 S 128／評估 S 2048 那一列的 δ̄（D/bias.csv mean_delta）",
+    "format": "1 位小數",
+    "en": "0.2",
+    "say_en": "zero point two",
+    "zh": "0.2"
+   }
+  },
+  "_draft_only": true
+ },
+ {
+  "id": "s5_01",
+  "seg": 5,
+  "en": "The loss only compares rendered pixels with photo pixels, as squared error; depth and shape never appear.",
+  "zh": "loss 只比較渲染出來的像素和照片上的像素，用的是平方誤差；深度和形狀從來沒有出現在裡面。",
+  "src": [
+   "NeRF p.9, Eq. 6",
+   "exp: SPEC.md 共同設定（單階段，loss 只有一項）"
+  ],
+  "visual": "4:20 公式「loss = Σ ‖rendered pixel − photo pixel‖²」(NeRF Eq. 6, p.9)；「depth」「shape」劃掉，標「not in the loss」"
+ },
+ {
+  "id": "s5_02",
+  "seg": 5,
+  "en": "Error flows back to every sample; by our math, each correction is capped by that sample's weight.",
+  "zh": "誤差會流回光線上的每一個樣本；照我們的推導，每個樣本被修正多少，受它的權重限制。",
+  "src": [
+   "computed: ∂Ĉ/∂c_k = w_k；|∂Ĉ/∂log σ_k| ≤ σ_k δ_k T_{k+1} ≤ w_k（由 NeRF p.6, Eq. 3 微分；SPEC.md 判定門檻第 13 條）"
+  ],
+  "visual": "4:26 回到 4 樣本射線，像素旁出現照片目標色塊，紅色誤差箭頭；誤差往回分給每個樣本"
+ },
+ {
+  "id": "s5_03",
+  "seg": 5,
+  "en": "The color correction scales with the weight. In models that output log-density, like ours and Instant-NGP's, the density correction is at most the weight. So empty air with near-zero weight gets almost none.",
+  "zh": "顏色的修正量正比於權重。在像我們和 Instant-NGP 這樣輸出 log 密度的模型裡，密度的修正量最多就是權重。所以權重接近 0 的空氣，幾乎收不到修正。",
+  "say_en": "The color correction scales with the weight. In models that output log-density, like ours and Instant Ngp's, the density correction is at most the weight. So empty air with near-zero weight gets almost none.",
+  "src": [
+   "computed: ∂Ĉ/∂c_k = w_k（由 NeRF p.6, Eq. 3）",
+   "computed: |∂Ĉ/∂x_k| ≤ σ_k δ_k T_{k+1} ≤ w_k，x_k = log σ_k（SPEC.md 判定門檻第 13 條）",
+   "NGP p.9, §5.4（log-space density）",
+   "exp/README.md 設計選擇第 20 條（density activation trunc-exp）",
+   "computed: 心算例子樣本 1：∂Ĉ/∂x_1 = (0, 0, 0)、w_1 = 0"
+  ],
+  "visual": "上層橘色箭頭粗細＝w（0、0.5、0.25、0.125）「color update ∝ w」；下層藍色箭頭（0、0.173、0.173、0.087）與小數字「0 ≤ 0」「0.17 ≤ 0.5」「0.17 ≤ 0.25」「0.087 ≤ 0.125」；左下「density as log σ (like NGP and our code)」；樣本 1「empty air: almost no update on either path」；整組「Computed · toy example」"
+ },
+ {
+  "id": "s5_04",
+  "seg": 5,
+  "en": "With one photo, an orange pixel could come from orange stuff anywhere along its ray. Add a second camera, and in this toy setup only the crossing point fits both.",
+  "zh": "只有一張照片時，一個橘色像素，可以用「光線上任何位置有一塊橘色的東西」來解釋。加上第二台相機，在這個玩具設定裡，只有放在兩條光線的交會點，兩張照片才都說得通。",
+  "src": [],
+  "visual": "4:47 平面國（Illustration · toy setup）：橘色短牆沿相機 A 的光線滑到三個位置 ✓✓✓「One photo: any depth explains this pixel」；4:51 相機 B 從約 60° 外出現，只有交會處兩邊都打勾「Two photos: in this toy setup, only the crossing point works」"
+ },
+ {
+  "id": "s5_05",
+  "seg": 5,
+  "en": "A hundred photos, a hundred such constraints; and the paper makes density depend on position alone, for consistency across views.",
+  "zh": "100 張照片就是 100 組這樣的約束；論文也讓密度只依賴位置，為的就是讓各個視角彼此一致。",
+  "src": [
+   "NeRF p.5, §3（σ 只依賴 x：to be multiview consistent）",
+   "NeRF p.2, §1（直覺說法）",
+   "facts.md §7、§13 item 3（論文沒有形式化條件）"
+  ],
+  "visual": "5:03 更多相機淡入（cameras.json 前 16 台），光線束在方塊表面交會發亮；上方小引文「the locations that contain the true underlying scene content」(NeRF p.2)；畫面小字（不唸）「The paper gives no formal condition (e.g. how many views)」"
+ },
+ {
+  "id": "s5_06",
+  "seg": 5,
+  "en": "The network never saw the true shape; we built the scene. At step 10,000 the slice's overlap with it, the IoU, is {{c2_iou_step10000}}: {{c_shell_recall}} of the outline band is filled, and {{c_interior_recall}} of the inside.",
+  "zh": "網路從沒看過真實的形狀，但這個場景是我們自己造的。第 10,000 步時，切面和它的重疊率 IoU 是 {{c2_iou_step10000}}：輪廓那一圈有 {{c_shell_recall}} 被填滿，內部是 {{c_interior_recall}}。",
+  "say_en": "The network never saw the true shape; we built the scene. At step ten thousand the slice's overlap with it, the I O U, is {{c2_iou_step10000}}: {{c_shell_recall}} of the outline band is filled, and {{c_interior_recall}} of the inside.",
+  "src": [
+   "exp: summary.md 實驗 C 切面表（step 10000 的 IoU）；第二出處 C/slice_metrics.csv | iou | step=10000",
+   "exp: summary.md 實驗 C「事後補加」表；第二出處 C/slice_shell_metrics.csv | shell_recall, interior_recall, precision | step=10000（SPEC 判定門檻第 16 條：2026-12-02 看過切面後才加的描述性指標，計算前定寬度與門檻）",
+   "exp: judgement.json | C_shell.hollow_wording_ok",
+   "exp/scene.py（解析幾何定義的場景）；C/slice/gt.png"
+  ],
+  "visual": "5:09 左「Ground truth (never shown to the network)」C/slice/gt.png；右 C/slice/step{N}.png 依 C/meta.json 的步數播放，最後一張疊上 GT 輪廓（白色細虛線）；下方小圖 IoU 曲線（C/slice_metrics.csv）；播完後在右圖旁顯示兩個數字「outline band (within 0.05 of the surface): X% filled」「inside: Y% filled」（C/slice_shell_metrics.csv，step 10000），旁註小字「band / inside split added after seeing this result」；標「Horizontal slice at height z = …（C/meta.json）· Our experiment」。「預測佔據」的 σ 門檻照 C/meta.json 標在小字。",
+  "pending": true,
+  "placeholders": {
+   "c2_iou_step10000": {
+    "source": "summary.md 實驗 C 切面表 step 10000 的 IoU（C/slice_metrics.csv iou，step=10000）",
+    "format": "2 位小數",
+    "en": "0.46",
+    "say_en": "zero point four six",
+    "zh": "0.46"
+   },
+   "c_shell_recall": {
+    "source": "C/slice_shell_metrics.csv | shell_recall | step=10000（judgement.json C_shell.shell_recall_final）；只在第二個變體用",
+    "format": "百分比，整數",
+    "en": "92%",
+    "say_en": "ninety-two percent",
+    "zh": "92%"
+   },
+   "c_interior_recall": {
+    "source": "C/slice_shell_metrics.csv | interior_recall | step=10000（judgement.json C_shell.interior_recall_final）；只在第二個變體用",
+    "format": "百分比，整數",
+    "en": "31%",
+    "say_en": "thirty-one percent",
+    "zh": "31%"
+   }
+  },
+  "_draft_only": true,
+  "when": "SPEC 判定門檻第 16 條（事後補加）：step 10000 的 shell_recall ≥ 0.8 且 interior_recall ≤ 0.5 且 precision ≥ 0.9（judgement.json C_shell.hollow_wording_ok）才用描述句；否則只報數字",
+  "variants": [
+   {
+    "when": "C_shell.hollow_wording_ok = true",
+    "en": "The network never saw the true shape; we built the scene. In this slice it fills in the outlines but leaves the insides mostly empty, so its overlap with the solid shapes, the IoU, is {{c2_iou_step10000}}.",
+    "zh": "網路從沒看過真實的形狀，但這個場景是我們自己造的。在這張切面上，它把輪廓填出來了，內部卻大多是空的，所以和實心形狀的重疊率 IoU 是 {{c2_iou_step10000}}。",
+    "say_en": "The network never saw the true shape; we built the scene. In this slice it fills in the outlines but leaves the insides mostly empty, so its overlap with the solid shapes, the I O U, is {{c2_iou_step10000}}."
+   },
+   {
+    "when": "C_shell.hollow_wording_ok = false（或無法判定）：只報 IoU 與兩個比例，不加描述",
+    "en": "The network never saw the true shape; we built the scene. At step 10,000 the slice's overlap with it, the IoU, is {{c2_iou_step10000}}: {{c_shell_recall}} of the outline band is filled, and {{c_interior_recall}} of the inside.",
+    "zh": "網路從沒看過真實的形狀，但這個場景是我們自己造的。第 10,000 步時，切面和它的重疊率 IoU 是 {{c2_iou_step10000}}：輪廓那一圈有 {{c_shell_recall}} 被填滿，內部是 {{c_interior_recall}}。",
+    "say_en": "The network never saw the true shape; we built the scene. At step ten thousand the slice's overlap with it, the I O U, is {{c2_iou_step10000}}: {{c_shell_recall}} of the outline band is filled, and {{c_interior_recall}} of the inside."
+   }
+  ]
+ },
+ {
+  "id": "s5_07",
+  "seg": 5,
+  "en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error first gets within 10% of its final value at step {{c4_first_step}}.",
+  "zh": "在不透明的表面後面，權重接近 0，那裡的每一次修正也就被壓在接近 0。深度誤差的中位數，在第 {{c4_first_step}} 步第一次進入最終值的 ±10% 以內。",
+  "say_en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error first gets within ten percent of its final value at step {{c4_first_step}}.",
+  "src": [
+   "computed: SPEC 判定門檻第 13 條的上界（log-density 模型：每個樣本的修正量 ≤ w_k = T_k α_k；表面已不透明時其後 T ≈ 0）——是由上界推出的說明，不是量測；只在 C_shell.hollow_wording_ok = true 時講",
+   "exp: summary.md「判定」節第 10 條 | hash_T19 med_abs_med（seed 平均）第一次進入 ±10% 的評估步數（judgement.json C_first_within_10pct_step）",
+   "exp: A/curves.csv | med_abs_med | method=hash_T19, 3 seeds mean"
+  ],
+  "visual": "講第一句時：右圖內部區域短暫加框，旁邊一行「behind the surface: w ≈ 0 → correction ≤ w ≈ 0」，inline 標「Computed · bound from this segment」；講第二句時：同一張下方小圖的「median depth error」曲線（A/curves.csv med_abs_med，3 seeds 平均＋範圍帶，每 500 步一點），標出第一次進入最終值 ±10% 的那一步",
+  "pending": true,
+  "placeholders": {
+   "c4_first_step": {
+    "source": "summary.md「判定」節第 10 條「hash_T19 med_abs_med（seed 平均）：最終 …，第一次進入 ±10%：第 N 步」的 N（依定義一定存在，最晚是最後一步；等於最後一步時用第二個變體）",
+    "format": "整數，千位加逗號",
+    "en": "1,500",
+    "say_en": "fifteen hundred",
+    "zh": "1,500"
+   }
+  },
+  "variants": [
+   {
+    "when": "C_shell.hollow_wording_ok = true，且 c4_first_step 早於 A/curves.csv hash_T19 的最後一個評估步",
+    "en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error first gets within 10% of its final value at step {{c4_first_step}}.",
+    "zh": "在不透明的表面後面，權重接近 0，那裡的每一次修正也就被壓在接近 0。深度誤差的中位數，在第 {{c4_first_step}} 步第一次進入最終值的 ±10% 以內。",
+    "say_en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error first gets within ten percent of its final value at step {{c4_first_step}}."
+   },
+   {
+    "when": "C_shell.hollow_wording_ok = true，且 c4_first_step 等於最後一個評估步（照實說只在最後一步）",
+    "en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error gets within 10% of its final value only at the final step.",
+    "zh": "在不透明的表面後面，權重接近 0，那裡的每一次修正也就被壓在接近 0。深度誤差的中位數，要到最後一步才進入最終值的 ±10% 以內。",
+    "say_en": "Behind an opaque surface the weight is near zero, and that caps every correction there. Median depth error gets within ten percent of its final value only at the final step."
+   },
+   {
+    "when": "C_shell.hollow_wording_ok = false，且 c4_first_step 早於 A/curves.csv hash_T19 的最後一個評估步",
+    "en": "Median depth error first gets within 10% of its final value at step {{c4_first_step}}.",
+    "zh": "深度誤差的中位數，在第 {{c4_first_step}} 步第一次進入最終值的 ±10% 以內。",
+    "say_en": "Median depth error first gets within ten percent of its final value at step {{c4_first_step}}."
+   },
+   {
+    "when": "C_shell.hollow_wording_ok = false，且 c4_first_step 等於最後一個評估步（照實說只在最後一步）",
+    "en": "Median depth error gets within 10% of its final value only at the final step.",
+    "zh": "深度誤差的中位數，要到最後一步才進入最終值的 ±10% 以內。",
+    "say_en": "Median depth error gets within ten percent of its final value only at the final step."
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s5_08",
+  "seg": 5,
+  "en": "With {{b_n}} photos, we get {{b_train_psnr}} dB on training photos and {{b_test_psnr}} dB on new views, far below the {{b100_test_psnr}} dB with 100.",
+  "zh": "用 {{b_n}} 張照片訓練時，訓練照片的 PSNR 是 {{b_train_psnr}} dB，新視角是 {{b_test_psnr}} dB，大幅低於用 100 張時的 {{b100_test_psnr}} dB。",
+  "src": [
+   "exp: summary.md 實驗 B 表（比較用的 n（「判定」節 5a 選定）與 n = 100 的訓練影像 PSNR、最終測試 PSNR）；第二出處 B/summary.csv | train_psnr_mean, final_psnr_mean",
+   "exp: summary.md「判定」節 5a（n 的選擇）、9（比較用語）"
+  ],
+  "visual": "5:27 曲線：x「number of training photos」（對數，8 點）、y「PSNR on new views」（final_psnr_mean ± std），n = 3、12、100 上方縮圖；5:35 曲線縮到左側，右側「a photo it trained on」vs「a new view」（B/recon/n{N}_train{id}_rgb.png、n{N}_view{id}_rgb.png）各附 PSNR",
+  "pending": true,
+  "placeholders": {
+   "b_n": {
+    "source": "summary.md「判定」節 5a 的 n（SPEC 判定門檻第 5 條：預設 n = 3；若 n = 3 的訓練影像 PSNR（`train_psnr_mean`）比 n = 100 低超過 3 dB，改用滿足「不低於 3 dB」的最小 n）。邊界：選到的 n 不可等於 100；若 5a 印出 n = 100 或 None，本句不成立，交主對話決定",
+    "format": "整數",
+    "en": "3",
+    "say_en": "three",
+    "zh": "3"
+   },
+   "b_train_psnr": {
+    "source": "summary.md 實驗 B 表 n = {{b_n}} 的訓練影像 PSNR（B/summary.csv train_psnr_mean）",
+    "format": "1 位小數",
+    "en": "31.2",
+    "say_en": "thirty-one point two",
+    "zh": "31.2"
+   },
+   "b_test_psnr": {
+    "source": "summary.md 實驗 B 表 n = {{b_n}} 的最終測試 PSNR（B/summary.csv final_psnr_mean）",
+    "format": "1 位小數",
+    "en": "12.4",
+    "say_en": "twelve point four",
+    "zh": "12.4"
+   },
+   "b100_test_psnr": {
+    "source": "summary.md 實驗 B 表 n = 100 的最終測試 PSNR（B/summary.csv final_psnr_mean，n_views=100）；s5_08 與 s9_02 同一個值",
+    "format": "1 位小數",
+    "en": "33.8",
+    "say_en": "thirty-three point eight",
+    "zh": "33.8"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 9 條：n 與 n = 100 的最終測試 PSNR 差 > 10 dB 說「大幅低於」（差＝n_views=100 的 final_psnr_mean − n_views={{b_n}} 的 final_psnr_mean，用未四捨五入的值；summary.md「判定」節第 9 條該 n 那一行）",
+    "en": "With {{b_n}} photos, we get {{b_train_psnr}} dB on training photos and {{b_test_psnr}} dB on new views, far below the {{b100_test_psnr}} dB with 100.",
+    "zh": "用 {{b_n}} 張照片訓練時，訓練照片的 PSNR 是 {{b_train_psnr}} dB，新視角是 {{b_test_psnr}} dB，大幅低於用 100 張時的 {{b100_test_psnr}} dB。"
+   },
+   {
+    "when": "SPEC 判定門檻第 9 條：3–10 dB 說「明顯低於」",
+    "en": "With {{b_n}} photos, we get {{b_train_psnr}} dB on training photos and {{b_test_psnr}} dB on new views, clearly below the {{b100_test_psnr}} dB with 100.",
+    "zh": "用 {{b_n}} 張照片訓練時，訓練照片的 PSNR 是 {{b_train_psnr}} dB，新視角是 {{b_test_psnr}} dB，明顯低於用 100 張時的 {{b100_test_psnr}} dB。"
+   },
+   {
+    "when": "SPEC 判定門檻第 9 條：< 3 dB 說「接近」",
+    "en": "With {{b_n}} photos, we get {{b_train_psnr}} dB on training photos and {{b_test_psnr}} dB on new views, close to the {{b100_test_psnr}} dB with 100.",
+    "zh": "用 {{b_n}} 張照片訓練時，訓練照片的 PSNR 是 {{b_train_psnr}} dB，新視角是 {{b_test_psnr}} dB，接近用 100 張時的 {{b100_test_psnr}} dB。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s5_09",
+  "seg": 5,
+  "en": "For {{b_over_n}} photos, the test score rises, then falls.",
+  "zh": "用 {{b_over_n}} 張照片時，測試分數先升後降。",
+  "src": [
+   "exp: summary.md「判定」節第 9 條（每個 n 的 best_step_mean、best − final）",
+   "exp: B/summary.csv | best_step_mean, best_psnr_mean, final_psnr_sub_mean（exp/README.md「與 SPEC 不同之處」T2：best 來自 8 張子集曲線，best − final 用同一子集的 final_psnr_sub_mean 比）"
+  ],
+  "visual": "曲線旁加一行小字「N photos: best at step …, then lower」",
+  "pending": true,
+  "optional": true,
+  "when": "SPEC 判定門檻第 9 條：某個 n 的 `best_step_mean` ≤ 2500 且 `best_psnr_mean − final_psnr_mean` > 3 dB，才說「測試分數先升後降」（實作照 exp/README.md T2：final 用同一子集的 `final_psnr_sub_mean`，與 summarize.py 一致）；沒有任何 n 成立就整句不講",
+  "placeholders": {
+   "b_over_n": {
+    "source": "summary.md「判定」節第 9 條標「**測試分數先升後降**」的所有 n",
+    "format": "整數；一個直接寫，兩個用 and，三個以上用逗號加 and",
+    "en": "3；3 and 5；3, 5 and 8",
+    "say_en": "three；three and five；three, five and eight",
+    "zh": "3；3 張和 5（句子是「用 {{b_over_n}} 張照片時」，所以多個時寫「3 張和 5」→「用 3 張和 5 張照片時」）；三個：3 張、5 張和 8"
+   }
+  },
+  "_draft_only": true
+ },
+ {
+  "id": "s6_01",
+  "seg": 6,
+  "en": "The original NeRF feeds position, after a positional encoding like last episode's frequency encoding, into one large MLP: eight layers of 256, then a few more. Every sample on every ray passes through it, so it's slow.",
+  "zh": "原版 NeRF 把每個位置先做 positional encoding（和上一集的 frequency encoding 類似），再送進一個大 MLP：8 層、每層 256 個神經元，後面還有幾層。每條光線上的每個樣本都得過一次這個大網路，所以慢。",
+  "say_en": "The original nerf feeds position, after a positional encoding like last episode's frequency encoding, into one large MLP: eight layers of 256, then a few more. Every sample on every ray passes through it, so it's slow.",
+  "src": [
+   "NeRF p.5, §3",
+   "NeRF p.7, Eq. 4",
+   "NeRF p.18, Fig. 7",
+   "facts.md §14 item 8（不可講成全部只有 8 層）",
+   "NeRF p.17, App. A（每條光線 256 次網路查詢）"
+  ],
+  "visual": "5:45 左側重畫 NeRF Fig. 7 方塊圖（Redrawn from arXiv:2003.08934 Fig. 7, p.18），方塊依序閃一下，上方計數器「per sample, every ray」"
+ },
+ {
+  "id": "s6_02",
+  "seg": 6,
+  "en": "Now add last episode's table. A square's 4 corners become a cube's 8: bilinear becomes trilinear. The hash gets one more prime, for z. Each sample: 16 levels times 8 corners, 128 lookups, 32 numbers.",
+  "zh": "現在把上一集的表搬進來。正方形的 4 個角，變成立方體的 8 個角，雙線性內插也就變成三線性內插。hash 函數多一個質數，給 z 用。每個樣本點：16 層乘 8 個角，一共 128 次查表，串成 32 個數。",
+  "src": [
+   "NGP p.4",
+   "NGP p.2, §2",
+   "NGP p.4, Eq. 4（π₁ := 1、π₂ = 2 654 435 761、π₃ = 805 459 861）；s4/ep01/script.json s4_05（2D：第一個座標不動、其餘各乘一個大質數）",
+   "computed: 16 × 8 = 128；L·F = 16 × 2 = 32（facts.md §9.1）"
+  ],
+  "visual": "5:57 重播第一集 2D 格子約 3 秒「Last episode」；6:00 正方形長成等角立方體「bilinear → trilinear: 4 → 8 corners」(NGP p.4)；6:04 hash 機器多第三槽 (NGP Eq. 4, p.4)；6:08 三層立方體格「16 levels × 8 corners = 128 lookups → 32 numbers」(Computed)"
+ },
+ {
+  "id": "s6_03",
+  "seg": 6,
+  "en": "Then two small MLPs. The first maps those numbers to 16 values, the first being log-density. The second alone adds the view direction and outputs color.",
+  "zh": "接著是兩個小 MLP。第一個把這些數變成 16 個值，第一個值當作 log 密度。只有第二個會再加上觀看方向，輸出顏色。",
+  "src": [
+   "NGP p.9, §5.4",
+   "NeRF p.5, §3（σ 只依賴位置）",
+   "exp: SPEC.md 共同設定（我們的 hash 模型同樣配置）"
+  ],
+  "visual": "6:13 兩個小 MLP：「32」→[64]→「16」（第一格「log σ → σ」）；「16」＋「SH(d): 16」→[64]→[64]→「RGB」；方向箭頭只連第二個，第一個旁「no d」；「Instant-NGP NeRF model (NGP p.9)」"
+ },
+ {
+  "id": "s6_04",
+  "seg": 6,
+  "en": "How much does direction matter? NeRF's ablation removes one part at a time: the full model scores about 31 dB; without positional encoding, down by about 2.2.",
+  "zh": "方向到底多重要？NeRF 的消融實驗一次拿掉一個部分：完整模型大約 31 dB；拿掉 positional encoding，大約掉 2.2。",
+  "say_en": "How much does direction matter? nerf's ablation removes one part at a time: the full model scores about 31 dB; without positional encoding, down by about 2.2.",
+  "src": [
+   "NeRF p.14, Table 2（row 9 Complete Model 31.01；row 2 No Pos. Encoding 28.77）",
+   "computed: 31.01 − 28.77 = 2.24（facts.md §8.4）"
+  ],
+  "visual": "6:25 消融橫條圖「Complete model 31.01」「No positional encoding 28.77」旁標「−2.24」(Computed)；Redrawn from arXiv:2003.08934 Table 2, p.14 · avg. of 8 synthetic scenes"
+ },
+ {
+  "id": "s6_05",
+  "seg": 6,
+  "en": "Without view direction, down by about 3.4: in PSNR, worse than losing the encoding. The paper names both as its biggest gains.",
+  "zh": "拿掉 view direction，大約掉 3.4：在 PSNR 上，比拿掉 encoding 掉得還多。論文把這兩者並列為最大的好處。",
+  "src": [
+   "NeRF p.14, Table 2（row 3 No View Dependence 27.66）",
+   "computed: 31.01 − 27.66 = 3.35",
+   "NeRF p.13, §6.4"
+  ],
+  "visual": "第三根橫條「No view dependence 27.66」旁標「−3.35」(Computed)"
+ },
+ {
+  "id": "s6_06",
+  "seg": 6,
+  "en": "In our scene, dropping direction changed sphere PSNR by {{f_change}} dB, with standard deviations of {{f_sd_with}} and {{f_sd_no}} dB.",
+  "zh": "在我們的場景裡，拿掉方向後，球的 PSNR 變化了 {{f_change}} dB；兩組的標準差分別是 {{f_sd_with}} 和 {{f_sd_no}} dB。",
+  "src": [
+   "exp: summary.md 實驗 F 表與「判定」節第 2 條（球區域 PSNR 差、兩組樣本標準差）；第二出處 F/viewdep.csv | psnr_db | region=sphere, variant ∈ {with_dir, no_dir}, 3 seeds",
+   "exp/README.md 設計選擇第 1 條（只有球有高光）"
+  ],
+  "visual": "過門檻：6:40 球部放大三張並排 F/recon/{gt,with_dir,no_dir}_view{id}.png（id＝F/meta.json 看得到高光的視角），後兩張下方球區域 PSNR；不過門檻：畫面停在消融長條圖上到 6:55，不放任何 F 的畫面或字卡",
+  "pending": true,
+  "placeholders": {
+   "f_drop": {
+    "source": "summary.md「判定」節第 2 條的球區域 PSNR 差 = mean(with_dir) − mean(no_dir)（F/viewdep.csv，region=sphere，3 seeds；過門檻時必為正）",
+    "format": "1 位小數",
+    "en": "1.2",
+    "say_en": "one point two",
+    "zh": "1.2"
+   },
+   "f_change": {
+    "source": "mean(no_dir) − mean(with_dir)（＝判定第 2 條差值的相反數，讓 changed by 的正負號直接對應方向）",
+    "format": "1 位小數、帶正負號；四捨五入為 0.0 時寫「less than 0.1」（不帶正負號）",
+    "en": "−0.4；+0.3；less than 0.1",
+    "say_en": "minus zero point four；plus zero point three；less than zero point one",
+    "zh": "−0.4；+0.3；不到 0.1"
+   },
+   "f_sd_with": {
+    "source": "summary.md「判定」節第 2 條的 with_dir 樣本標準差（region=sphere，ddof=1）",
+    "format": "1 位小數；四捨五入為 0.0 時寫「less than 0.1」",
+    "en": "0.3",
+    "say_en": "zero point three",
+    "zh": "0.3"
+   },
+   "f_sd_no": {
+    "source": "summary.md「判定」節第 2 條的 no_dir 樣本標準差",
+    "format": "同上",
+    "en": "0.2",
+    "say_en": "zero point two",
+    "zh": "0.2"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 2 條成立（實驗 F：「球」區域的 PSNR 差（有方向 − 無方向，三個 seed 的平均）大於兩組樣本標準差中較大者的 2 倍）→ 放對照畫面",
+    "en": "Without direction, our sphere's PSNR drops by {{f_drop}} dB, and only the sphere has a highlight.",
+    "zh": "拿掉方向，我們的球的 PSNR 掉了 {{f_drop}} dB；而整個場景只有球有高光。"
+   },
+   {
+    "when": "SPEC 判定門檻第 2 條不成立 → 第 11 條：F 不過門檻時，旁白只報差值與兩組標準差，不加「only」之類的評價字；不放畫面",
+    "en": "In our scene, dropping direction changed sphere PSNR by {{f_change}} dB, with standard deviations of {{f_sd_with}} and {{f_sd_no}} dB.",
+    "zh": "在我們的場景裡，拿掉方向後，球的 PSNR 變化了 {{f_change}} dB；兩組的標準差分別是 {{f_sd_with}} 和 {{f_sd_no}} dB。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s7_01",
+  "seg": 7,
+  "en": "Last time's image had no empty space. Instant-NGP says a visible surface point has high visibility and density, both scaling its gradients.",
+  "zh": "上一集的圖片沒有空白的地方。Instant-NGP 說：可見表面上的點，可見度和密度都高，兩者都會放大它的梯度。",
+  "say_en": "Last time's image had no empty space. Instant Ngp says a visible surface point has high visibility and density, both scaling its gradients.",
+  "src": [
+   "s4/ep01/script.json s5_08–s5_09",
+   "NGP p.5, §3（Implicit hash collision resolution；facts.md §15 item 1）"
+  ],
+  "visual": "6:55 第一集問題卡「Last episode: does the surface really dominate?」＋小字（+8.39 dB）；7:01 引文卡 NGP p.5 完整句，「high visibility and high density, both multiplicatively affecting the magnitude of gradients」黃色標亮"
+ },
+ {
+  "id": "s7_02",
+  "seg": 7,
+  "en": "Our reading: a sample's weight is visibility times its own opacity. And in a model that outputs log-density, like theirs and ours, no sample gets a correction bigger than its weight. But a cap is not a share, and every slot is shared, so we measure.",
+  "zh": "我們的讀法：一個樣本的權重，就是可見度乘上它自己的不透明度。而且在像他們和我們這樣輸出 log 密度的模型裡，沒有任何樣本收到的修正會超過它的權重。但上限不等於實際占比，而且表的每一格都是共用的，所以我們直接量。",
+  "src": [
+   "our reading: NGP p.5 的 visibility／density ↔ w_k = T_k α_k 的兩個因子（facts.md §15 item 1，【推定】）",
+   "computed: SPEC.md 判定門檻第 13 條",
+   "NGP p.9, §5.4（log-space density）",
+   "NGP p.5, §3（碰撞時梯度平均）"
+  ],
+  "visual": "7:07 引文卡縮到上方；「w_k = T_k · α_k」，T_k「visibility?」（not yet blocked）、α_k「density?」（this sample's own opacity）標「Our reading」；「|update to sample k| ≤ w_k (color path = w_k, log-density path ≤ w_k)」(Computed · for a log-density model like NGP's and ours)；字卡「a cap is not a share · each slot is shared → we measure」"
+ },
+ {
+  "id": "s7_03",
+  "seg": 7,
+  "en": "Before training, our model's density spans {{sigma_init_min}} to {{sigma_init_max}}; we measure at steps 100, 1,000 and 5,000.",
+  "zh": "訓練開始前，我們模型的密度介於 {{sigma_init_min}} 到 {{sigma_init_max}}；我們在第 100、1,000、5,000 步各量一次。",
+  "src": [
+   "exp: summary.md 實驗 E 開頭「訓練前」那一行（σ 最小、最大、平均；acc_init_med）；第二出處 E/meta.json | sigma_init_min, sigma_init_max",
+   "exp/README.md 設計選擇第 19 條（hash 表初值 U(−1e-4, 1e-4)、MLP bias 0 → log σ ≈ 0、σ ≈ 1）",
+   "exp: SPEC.md 實驗 E2（步數 {100, 1000, 5000}）"
+  ],
+  "visual": "7:23 E1（數字只上畫面、不唸）：一列 hash 表被多條線連入，線依類別上色（Illustration）；「slots holding a surface vertex: X% of the others are empty」（frac_others_empty，level=all）· Our experiment · T = 2^19 · all hashed levels",
+  "pending": true,
+  "when": "SPEC 判定門檻第 15(a) 條：「uniform fog」的說法只在 `sigma_init_max / sigma_init_min ≤ 1.1` 時使用；不成立時用不帶「uniform」的備用句並照實報範圍（E/meta.json，hash_T19 seed 0，初始化後、訓練前，[-1,1]³ 內 10⁵ 點；第 14 條）",
+  "placeholders": {
+   "sigma_init_min": {
+    "source": "summary.md 實驗 E「訓練前」那一行的 σ 最小值（E/meta.json sigma_init_min；只在備用句用）",
+    "format": "2 位小數",
+    "en": "0.62",
+    "say_en": "zero point six two",
+    "zh": "0.62"
+   },
+   "sigma_init_max": {
+    "source": "同一行的 σ 最大值（E/meta.json sigma_init_max）",
+    "format": "2 位小數",
+    "en": "1.45",
+    "say_en": "one point four five",
+    "zh": "1.45"
+   }
+  },
+  "variants": [
+   {
+    "when": "sigma_init_max / sigma_init_min ≤ 1.1",
+    "en": "Our model starts as a uniform fog, so early on, empty space carries weight too; we measure at steps 100, 1,000 and 5,000.",
+    "zh": "我們的模型一開始是一層均勻的霧，所以早期空的地方也有權重；我們在第 100、1,000、5,000 步各量一次。"
+   },
+   {
+    "when": "sigma_init_max / sigma_init_min > 1.1",
+    "en": "Before training, our model's density spans {{sigma_init_min}} to {{sigma_init_max}}; we measure at steps 100, 1,000 and 5,000.",
+    "zh": "訓練開始前，我們模型的密度介於 {{sigma_init_min}} 到 {{sigma_init_max}}；我們在第 100、1,000、5,000 步各量一次。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s7_04",
+  "seg": 7,
+  "en": "Empty space's gradient share was {{e2_empty_grad_100}} at step 100 and {{e2_empty_grad_1000}} at 1,000.",
+  "zh": "在第 100 和第 1,000 步，空白空間拿到的梯度占比分別是 {{e2_empty_grad_100}} 和 {{e2_empty_grad_1000}}。",
+  "src": [
+   "exp: summary.md 實驗 E2 T = 2^19 表（step 100、1000 的 level=all 列，empty 的梯度量級占比）；第二出處 E/grad_share.csv | grad_frac | log2T=19, level=all, class=empty, 3 seeds mean"
+  ],
+  "visual": "7:31 E2 主圖右下小字「step 100 / 1000: …」",
+  "pending": true,
+  "optional": true,
+  "when": "SPEC 判定門檻第 4 條不成立：empty 類的 `grad_frac / vertex_frac`（`level=all`、三 seed 平均）在 step 100 與 step 5000 沒有分別落在 0.5 的兩側 →「否則只用一句旁白帶過」（summary.md「判定」節第 4 條 T = 2^19 那一行）。成立（升級）時整句不講",
+  "placeholders": {
+   "e2_empty_grad_100": {
+    "source": "summary.md 實驗 E2 T = 2^19 表 step 100、level=all 列 empty 的第三個百分比（梯度量級占比；E/grad_share.csv grad_frac）",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "12%；3.4%",
+    "say_en": "twelve percent；three point four percent",
+    "zh": "12%；3.4%"
+   },
+   "e2_empty_grad_1000": {
+    "source": "同上，step 1000",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "8%",
+    "say_en": "eight percent",
+    "zh": "8%"
+   }
+  },
+  "_draft_only": true
+ },
+ {
+  "id": "s7_05",
+  "seg": 7,
+  "en": "At step 100, empty space holds {{e2_empty_vertex_100}} of the corners and gets {{e2_empty_grad_100}} of the gradient; at 5,000, {{e2_empty_vertex_5000}} and {{e2_empty_grad_5000}}.",
+  "zh": "第 100 步時，空白空間占格點（角）的 {{e2_empty_vertex_100}}，拿到梯度的 {{e2_empty_grad_100}}；第 5,000 步時，分別是 {{e2_empty_vertex_5000}} 和 {{e2_empty_grad_5000}}。",
+  "src": [
+   "exp: summary.md 實驗 E2 T = 2^19 表（level=all 列 empty 的個數占比／梯度量級占比）與「判定」節第 3、4 條；第二出處 E/grad_share.csv | vertex_frac, grad_frac | log2T=19, level=all, class=empty, 3 seeds mean"
+  ],
+  "visual": "7:31 E2 主圖：surface／empty／inside 各兩根長條「share of vertices」vs「share of gradient」（level=all、T = 2^19、step 5000，3 seeds 平均＋誤差棒）；升級時改成 step 100 與 step 5000 兩組並排；右下小字「share of visits: …」",
+  "pending": true,
+  "placeholders": {
+   "e2_empty_vertex_5000": {
+    "source": "summary.md 實驗 E2 T = 2^19 表 step 5000、level=all 列 empty 的第一個百分比（個數占比；E/grad_share.csv vertex_frac）",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "71%",
+    "say_en": "seventy-one percent",
+    "zh": "71%"
+   },
+   "e2_empty_grad_5000": {
+    "source": "同一格的第三個百分比（梯度量級占比；grad_frac）",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "9%",
+    "say_en": "nine percent",
+    "zh": "9%"
+   },
+   "e2_empty_vertex_100": {
+    "source": "同上表 step 100 的個數占比（只在升級變體用）",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "71%",
+    "say_en": "seventy-one percent",
+    "zh": "71%"
+   },
+   "e2_empty_grad_100": {
+    "source": "summary.md 實驗 E2 T = 2^19 表 step 100、level=all 列 empty 的第三個百分比（梯度量級占比；E/grad_share.csv grad_frac；與 s7_04 用的是同一個值）",
+    "format": "百分比；同一個量（vertex_frac 一組、grad_frac 一組）全片同一種位數：該量在所有用到的步數都 ≥ 10% 時取整數，否則全部取 1 位小數",
+    "en": "12%",
+    "say_en": "twelve percent",
+    "zh": "12%"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 4 條不成立（沒有分落 0.5 兩側）：只報 step 5000",
+    "en": "At step 5,000, empty space holds {{e2_empty_vertex_5000}} of the corners and gets {{e2_empty_grad_5000}} of the gradient.",
+    "zh": "第 5,000 步時，空白空間占格點（角）的 {{e2_empty_vertex_5000}}，拿到梯度的 {{e2_empty_grad_5000}}。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條成立：empty 類的 `grad_frac / vertex_frac`（`level=all`、三 seed 平均）在 step 100 與 step 5000 分別落在 0.5 的兩側時，才把「早期 vs 後期」畫成主圖 → step 100 與 step 5000 各報一次（s7_04 不講）",
+    "en": "At step 100, empty space holds {{e2_empty_vertex_100}} of the corners and gets {{e2_empty_grad_100}} of the gradient; at 5,000, {{e2_empty_vertex_5000}} and {{e2_empty_grad_5000}}.",
+    "zh": "第 100 步時，空白空間占格點（角）的 {{e2_empty_vertex_100}}，拿到梯度的 {{e2_empty_grad_100}}；第 5,000 步時，分別是 {{e2_empty_vertex_5000}} 和 {{e2_empty_grad_5000}}。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s7_06",
+  "seg": 7,
+  "en": "Empty space gets far less than its share of corners, {{r_v}} times, yet far more per visit, {{r_s}} times: it's sampled far less.",
+  "zh": "空白空間拿到的梯度遠低於它的格點（角）占比，是 {{r_v}} 倍；但每次被取樣到時遠高於占比，是 {{r_s}} 倍：它被取樣得少很多。",
+  "src": [
+   "exp: summary.md「判定」節第 7 條與第 15(c) 條（step 100／1000／5000 的 r_v、r_s）",
+   "exp: E/grad_share.csv | vertex_frac, visit_frac, grad_frac | log2T=19, level=all, class=empty（第二出處）",
+   "exp: SPEC.md 實驗 E「結論怎麼寫」"
+  ],
+  "visual": "7:49 結論：框圈出 empty 那組，框旁一行結論字；E3 過門檻（SPEC 判定門檻第 1 條）時右下角同時放盒鬚圖小窗（E/slot_duel.csv，T = 2^15、最細一層、step 5000），不另配旁白",
+  "pending": true,
+  "placeholders": {
+   "r_v": {
+    "source": "summary.md「判定」節第 15(c) 條印出的 step 5000 empty 的 grad_frac / vertex_frac（T = 2^19、level=all、三 seed 平均；與第 7 條的值相同）",
+    "format": "2 位小數",
+    "en": "0.31",
+    "say_en": "zero point three one",
+    "zh": "0.31"
+   },
+   "r_s": {
+    "source": "同上，grad_frac / visit_frac",
+    "format": "2 位小數",
+    "en": "2.40",
+    "say_en": "two point four zero",
+    "zh": "2.40"
+   },
+   "e2_concl_100": {
+    "source": "依 summary.md 第 15(c) 條印出的 step 100 的 r_v、r_s 分類，從片語表選一句。類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）",
+    "format": "片語（en 小寫開頭，接在「empty space gets」之後）",
+    "en": "片語表：LL「far less than its share, even per visit」；LM「far less than its share, but about its share per visit」；LH「far less than its share, yet far more per visit」；ML「about its share, but far less per visit」；MM「about its share, even per visit」；MH「about its share, but far more per visit」；HL「far more than its share, yet far less per visit」；HM「far more than its share, but about its share per visit」；HH「far more than its share, even per visit」",
+    "say_en": "同 en",
+    "zh": "片語表（接在「空白空間拿到的梯度」之後）：LL「遠低於它的占比，以每次取樣來看也一樣」；LM「遠低於它的占比，但以每次取樣來看差不多」；LH「遠低於它的占比，但以每次取樣來看遠高於占比」；ML「和它的占比差不多，但以每次取樣來看遠低於占比」；MM「和它的占比差不多，以每次取樣來看也差不多」；MH「和它的占比差不多，但以每次取樣來看遠高於占比」；HL「遠高於它的占比，但以每次取樣來看遠低於占比」；HM「遠高於它的占比，但以每次取樣來看差不多」；HH「遠高於它的占比，以每次取樣來看也一樣」"
+   },
+   "e2_concl_5000": {
+    "source": "依 step 5000 的 r_v、r_s 分類，從同一片語表選一句；若是 LL，en 句尾加「, as the paper says」、zh 句尾加「，和論文說的一樣」（SPEC 實驗 E：empty 的兩個比值都 < 0.5 才說論文的說法成立；早期不成立、後期成立就照實分階段講）",
+    "format": "片語（接在「it gets」之後）",
+    "en": "片語表同 e2_concl_100",
+    "say_en": "同 en",
+    "zh": "同 e2_concl_100 的中文片語表（zh 句子在「第 5,000 步時，」後面接「拿到的梯度」＋片語）"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 LL。r_v < 0.5 且 r_s < 0.5（empty 的 grad_frac / vertex_frac 與 grad_frac / visit_frac 都 < 0.5，才說論文的說法在這個場景成立）",
+    "en": "Empty space gets far less than its share, even per visit: in our scene, the paper's explanation holds.",
+    "zh": "空白空間拿到的梯度遠低於它的占比，就算以每次被取樣來看也一樣：在我們的場景裡，論文的解釋成立。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 LM。r_v < 0.5、0.5 ≤ r_s ≤ 2（實驗 E：只有前者成立時，照實說「梯度少是因為被取樣得少」）",
+    "en": "Empty space gets far less than its share of corners, but about its share per visit: it's sampled less, not weaker each time.",
+    "zh": "空白空間拿到的梯度遠低於它的格點（角）占比，但每次被取樣到時和占比差不多：是被取樣得少，不是每次都比較弱。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 LH。r_v < 0.5、r_s > 2（兩個比值的結論不同時兩個都講；照實報兩個數字，不說論文成立）",
+    "en": "Empty space gets far less than its share of corners, {{r_v}} times, yet far more per visit, {{r_s}} times: it's sampled far less.",
+    "zh": "空白空間拿到的梯度遠低於它的格點（角）占比，是 {{r_v}} 倍；但每次被取樣到時遠高於占比，是 {{r_s}} 倍：它被取樣得少很多。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 ML。0.5 ≤ r_v ≤ 2、r_s < 0.5（兩個都講；不說論文成立，也不替論文辯護）",
+    "en": "Empty space gets about its share of the gradient, but far less per visit.",
+    "zh": "空白空間拿到的梯度和它的格點（角）占比差不多，但每次被取樣到時遠低於占比。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 MM。0.5 ≤ r_v ≤ 2、0.5 ≤ r_s ≤ 2（不說論文成立，也不替論文辯護）",
+    "en": "Empty space gets about its share of the gradient, and about its share per visit.",
+    "zh": "空白空間拿到的梯度和它的格點（角）占比差不多，每次被取樣到時也差不多。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 MH。0.5 ≤ r_v ≤ 2、r_s > 2（兩個都講；不說論文成立，也不替論文辯護）",
+    "en": "Empty space gets about its share of the gradient, but far more per visit.",
+    "zh": "空白空間拿到的梯度和它的格點（角）占比差不多，但每次被取樣到時遠高於占比。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 HL。r_v > 2、r_s < 0.5（照實報數字；兩個都講）",
+    "en": "Empty space gets far more than its share, {{r_v}} times, yet far less per visit, {{r_s}} times.",
+    "zh": "空白空間拿到的梯度遠高於它的占比，是 {{r_v}} 倍；但每次被取樣到時遠低於占比，是 {{r_s}} 倍。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 HM。r_v > 2、0.5 ≤ r_s ≤ 2（照實報數字；兩個都講）",
+    "en": "Empty space gets far more than its share, {{r_v}} times, and about its share per visit, {{r_s}} times.",
+    "zh": "空白空間拿到的梯度遠高於它的占比，是 {{r_v}} 倍；每次被取樣到時則和占比差不多，是 {{r_s}} 倍。"
+   },
+   {
+    "when": "SPEC 判定門檻第 4 條不成立，且 summary.md 第 15(c) 條印出的 step 100 與 step 5000 的 r_v 同一類、r_s 也同一類（類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）），且 step 5000 的分類是 HH。r_v > 2、r_s > 2（照實報數字）",
+    "en": "Empty space gets far more than its share, {{r_v}} times, and far more per visit too, {{r_s}} times.",
+    "zh": "空白空間拿到的梯度遠高於它的占比，是 {{r_v}} 倍；以每次被取樣來看也遠高於占比，是 {{r_s}} 倍。"
+   },
+   {
+    "when": "其餘所有情況：SPEC 判定門檻第 4 條成立（升級為步數對比）；或 step 100 與 step 5000 的 r_v 不同類、或 r_s 不同類（不論第 4 條是否成立）。類別：L＝r < 0.5、M＝0.5 ≤ r ≤ 2、H＝r > 2（SPEC 判定門檻第 7 條的三個詞）；第一個字母是 r_v（grad_frac / vertex_frac），第二個是 r_s（grad_frac / visit_frac）。照實分階段講（SPEC 實驗 E「結論怎麼寫」；大綱第 7 段第 5、6 點）。片語見 placeholders；片語是整段，不適用「每個佔位符算 3 字」：最長 6（At step 100, empty space gets）＋11＋4（at 5,000, it gets）＋12（LL＋as the paper says）＝33 字",
+    "words_est": 33,
+    "en": "At step 100, empty space gets {{e2_concl_100}}; at 5,000, it gets {{e2_concl_5000}}.",
+    "zh": "第 100 步時，空白空間拿到的梯度{{e2_concl_100}}；第 5,000 步時，拿到的梯度{{e2_concl_5000}}。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s8_01",
+  "seg": 8,
+  "en": "Our comparison: same code, scene and sampling; hash with two small MLPs versus frequency encoding with an 8 by 256 MLP, each with its own optimizer. Our NeRF-style model isn't the original NeRF.",
+  "zh": "我們自己的對照：同一套程式、同一個場景、同樣的取樣；hash 表加兩個小 MLP，對上 frequency encoding 加 8 × 256 的大 MLP，兩者各用自己的 optimizer 設定。我們這個 NeRF 式的模型，不是 NeRF 原版。",
+  "say_en": "Our comparison: same code, scene and sampling; hash with two small MLPs versus frequency encoding with an 8 by 256 MLP, each with its own optimizer. Our nerf-style model isn't the original nerf.",
+  "src": [
+   "exp: SPEC.md 共同設定與實驗 A（128 樣本／光線、無 occupancy grid；hash_T19 vs freq_8x256；hash Adam lr 1e-2、freq Adam lr 5e-4）",
+   "NeRF p.8, §5.2；p.9, §5.3（coarse／fine、lr 衰減）對照 exp/README.md 設計選擇第 13、25 條"
+  ],
+  "visual": "8:00 A 並排：左「hash + small MLPs · 10,000 steps」A/recon/hash_T19_view{id}_step10000.png；右「NeRF-style encoding, our code · same training time」A/recon/freq_8x256_view{id}_step{equal_time}.png；同步放大框"
+ },
+ {
+  "id": "s8_02",
+  "seg": 8,
+  "en": "In the {{a_hash_wall_s}} seconds hash needs for 10,000 steps, reaching {{a_hash_psnr}} dB, the frequency model gets about {{a_freq_step}} steps in, at {{a_freq_psnr}} dB.",
+  "zh": "hash 跑完 10,000 步要 {{a_hash_wall_s}} 秒，達到 {{a_hash_psnr}} dB；同樣的時間，frequency 模型大約跑到第 {{a_freq_step}} 步，{{a_freq_psnr}} dB。",
+  "src": [
+   "exp: summary.md 實驗 A「相同訓練時間」那一行（A/curves.csv | train_wall_s, psnr_db | method=hash_T19, step=10000；method=freq_8x256，seed 平均曲線）",
+   "exp: A/meta.json | equal_time（只給並排圖 seed 0 的單張 PSNR，不進旁白）"
+  ],
+  "visual": "8:00 並排圖（seed 0 的單張渲染）下方各一行：訓練時間與「這一張、這個視角的 PSNR（seed 0）」，標「seed 0, this view」；旁白數字另以字卡標「mean of 3 seeds」，兩者不可寫成同一個數；8:14 PSNR 對「training time (s)」曲線（3 seeds 平均＋範圍帶），hash 跑完 10,000 步的時間畫垂直虛線，與 freq 曲線交點標值（mean of 3 seeds）；右側小表（每步 ms、encoding／MLP 參數）",
+  "pending": true,
+  "placeholders": {
+   "a_hash_wall_s": {
+    "source": "summary.md 實驗 A「相同訓練時間：hash_T19 跑完 10000 步花 X s」的 X（3 seeds 平均）",
+    "format": "整數秒",
+    "en": "285",
+    "say_en": "two hundred eighty-five",
+    "zh": "285"
+   },
+   "a_hash_psnr": {
+    "source": "同一行「PSNR Y dB」",
+    "format": "1 位小數",
+    "en": "34.9",
+    "say_en": "thirty-four point nine",
+    "zh": "34.9"
+   },
+   "a_freq_step": {
+    "source": "computed: 由 A/curves.csv 的 freq_8x256 seed 平均曲線，把 train_wall_s 對 step 線性內插，取 hash_T19 跑完 10000 步的平均時間所對應的步數（與 a_freq_psnr 是同一個時間點）；summary.md 同一行印的「最接近的評估點」只用來核對",
+    "format": "整數，四捨五入到百位，千位加逗號",
+    "en": "5,500",
+    "say_en": "fifty-five hundred",
+    "zh": "5,500"
+   },
+   "a_freq_psnr": {
+    "source": "同一行「freq_8x256 在同樣時間的 PSNR 約 Z dB」（seed 平均曲線依 train_wall_s 線性內插）",
+    "format": "1 位小數",
+    "en": "31.0",
+    "say_en": "thirty-one point zero",
+    "zh": "31.0"
+   }
+  },
+  "_draft_only": true
+ },
+ {
+  "id": "s8_03",
+  "seg": 8,
+  "en": "Our numbers aren't comparable to the paper's: different hardware, pure PyTorch, our own 400 by 400 scene.",
+  "zh": "我們的數字不能和論文的直接比：硬體不同、純 PyTorch、我們自製的 400 × 400 場景。",
+  "say_en": "Our numbers aren't comparable to the paper's: different hardware, pure Pie Torch, our own 400 by 400 scene.",
+  "src": [
+   "exp: SPEC.md 共同設定（純 PyTorch、400 × 400、自製場景）",
+   "exp: A/meta.json | gpu",
+   "facts.md §13 item 13"
+  ],
+  "visual": "8:24 字卡「Our numbers are not comparable to the paper's (different hardware, code, scene)」＋小字「Ours: single-stage sampling, our training and optimizer settings · NGP's frequency baseline isn't NeRF's original network either (NGP p.14)」"
+ },
+ {
+  "id": "s8_04",
+  "seg": 8,
+  "en": "In the paper's table, hash beats NeRF's about 31 in 15 seconds, and by 5 minutes matches mip-NeRF, another listed method. With frequency encoding and a bigger MLP, the same code reaches about 30.1 in 5 minutes.",
+  "zh": "論文的表：hash 只訓練 15 秒，就超過 NeRF 的大約 31；到 5 分鐘時，和表上另一個方法 mip-NeRF 相當。同一套程式換成 frequency encoding、MLP 也放大，5 分鐘大約 30.1。",
+  "say_en": "In the paper's table, hash beats nerf's about 31 in 15 seconds, and by 5 minutes matches mip nerf, another listed method. With frequency encoding and a bigger MLP, the same code reaches about 30.1 in 5 minutes.",
+  "src": [
+   "NGP p.10, Table 2（Hash 15 s 31.407、5 min 33.176；NeRF 31.005；mip-NeRF 33.090；Frequency 5 min 30.056）",
+   "NGP p.10, §5.4（15 s 後與 NeRF 相當、1–5 min 與 mip-NeRF 相當）",
+   "NGP p.10, Table 2 caption（MLP correspondingly enlarged）"
+  ],
+  "visual": "8:30 重畫 NGP Table 2 平均欄橫條圖，十根條（Redrawn from arXiv:2201.05989 Table 2, p.10 · NeRF, NSVF, mip-NeRF values from their papers）；腳註（不唸）NeRF 1–2 days vs '∼hours'；畫面上照原表寫 30.056（旁白只說 about 30.1）"
+ },
+ {
+  "id": "s8_05",
+  "seg": 8,
+  "en": "The paper calls this a 20 to 60 times gain: hash beats 5 minutes of frequency in 5 to 15 seconds.",
+  "zh": "論文說這是 20 到 60 倍的進步：frequency 要 5 分鐘，hash 只要 5 到 15 秒就超過它。",
+  "src": [
+   "NGP p.10, Table 2 caption（a 20–60× improvement）",
+   "computed: 300 / 15 = 20、300 / 5 = 60",
+   "NGP p.10, §5.4（caused by the hash encoding and smaller MLP）",
+   "facts.md §14 item 11（歸因措辭不一）"
+  ],
+  "visual": "8:44 上方引文「a 20–60× improvement」(NGP p.10)；時間軸 5 s、15 s、5 min，兩條弧線「300 / 15 = 20」「300 / 5 = 60」(Computed)；畫面小字（不唸）「caption credits the hash encoding; the text says hash encoding and smaller MLP (NGP p.10)」"
+ },
+ {
+  "id": "s8_06",
+  "seg": 8,
+  "en": "At 15 seconds, hash averages higher and wins 7 of 8 scenes; 20 times holds. At 5 seconds it averages about 29.3, below frequency, and wins only 2; by average PSNR, 60 times doesn't hold. The conclusion stands, but as last time, check the raw numbers.",
+  "zh": "15 秒的 hash 平均比較高，8 個場景贏 7 個，20 倍成立。5 秒的 hash 平均大約 29.3，低於 frequency，只贏 2 個場景；用平均 PSNR 來看，60 倍那端對不上。結論不變；但和上一集一樣，要回頭看原始數字。",
+  "src": [
+   "NGP p.10, Table 2",
+   "facts.md §14 item 11（15 s：31.407 > 30.056，8 場景中 7 個較高、只輸 Materials；5 s：29.261 < 30.056，只有 Mic、Ficus 較高）",
+   "s4/ep01/script.json s8_07（上一集同一句結論）"
+  ],
+  "visual": "15 s 弧線旁「31.407 > 30.056 ✓」＋8 小方格（7 綠 1 紅，紅格 Materials）；5 s 弧線旁「29.261 < 30.056 ✗」＋8 小方格（2 綠 Mic、Ficus）；9:08 結論字卡「The conclusion stands — but check the raw numbers」；小方格旁照原表寫 31.407、30.056、29.261（旁白只說 about 29.3）"
+ },
+ {
+  "id": "s9_01",
+  "seg": 9,
+  "en": "NeRF needs known camera poses and one network per static scene. Fewer photos lower its scores, with no stated minimum.",
+  "zh": "NeRF 需要事先知道相機位姿，而且一個靜態場景要一個網路。照片越少，它的分數越低，論文也沒有說最少要幾張。",
+  "say_en": "nerf needs known camera poses and one network per static scene. Fewer photos lower its scores, with no stated minimum.",
+  "src": [
+   "NeRF p.9, §5.3（ground truth poses／COLMAP）",
+   "NeRF p.8–9, §5.3（每個場景各自最佳化）",
+   "NeRF p.1, §1（static scene）",
+   "NeRF p.13, §6.4（rows 5–6）",
+   "NeRF p.14, Table 2（25／50／100 張：27.78／29.79／31.01）",
+   "facts.md §13 item 1（沒給最少張數）"
+  ],
+  "visual": "9:15 卡 1「Known camera poses (COLMAP for real photos) · one network per static scene」(NeRF p.1, p.8–9)；卡 2 上行三根長條 25／50／100 張＋小字「25 photos still beat NV, SRN, LLFF given 100」(Redrawn from arXiv:2003.08934 Table 2, p.14 · text p.13)"
+ },
+ {
+  "id": "s9_02",
+  "seg": 9,
+  "en": "Ours: {{b3_test_psnr}} dB with 3 photos, {{b100_test_psnr}} with 100.",
+  "zh": "我們的模型：3 張照片 {{b3_test_psnr}} dB，100 張 {{b100_test_psnr}} dB。",
+  "src": [
+   "exp: summary.md「判定」節 5b（n = 3、5、100 的最終測試 PSNR）；第二出處 B/summary.csv | final_psnr_mean | n_views=3；5；100"
+  ],
+  "visual": "卡 2 下行：B/recon/n3_view{id}_rgb.png 縮圖＋一行字「ours, 3 photos: breaks」或「ours: 3 photos X dB vs 100 photos Y dB」(Our experiment)",
+  "pending": true,
+  "placeholders": {
+   "b3_test_psnr": {
+    "source": "summary.md「判定」節 5b 的 n = 3 最終測試 PSNR（B/summary.csv final_psnr_mean，n_views=3）",
+    "format": "1 位小數",
+    "en": "10.4",
+    "say_en": "ten point four",
+    "zh": "10.4"
+   },
+   "b100_test_psnr": {
+    "source": "同 s5_08 的 b100_test_psnr（同一個值）",
+    "format": "1 位小數",
+    "en": "33.8",
+    "say_en": "thirty-three point eight",
+    "zh": "33.8"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 5 條：第 9 段能不能用「breaks」這類字眼：n = 3 與 n = 5 的最終測試 PSNR（三 seed 平均）都比 n = 100 低超過 10 dB 才用（以 summary.md「判定」節 5b 印出的判定為準；summarize.py 用嚴格大於，剛好 10.00 dB 不算）",
+    "en": "With very few photos, ours breaks.",
+    "zh": "照片很少的時候，我們的模型就崩了。"
+   },
+   {
+    "when": "SPEC 判定門檻第 5 條：否則照數字講",
+    "en": "Ours: {{b3_test_psnr}} dB with 3 photos, {{b100_test_psnr}} with 100.",
+    "zh": "我們的模型：3 張照片 {{b3_test_psnr}} dB，100 張 {{b100_test_psnr}} dB。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s9_03",
+  "seg": 9,
+  "en": "NeRF renders one image with 150 to 200 million network queries, about 30 seconds on a V100. Instant-NGP's small MLP loses to mip-NeRF and NSVF on the reflective Materials scene.",
+  "zh": "NeRF 渲染一張影像要 1.5 到 2 億次網路查詢，在 V100 上大約 30 秒。Instant-NGP 的小 MLP，在反光複雜的 Materials 場景上輸給 mip-NeRF 和 NSVF。",
+  "say_en": "nerf renders one image with 150 to 200 million network queries, about 30 seconds on a V one hundred. Instant Ngp's small MLP loses to mip nerf and N S V F on the reflective Materials scene.",
+  "src": [
+   "NeRF p.17–18, App. A",
+   "NGP p.10, Table 2（Materials：Hash 5 min 29.78 < mip-NeRF 30.71、NSVF 32.68；但 > NeRF 29.62）",
+   "NGP p.10, §5.4（歸因於小 MLP）"
+  ],
+  "visual": "卡 3 時鐘「150–200 M network queries · ≈30 s per frame on a V100」(NeRF p.17–18)＋「800 × 800 × 256 = 163.84 M」(Computed)；卡 4 反光球「Small MLP struggles with complex reflections (Materials: 29.78 vs mip-NeRF 30.71, NSVF 32.68)」(NGP p.10, Table 2)"
+ },
+ {
+  "id": "s9_04",
+  "seg": 9,
+  "en": "Our expected depth: distances along the ray, weighted and summed.",
+  "zh": "我們量的期望深度（expected depth）：沿著光線，把距離依權重加總。",
+  "src": [
+   "exp: SPEC.md 共同設定「深度的兩種定義」（exp＝Σ w_i t̄_i，t̄_i 取區間中點，未除以 Σw）"
+  ],
+  "visual": "9:43 D：回到 C3 box 那條光線的 w 剖面（C/ray_box.csv，最終模型、seed 0）；GT 虛線；GT 前方超過 0.02 的區域淡色「front mass」；◆＝這一條光線、最終模型的 expected depth，▲＝這一條光線的 T = 0.5（位置用 summary.md C3 box 列的正式數字），圖例標「this ray」；旁白的數字是全部判定像素的中位數，另以字卡標「median over judged pixels」，兩者分開標示"
+ },
+ {
+  "id": "s9_05",
+  "seg": 9,
+  "en": "Divided by total weight, expected depth sits {{d_expn_abs}} scene units in front of the true surface, about {{d_expn_gaps}} sample gaps; the half-blocked point barely misses the surface.",
+  "zh": "除以總權重之後，期望深度落在真實表面前方 {{d_expn_abs}} 個場景單位，大約 {{d_expn_gaps}} 個取樣間距；半遮點則幾乎就在表面上。",
+  "src": [
+   "exp: summary.md「判定」節第 6 條（D 分支、各偏移的三 seed 平均與標準差、acc_med、δ̄）與實驗 D 表；第二出處 D/bias.csv | exp_signed_med, expn_signed_med, med_signed_med, acc_med, mean_delta | model=hash_T19, train_samples=128, eval_samples=2048, 3 seeds",
+   "computed: |偏移| ÷ mean_delta"
+  ],
+  "visual": "依分支選定的標題字卡：(a)「Expected depth is pulled toward the camera by weight on the near side of the surface」（正號改 away from／far side）／(a′)「Expected depth comes up short because the ray is not fully blocked」／(b)「Predicted surface sits in front of the true one」（正號改 behind）／(c)「Expected depth: the offsets we measured」；下方小字：判定用的數字（hash_T19、訓練 S = 128、評估 2048 樣本、3 seeds），標「judged on a fixed subset of surface pixels across the 25 test views（像素數取自 D/meta.json 的 pixel_subset）」——exp/README.md「與 SPEC 不同之處」T3：2048 樣本的評估改在固定的表面像素子集上算；這些是全部判定像素的中位數，與圖上那一條光線的 ◆▲ 分開標示",
+  "pending": true,
+  "placeholders": {
+   "d_expn_abs": {
+    "source": "summary.md「判定」節第 6 條 expn_signed_med 的三 seed 平均，取絕對值（方向由句中的 in front of／behind 表達）",
+    "format": "3 位小數",
+    "en": "0.012",
+    "say_en": "zero point zero one two",
+    "zh": "0.012"
+   },
+   "d_expn_gaps": {
+    "source": "computed: d_expn_abs（未四捨五入）÷ 同一節印出的 δ̄（mean_delta）",
+    "format": "1 位小數",
+    "en": "0.6",
+    "say_en": "zero point six",
+    "zh": "0.6"
+   },
+   "d_exp_abs": {
+    "source": "同一節 exp_signed_med 的三 seed 平均，取絕對值",
+    "format": "3 位小數",
+    "en": "0.015",
+    "say_en": "zero point zero one five",
+    "zh": "0.015"
+   },
+   "d_med_abs": {
+    "source": "同一節 med_signed_med 的三 seed 平均，取絕對值",
+    "format": "3 位小數",
+    "en": "0.004",
+    "say_en": "zero point zero zero four",
+    "zh": "0.004"
+   },
+   "d_med_gaps": {
+    "source": "computed: d_med_abs（未四捨五入）÷ δ̄",
+    "format": "1 位小數",
+    "en": "0.2",
+    "say_en": "zero point two",
+    "zh": "0.2"
+   },
+   "d_exp": {
+    "source": "同一節 exp_signed_med 的三 seed 平均，帶號（負＝比真實表面近）",
+    "format": "3 位小數、帶正負號",
+    "en": "−0.015；+0.003",
+    "say_en": "minus zero point zero one five；plus zero point zero zero three",
+    "zh": "−0.015；+0.003"
+   },
+   "d_expn": {
+    "source": "同一節 expn_signed_med 的三 seed 平均，帶號",
+    "format": "同上",
+    "en": "−0.012",
+    "say_en": "minus zero point zero one two",
+    "zh": "−0.012"
+   },
+   "d_med": {
+    "source": "同一節 med_signed_med 的三 seed 平均，帶號",
+    "format": "同上",
+    "en": "−0.001",
+    "say_en": "minus zero point zero zero one",
+    "zh": "−0.001"
+   }
+  },
+  "variants": [
+   {
+    "when": "SPEC 判定門檻第 6 條 (a) 表面前方的權重尾巴：`expn` 偏、`med` 不偏、`acc_med` ≥ 0.99；`expn_signed_med` 三 seed 平均為負，且三 seed 方向一致（「偏」：帶號偏移的三 seed 平均，其絕對值同時大於三 seed 樣本標準差的 2 倍、且大於 0.1 × `mean_delta`；一律用評估 2048 樣本、hash_T19、訓練 S = 128 的那一組判定）",
+    "en": "Divided by total weight, expected depth sits {{d_expn_abs}} scene units in front of the true surface, about {{d_expn_gaps}} sample gaps; the half-blocked point barely misses the surface.",
+    "zh": "除以總權重之後，期望深度落在真實表面前方 {{d_expn_abs}} 個場景單位，大約 {{d_expn_gaps}} 個取樣間距；半遮點則幾乎就在表面上。"
+   },
+   {
+    "when": "SPEC 判定門檻第 6 條 (a)：同上，但 `expn_signed_med` 三 seed 平均為正",
+    "en": "Divided by total weight, expected depth sits {{d_expn_abs}} scene units behind the true surface, about {{d_expn_gaps}} sample gaps; the half-blocked point barely misses the surface.",
+    "zh": "除以總權重之後，期望深度落在真實表面後方 {{d_expn_abs}} 個場景單位，大約 {{d_expn_gaps}} 個取樣間距；半遮點則幾乎就在表面上。"
+   },
+   {
+    "when": "SPEC 判定門檻第 6 條 (a′) 沒積滿：`exp` 偏但 `expn` 不偏；`exp_signed_med` 三 seed 平均為負，且三 seed 方向一致（與 summarize.py 一致；不一致歸 (c)；平均為正時也歸 (c)，大綱第 9 段第 5 點）",
+    "en": "Expected depth is off by {{d_exp_abs}} scene units only because the ray isn't fully blocked: the unblocked part adds nothing to the sum, so the total comes up short.",
+    "zh": "期望深度差了 {{d_exp_abs}} 個場景單位，只是因為光線沒有被完全擋住：沒被擋住的那部分在加總裡貢獻 0，所以總和偏小。"
+   },
+   {
+    "when": "SPEC 判定門檻第 6 條 (b) 表面偏移（方向依帶號平均的正負號）：`med` 與 `expn` 都偏；`med_signed_med` 三 seed 平均為負，且 `med_signed_med` 與 `expn_signed_med` 兩欄都是三 seed 方向一致（任一欄有 seed 反號就歸 (c)，與 summarize.py 一致）；且 SPEC 判定門檻第 15(b) 條：`med` 與 `expn` 的帶號平均同號（方向相反時歸到 (c)）",
+    "en": "The predicted surface sits in front of the true one, by {{d_med_abs}} scene units, about {{d_med_gaps}} sample gaps.",
+    "zh": "預測出的表面落在真實表面前方 {{d_med_abs}} 個場景單位，大約 {{d_med_gaps}} 個取樣間距。"
+   },
+   {
+    "when": "SPEC 判定門檻第 6 條 (b)：同上（含兩欄三 seed 方向一致的條件），但 `med_signed_med` 三 seed 平均為正；且 SPEC 判定門檻第 15(b) 條：`med` 與 `expn` 的帶號平均同號（方向相反時歸到 (c)）",
+    "en": "The predicted surface sits behind the true one, by {{d_med_abs}} scene units, about {{d_med_gaps}} sample gaps.",
+    "zh": "預測出的表面落在真實表面後方 {{d_med_abs}} 個場景單位，大約 {{d_med_gaps}} 個取樣間距。"
+   },
+   {
+    "when": "SPEC 判定門檻第 6 條 (c) 其他或三 seed 方向不一致：只報數字、不講原因（「方向不一致」＝判定所用的偏移欄位裡有 seed 的正負號和平均相反）；包含第 15(b) 條 `med` 與 `expn` 帶號平均方向相反的情形，以及 (a′) 平均為正的情形",
+    "en": "Offsets from the true surface, in scene units, negative meaning closer: expected depth {{d_exp}}, divided by total weight {{d_expn}}, half-blocked point {{d_med}}.",
+    "zh": "與真實表面的差距，單位是場景單位，負號代表比較近：期望深度 {{d_exp}}，除以總權重後 {{d_expn}}，半遮點 {{d_med}}。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s9_06",
+  "seg": 9,
+  "en": "Weight on the surface's near side pulls the average toward the camera, and it shrinks with denser sampling.",
+  "zh": "表面前方那一側的權重，把平均值往相機拉；而且取樣越密，偏移越小。",
+  "src": [
+   "exp: summary.md「判定」節第 6 條（D 分支與「和取樣間距有關？」的 S = 64／128／256 |expn_signed_med|）；第二出處 D/bias.csv | expn_signed_med | model=hash_T19, eval_samples=2048, train_samples ∈ {64, 128, 256}, 3 seeds mean"
+  ],
+  "visual": "同 s9_05 的 D 圖；「front mass」區域淡色",
+  "pending": true,
+  "optional": true,
+  "when": "依 s9_05 選到的分支：(a)、(a′) 一定講（取對應變體）；(b) 只在「和取樣間距有關」成立時講；(c) 不講",
+  "placeholders": {},
+  "variants": [
+   {
+    "when": "(a) 且 `expn_signed_med` 平均為負，且「和取樣間距有關」成立（SPEC 判定門檻第 6 條：S = 64、128、256 三組的 `expn_signed_med` 絕對值隨 S 增加而單調變小（三 seed 平均）才這樣說）",
+    "en": "Weight on the surface's near side pulls the average toward the camera, and it shrinks with denser sampling.",
+    "zh": "表面前方那一側的權重，把平均值往相機拉；而且取樣越密，偏移越小。"
+   },
+   {
+    "when": "(a) 且平均為負，「和取樣間距有關」不成立",
+    "en": "Weight on the surface's near side pulls the average toward the camera.",
+    "zh": "表面前方那一側的權重，把平均值往相機拉。"
+   },
+   {
+    "when": "(a) 且平均為正，「和取樣間距有關」成立",
+    "en": "Weight on the surface's far side pulls the average away from the camera, and it shrinks with denser sampling.",
+    "zh": "表面後方那一側的權重，把平均值往遠離相機的方向拉；而且取樣越密，偏移越小。"
+   },
+   {
+    "when": "(a) 且平均為正，「和取樣間距有關」不成立",
+    "en": "Weight on the surface's far side pulls the average away from the camera.",
+    "zh": "表面後方那一側的權重，把平均值往遠離相機的方向拉。"
+   },
+   {
+    "when": "(a′) 且 `exp_signed_med` 三 seed 平均為負、方向一致（即 s9_05 選了 (a′) 變體；大綱給定的第二句）",
+    "en": "Divide by the total weight and the offset goes away.",
+    "zh": "除以總權重，偏移就消失了。"
+   },
+   {
+    "when": "(b) 且「和取樣間距有關」成立（S = 64、128、256 三組的 `expn_signed_med` 絕對值隨 S 增加而單調變小）（SPEC 的單調條件測的是 `expn_signed_med`，所以句子講的是期望深度的偏移，不是預測表面的偏移）",
+    "en": "And the expected-depth offset shrinks as sampling gets denser.",
+    "zh": "而且取樣越密，期望深度的偏移越小。"
+   },
+   {
+    "when": "(b) 且「和取樣間距有關」不成立；或 (c)；或 summary.md 標 (a′) 但 exp 平均為正（s9_05 走 (c) 句）",
+    "omit": true
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s9_07",
+  "seg": 9,
+  "en": "Our code lacks the paper's two-pass sampling, an occupancy grid to skip empty space, and learning-rate decay; timings aren't comparable.",
+  "zh": "我們的程式沒有論文的兩階段取樣、沒有用來跳過空白區域的 occupancy grid、學習率也不衰減；速度不能和論文比。",
+  "src": [
+   "exp: SPEC.md 共同設定（單階段 stratified、無 hierarchical、無 occupancy grid、純 PyTorch）",
+   "exp/README.md 設計選擇第 13、25 條（學習率固定）",
+   "NeRF p.8, §5.2（coarse／fine）",
+   "NGP p.15, App. E.2（occupancy grid）"
+  ],
+  "visual": "10:05「What our code leaves out」小卡四行：「no coarse/fine sampling」「no occupancy grid」「no learning-rate decay」「pure PyTorch」；小字「so our timings are not comparable to the paper's」"
+ },
+ {
+  "id": "s10_01",
+  "seg": 10,
+  "en": "Nobody showed the network any 3D; getting 100 photos right was enough for the geometry to appear. Instant-NGP hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+  "zh": "沒有人給網路看過任何 3D；只要在 100 張照片上都畫對，幾何就出現了。Instant-NGP 把這份記憶交給一張 hash 表，並在它自己的設定上，報告幾秒到幾分鐘的訓練時間。",
+  "say_en": "Nobody showed the network any three D; getting 100 photos right was enough for the geometry to appear. Instant Ngp hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+  "src": [
+   "NeRF p.9, Eq. 6（loss 只有像素顏色）",
+   "exp: summary.md 實驗 C 切面表（IoU）；hero/turntable/depth_*.png",
+   "NGP p.10, Table 2"
+  ],
+  "visual": "10:15 hero turntable 最後 30 格縮小在中央繼續轉，上方總結句英文字卡（Our experiment）",
+  "pending": true,
+  "when": "主對話看到實驗 C 的 IoU（summary.md 實驗 C 切面表）與深度圖（C1 快照、hero turntable depth）後，確認「the geometry appears」這個說法站得住才用定稿句；否則用不帶評價的備用句",
+  "placeholders": {},
+  "variants": [
+   {
+    "when": "主對話確認「幾何出現了」站得住（定稿句，逐字照大綱）",
+    "en": "Nobody showed the network any 3D; getting 100 photos right was enough for the geometry to appear. Instant-NGP hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+    "say_en": "Nobody showed the network any three D; getting 100 photos right was enough for the geometry to appear. Instant Ngp hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+    "zh": "沒有人給網路看過任何 3D；只要在 100 張照片上都畫對，幾何就出現了。Instant-NGP 把這份記憶交給一張 hash 表，並在它自己的設定上，報告幾秒到幾分鐘的訓練時間。"
+   },
+   {
+    "when": "主對話認為站不住（備用句：只說網路被要求做什麼，不評價結果）",
+    "en": "Nobody showed the network any 3D; it was only asked to get 100 photos right. Instant-NGP hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+    "say_en": "Nobody showed the network any three D; it was only asked to get 100 photos right. Instant Ngp hands that memory to a hash table and reports seconds to minutes, on its own setup.",
+    "zh": "沒有人給網路看過任何 3D；我們只要求它在 100 張照片上都畫對。Instant-NGP 把這份記憶交給一張 hash 表，並在它自己的設定上，報告幾秒到幾分鐘的訓練時間。"
+   }
+  ],
+  "_draft_only": true
+ },
+ {
+  "id": "s10_02",
+  "seg": 10,
+  "en": "NeRF's synthetic scenes sit in a small box; its real ones all face forward.",
+  "zh": "NeRF 的合成場景都放在一個小方盒裡，真實場景則全部是往前看的拍法。",
+  "say_en": "nerf's synthetic scenes sit in a small box; its real ones all face forward.",
+  "src": [
+   "NeRF p.17, App. A（Volume Bounds：邊長 2 的立方體）",
+   "NeRF p.10, §6.1；p.21, App. C（forward-facing）"
+  ],
+  "visual": "10:27 兩張示意（Illustration）：「Synthetic scenes: inside a box of side 2」(NeRF p.17)、「Real scenes: forward-facing only」(NeRF p.10, p.21)；之間不放問號"
+ },
+ {
+  "id": "s10_03",
+  "seg": 10,
+  "en": "Next: Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. Sources are in the description.",
+  "zh": "下一集：Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields。出處都在資訊欄。",
+  "say_en": "Next: mip nerf three sixty, Unbounded Anti-Aliased Neural Radiance Fields. Sources are in the description.",
+  "src": [
+   "facts.md §15 item 4（Barron et al., arXiv:2111.12077）"
+  ],
+  "visual": "10:31 字卡「Next: Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields」＋小字「Barron et al., arXiv:2111.12077」；10:35 出處卡停 5 秒"
+ }
+]

@@ -1,0 +1,169 @@
+{
+ "hash_vs_python_uint32": {
+  "checked": 8000,
+  "mismatches": 0,
+  "passed": true
+ },
+ "dense_level0_bijection": {
+  "N": 16,
+  "vertices": 4913,
+  "passed": true
+ },
+ "trilinear_linear_exact": {
+  "max_abs_err": 2.384185791015625e-07,
+  "passed": true
+ },
+ "corner_weights": {
+  "max_abs_sum_minus_1": 1.1920928955078125e-07,
+  "min_weight": 0.0,
+  "passed": true
+ },
+ "rows_in_table": {
+  "max_row": 5262470,
+  "n_rows": 5262476,
+  "passed": true
+ },
+ "levels": {
+  "Ns": [
+   16,
+   20,
+   25,
+   32,
+   40,
+   50,
+   64,
+   80,
+   101,
+   128,
+   161,
+   203,
+   256,
+   322,
+   406,
+   512
+  ],
+  "dense_levels_T19": 7
+ },
+ "encoder_rows_vs_reference_T15": {
+  "checked": 38400,
+  "mismatches": 0,
+  "dense_levels": 3,
+  "passed": true
+ },
+ "encoder_rows_vs_reference_T19": {
+  "checked": 38400,
+  "mismatches": 0,
+  "dense_levels": 7,
+  "passed": true
+ },
+ "atomic_vs_sort_backward": {
+  "max_abs_diff": 1.430511474609375e-06,
+  "grad_max": 4.504584789276123,
+  "passed": true
+ },
+ "sh_orthonormal": {
+  "max_abs_gram_minus_identity": 4.9960036108132044e-15,
+  "passed": true
+ },
+ "volume_rendering_constant_sigma": {
+  "acc_err": 2.980232238769531e-07,
+  "color_err": 2.086162567138672e-07,
+  "passed": true
+ },
+ "aabb_near_far": {
+  "rays": 2000,
+  "hit_agreement": 1.0,
+  "near_err": 0.000499725341796875,
+  "far_err": 0.0004966259002685547,
+  "passed": true,
+  "note": "brute-force step 5e-4, so errors up to 5e-4 are expected"
+ },
+ "sdf_torch_vs_check_data": {
+  "points": 20000,
+  "max_abs_diff": 4.0602532269673475e-07,
+  "passed": true
+ },
+ "vertex_classes_vs_bruteforce": {
+  "N": 20,
+  "vertices": 9261,
+  "mismatches": 0,
+  "counts": [
+   1527,
+   7649,
+   85
+  ],
+  "passed": true
+ },
+ "grad_attribution_toy": {
+  "points": 300,
+  "levels": [
+   1,
+   2
+  ],
+  "classes_sum_to_total": true,
+  "per_class_vs_bruteforce": true,
+  "visits_vs_bruteforce": true,
+  "slots_vs_encoder_rows": true,
+  "per_row_vs_bruteforce": true,
+  "passed": true
+ },
+ "slot_stats_toy": {
+  "got": {
+   "collision_rate": 0.8888888888888888,
+   "mean_others_per_surface_slot": 1.25,
+   "frac_others_empty": 0.2,
+   "frac_others_inside": 0.4,
+   "frac_others_surface": 0.4
+  },
+  "expected": {
+   "collision_rate": 0.8888888888888888,
+   "mean_others_per_surface_slot": 1.25,
+   "frac_others_empty": 0.2,
+   "frac_others_inside": 0.4,
+   "frac_others_surface": 0.4
+  },
+  "passed": true
+ },
+ "capture_feature_grad": {
+  "max_abs_diff": 0.0,
+  "passed": true
+ },
+ "no_direction_colour": {
+  "nodir_max_diff": 0.0,
+  "sh_max_diff": 0.11168882250785828,
+  "in_features": 16,
+  "passed": true
+ },
+ "depth_definitions_known_ray": {
+  "outputs_unchanged": true,
+  "got": {
+   "exp_start": 3.0239124298095703,
+   "exp": 3.0395376682281494,
+   "med": 3.0294878482818604,
+   "expn": 3.0395376682281494
+  },
+  "ref": {
+   "exp_start": 3.023912512929698,
+   "exp": 3.0395375129296984,
+   "med": 3.029487943611199,
+   "expn": 3.0395375129296984
+  },
+  "max_err": 1.5529845098782857e-07,
+  "passed": true
+ },
+ "piecewise_sigma_vs_eq1": {
+  "color_err": 3.269187109911087e-08,
+  "acc_err": 5.9592765833116346e-08,
+  "med_err": 5.984272677395097e-08,
+  "exp_minus_exact_Et": 0.0005007291351439846,
+  "passed": true
+ },
+ "corner_rows_x_equals_1": {
+  "rows_inside_level": true,
+  "same_as_clamped": true,
+  "passed": true
+ },
+ "all_passed": true,
+ "n_checks": 20,
+ "n_passed": 20
+}

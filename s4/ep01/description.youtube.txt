@@ -1,0 +1,65 @@
+English
+
+How can a tiny neural network (two hidden layers of 64 neurons) memorize an enormous panoramic photo in minutes? The trick is a table placed in front of the network, with a design that looks like a bug: different positions collide in the same slot, and the Instant-NGP authors deliberately leave it that way. We build the multiresolution hash encoding step by step, then test on our own image why collisions do not ruin it.
+
+Chapters
+0:00 36.9 hours vs 2.5 minutes
+0:39 Why an MLP cannot memorize an image
+1:45 A grid of features, stacked in scales
+3:01 Too many vertices: a fixed-size hash table
+4:06 Collisions: why leaving them works
+6:03 The whole pipeline as formulas
+6:50 Results: our experiment and the paper's tasks
+8:36 Limits
+9:54 Wrap-up and next episode
+
+Papers
+- T. Müller, A. Evans, C. Schied, A. Keller. Instant Neural Graphics Primitives with a Multiresolution Hash Encoding. ACM Trans. Graph. 41(4), Article 102 (SIGGRAPH 2022). arXiv:2201.05989 (v2)
+- ACORN (the earlier gigapixel method the paper compares against, 36.9 h): J. N. P. Martel, D. B. Lindell, C. Z. Lin, E. R. Chan, M. Monteiro, G. Wetzstein. ACORN: Adaptive Coordinate Networks for Neural Representation. ACM Trans. Graph. (SIGGRAPH) 2021 (as listed in the Instant-NGP references).
+- NeRF, mip-NeRF and NSVF (Instant-NGP Table 2, p.10; values taken from the respective papers): B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi, R. Ng. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. ECCV 2020. arXiv:2003.08934
+- Next episode: the same NeRF paper (arXiv:2003.08934).
+
+What is ours, what is the paper's
+- Every paper figure and table in this video is redrawn; nothing is a screenshot. The photos and artworks in the paper carry their own third-party licenses, so we do not use them, not even redrawn.
+- No official code was used (NVlabs/instant-ngp, NVIDIA Source Code License, non-commercial). All experiments run on our own pure-PyTorch code, written from the paper's equations, on a test image our own program draws.
+- On-screen tags: "Paper" / "Redrawn from" = the paper's own text or numbers; "Our experiment" = our code and image; "Computed" = we computed it from the paper's or our numbers; "Illustration" = a diagram that explains an idea, not an experiment result.
+
+Our experiment setup
+- Image: our own test image, drawn by a script (fractal, English text, concentric circles and stripes, gradients, color blocks), 1024 × 1024.
+- Hash encoding: L = 16 levels, F = 2, N_min = 16, N_max = 512, bilinear interpolation, table sizes T = 2^14 and 2^18 (also swept from 2^8 to 2^20); MLP with 2 hidden layers of 64 neurons.
+- Optimizer for the hash encoding: Adam, lr 1e-2 (constant), betas (0.9, 0.99), eps 1e-15, L2 weight decay 1e-6 only on the MLP weight matrices. The other encodings use the best learning rate from a short search over {1e-2, 1e-3, 1e-4} (frequency encoding: 1e-3).
+- 10,000 training steps per method (the paper uses 31,000), batch 2^16 random pixels (the paper uses 2^18); RTX 5070 Ti, PyTorch 2.8.0.
+- 3 seeds per method; we report the mean (± sample standard deviation).
+- Test plans were written down before running. Deviations from them: our own drawn image instead of a photo; baseline learning rates from a short search; batch 2^16 and 10,000 steps as the plan's fallback for the GPU budget; sigmoid on the output; two definitions for the collision-pair count; an extra no-collision control. Table rows with zero gradient are not skipped in Adam, so our step times are not comparable with the paper's.
+
+Correction
+- This episode's ending says the next video rebuilds a scene from "a handful of photos"; NeRF uses 100 photos per synthetic scene (corrected at the start of the next episode).
+
+Subtitles: English and Traditional Chinese.
+
+繁體中文
+
+一個只有兩層、每層 64 個神經元的小網路，怎麼能在幾分鐘內背下一張超大的全景照片？秘密是一張刻意任由碰撞的 hash 表。這集用我們自己的程式檢驗為什麼碰撞沒有毀掉它。
+
+章節
+0:00 36.9 小時 vs 2.5 分鐘
+0:39 為什麼 MLP 背不住一張圖
+1:45 格子裡的特徵，再疊成多個尺度
+3:01 格點太多：改用固定大小的 hash 表
+4:06 碰撞：為什麼不處理也行
+6:03 把整條管線寫成公式
+6:50 結果：我們的實驗與論文的任務
+8:36 限制
+9:54 收尾與下集預告
+
+論文與參考文獻：見上方英文段。
+
+哪些是我們的、哪些是論文的
+- 片中所有論文圖表都是重畫的，沒有截圖。
+- 沒有使用任何官方程式碼；所有實驗都用我們自己寫的純 PyTorch 程式。
+
+實驗設定與事前規格的差異：見上方英文段。
+
+更正：本集結尾說下集用「a handful of photos」重建場景；NeRF 每個合成場景用 100 張照片。
+
+字幕：英文、繁體中文。
