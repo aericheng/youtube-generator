@@ -1,6 +1,6 @@
 """Publish explainer episodes to the YouTube channel (token from publish/yt_auth.py).
 
-Run with the lofi archive's venv:  PY=C:/Users/user/Desktop/dev/lofi-shorts-archive/.venv/Scripts/python.exe
+Run with this folder's venv:  PY=publish/.venv/Scripts/python.exe  (see autopilot/RUNBOOK.md section 5 to rebuild it)
 
   $PY publish/publish.py whoami
   $PY publish/publish.py hide-old            # dry run: lists public videos that are not our episodes

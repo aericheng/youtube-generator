@@ -5,7 +5,8 @@
 - ep01 title: Instant-NGP Explained: Why a Hash Table With Collisions Still Works
 - ep02 title: NeRF Explained: How 100 Photos Become a 3D Scene
 - Channel name: Redrawn Papers
-- Handle: @redrawnpapers (availability not yet checked on YouTube)
+- Handle: @redrawnpapers
+- Applied in YouTube Studio by the user on 2026-12-09. Verified via the Data API: title, handle, the English About text (identical) and a zh_TW translation (identical to the 繁中 text below).
 
 ### Final About text, copy-paste (English)
 

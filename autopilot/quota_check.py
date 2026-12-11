@@ -41,6 +41,8 @@ def main():
         d = json.loads(CACHE.read_text(encoding="utf-8"))
         five, r5 = pct(d.get("five_hour"))
         week, r7 = pct(d.get("seven_day"))
+        if five is None and "five_hour" in d and d["five_hour"] is None:
+            five, r5 = 0.0, None   # the cache reports no active 5-hour window (seen from 2026-12-10); gate on the week
         if age_min > 20 or five is None or week is None:
             decision = f"warn cache stale or incomplete (age {age_min:.0f} min) -> go"
         elif week >= WEEK_LIMIT:

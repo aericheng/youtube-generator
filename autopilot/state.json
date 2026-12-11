@@ -2,17 +2,27 @@
  "note": "Explainer autopilot state. Edited by each scheduled run (see RUNBOOK.md). paused=true stops all work.",
  "paused": false,
  "lock": {
-  "since": "2026-12-03T03:18:43+08:00",
+  "since": "2026-12-11T17:06:37+08:00",
   "by": "scheduled run"
  },
  "current": {
   "ep": "s4/ep03",
   "paper": "Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields",
   "arxiv": "2111.12077",
-  "stage": "S2",
+  "stage": "S3",
   "started": "2026-12-03T03:18:43+08:00",
   "notes": [
-   "S1 done 2026-12-03 03:40: paper.pdf v3 (18 p), facts.md 670 lines, verifier PASS after 2nd round (tilde quotes, p.13, ICCV refs fixed)"
+   "S1 done 2026-12-03 03:40: paper.pdf v3 (18 p), facts.md 670 lines, verifier PASS (2 rounds).",
+   "S2 done 2026-12-03 04:28: outline.md (10 segs, 600 s) + exp/SPEC.md pre-registered; verifier PASS after 6 rounds (branch sentences are drafts, finalised in S4).",
+   "Non-blocking S2 notes for S3/S4 are listed in s4/ep03/TASK-STATE.md.",
+   "S3 FIRST STEP (still open): SPEC rule 0 rewritten 2026-12-03 06:28 (0a baseline_not_trained checked first, else 0b reached_at_first_eval per variant; per-verdict reason; outline null sentences state measured facts). Verifier rounds 1-2 FAILed on precedence/wording, all fixed; a fresh verifier round 3 must PASS before any run. Details in s4/ep03/TASK-STATE.md.",
+   "Stopped 06:24: quota gate stop, week 70% (resets 2026-12-07 04:59 UTC). GPU was free (1.3/16 GB).",
+   "2026-12-07 21:19-22:55 run: verifier round 3 PASS on rule 0; experiment code written (selftest 22/22, D done, proto est. A+B+C ~118 min). Open issue: (ii) coarse+fine baseline degrades after ~625 steps (coarse overfits train views) - root cause not found yet.",
+   "PAUSED 2026-12-07 ~22:55 at the user's request (relayed by another session): the debug subagent's parallel diag.py sweeps used the whole GPU and ~36 GB RAM and froze the PC. All stopped; interrupted diag results are invalid. Wait for the user before resuming; GPU debug must run one process at a time.",
+   "RESUMED 2026-12-11 by the user (\"我們繼續來做吧\"). Read the new 'GPU and memory rule' in RUNBOOK section 1 first: one GPU process at a time, serial sweeps, 90 min debug budget on the baseline (ii) degradation, then block with measurements instead of changing SPEC. Upload python is now publish/.venv. quota_check treats a null five_hour as 0 %.",
+   "2026-12-11 13:07 run: baseline (ii) decline diagnosed in 4.5 GPU-min (exp/diag/, README 'post-hoc observations' 4): the coarse field grows near-camera floaters (mass at t<0.5 0.32->0.62 on test rays) and the fine samples follow it; control with PDF_FLOOR=100 does not decline; no code bug found -> (ii) and SPEC unchanged. D tolerance typo fixed (1e-4), D rerun. Formal run started 13:15 as ONE process: run_all.py --stage test,A,B,C,hero,summary (stdout exp/run_stdout.txt, progress exp/PROGRESS.md; resumable with the same command, runs are cached). If a later run finds it interrupted: check nvidia-smi for a live run_all first, then relaunch the same command (one process).",
+   "BLOCKED 2026-12-11 15:15 (paused, waiting for the user; notice autopilot/notices/2026-12-11-s4-ep03-blocked.md). Formal A/B/C/D/hero finished (A in the first process; B,C,hero,summary in a second process started through a wrapper with torch.cuda.set_per_process_memory_fraction(0.55) after allocator cache growth to 13.6 GB), repro_check done (max 0.030 dB), a fresh verifier recomputed all key numbers from the CSVs: PASS. But the pre-registered main setting B(iii) (S_nerf=16, lam=0) collapsed from the start on all 3 seeds (13.81 dB; iii' 31.08 dB; i 23.16 dB); diagnosis (exp/diag/prop16.json, README post-hoc observation 5, 4 GPU-min): annealing gamma is tied to total steps, on the 10k schedule the 16 samples are near-uniform in s-space early and the model falls into a near-camera floater basin; with a 2500-step gamma schedule or gamma=1 the same seeds reach 25-26 dB at step 500; no code bug. Consequences: B speed verdicts null (rule 0a), B.quality iii_worse and C N=120 removes_and_improves are confounded by the collapsed baseline, C N=10 all ~13 dB. Decision needed from the user (policy, SPEC is pre-registered): (1) add a dated SPEC amendment and rerun B+C (~75 GPU-min), or (2) write the script on the current results. Do not start S4 and do not edit SPEC before the user answers. S3 acceptance still open: a fresh verifier must re-read README post-hoc observations 4 and 5 against exp/diag/*.json.",
+   "USER DECISION 2026-12-11 17:10 (asked in the app, option 1 of the blocked notice): add a dated amendment to exp/SPEC.md and rerun B and C. Conditions: (a) write the amendment BEFORE any rerun: why the original main setting failed, with the measured numbers; the changed setting (preferred: keep S_nerf=16 and anneal gamma over the first 2500 steps, so the speed comparison keeps its meaning; if the amendment also touches baseline (ii) because of the rule 0a null, state that cause and measurement too); thresholds and decision rules stay as registered. (b) a fresh verifier checks the amendment before the rerun starts. (c) the original results stay in the repo and the script and description disclose the failure and the amendment honestly. (d) only ONE amendment: whatever the rerun shows is reported as it is, no second change. (e) GPU rule as in RUNBOOK section 1 (one process, serial). Then finish the open S3 acceptance (fresh verifier on README post-hoc observations 4 and 5 and on the rerun numbers) and go on to S4."
   ]
  },
  "queue": [
@@ -49,5 +59,521 @@
    "public": true
   }
  ],
- "history": []
+ "history": [
+  {
+   "at": "2026-12-03T04:28:27+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S1",
+   "stage_to": "S3",
+   "result": "S1+S2 done; stopped before S3 because weekly usage 69% (limit 70%)"
+  },
+  {
+   "at": "2026-12-03T06:24:13+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota stop (week 70%) after fixing SPEC rule 0 from 2 verifier rounds; round-3 verify pending, no runs yet"
+  },
+  {
+   "at": "2026-12-03T09:18:49+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-03 09:18:42 quota stop week 70% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-03T12:19:08+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-03 12:18:47 gate printed \"cache stale (121 min) -> go\" (fail-open), but last cached reading is week 70% (69.7) resetting 2026-12-07 05:00 UTC; weekly usage cannot drop before reset, so treated as stop. No work done."
+  },
+  {
+   "at": "2026-12-03T15:18:49+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-03 15:18:45 quota stop week 72% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-03T18:18:44+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-03 18:18:44 quota stop week 72% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-03T21:18:44+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-03 21:18:44 quota stop week 72% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-04T00:18:47+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 00:18:47 quota stop week 73% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-04T03:18:51+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 03:18:47 quota stop week 73% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-04T06:18:53+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 06:18:48 quota stop week 73% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-04T09:18:46+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 09:18:46 quota stop week 73% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-04T12:18:48+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 12:18:48 quota stop week 73% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-04T15:18:54+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 15:18:50 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-04T18:18:49+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 18:18:49 quota stop week 74% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-04T21:18:54+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-04 21:18:49 quota stop week 74% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-05T00:18:48+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 00:18:48 quota stop week 74% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-05T03:18:52+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 03:18:52 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T06:18:58+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 06:18:58 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T09:18:58+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 09:18:55 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T12:18:58+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 12:18:55 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T15:18:57+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 15:18:53 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T18:19:00+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 18:18:57 quota stop week 74% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-05T21:19:04+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-05 21:19:04 quota stop week 75% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-06T00:19:01+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 00:18:57 quota stop week 75% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-06T03:19:03+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 03:18:58 quota stop week 75% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-06T06:19:04+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 06:19:00 quota stop week 75% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-06T09:19:07+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 09:19:02 quota stop week 76% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-06T12:19:05+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 12:19:05 quota stop week 76% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-06T15:19:08+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 15:19:05 quota stop week 77% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-06T18:19:09+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 18:19:05 quota stop week 77% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-06T21:19:11+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-06 21:19:07 quota stop week 81% >= 70% (resets 2026-12-07 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-07T00:19:08+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-07 00:19:04 quota stop week 86% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-07T03:19:09+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-07 03:19:05 quota stop week 94% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-07T06:19:10+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "quota",
+   "detail": "2026-12-07 06:19:06 quota stop week 100% >= 70% (resets 2026-12-07 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-07T22:58:00+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "rule-0 verify PASS, code+selftest+D done; paused at user's request after debug sweeps froze the PC"
+  },
+  {
+   "at": "2026-12-08T00:19:12+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 20% 5h 26%"
+  },
+  {
+   "at": "2026-12-08T06:19:12+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 33% 5h 19%"
+  },
+  {
+   "at": "2026-12-08T09:19:14+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 35% 5h 35%"
+  },
+  {
+   "at": "2026-12-08T12:19:14+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 37% 5h 17%"
+  },
+  {
+   "at": "2026-12-08T15:19:16+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 42% 5h 2%"
+  },
+  {
+   "at": "2026-12-08T18:19:14+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 42% 5h 7%"
+  },
+  {
+   "at": "2026-12-08T21:19:14+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 45% 5h 8%"
+  },
+  {
+   "at": "2026-12-09T00:19:17+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop 5h 82% >= 80% (resets 16:59 UTC)"
+  },
+  {
+   "at": "2026-12-09T03:11:07+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 64% 5h 57%"
+  },
+  {
+   "at": "2026-12-09T06:19:16+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 65% 5h 2%"
+  },
+  {
+   "at": "2026-12-09T09:19:19+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 75% >= 70% (resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-09T12:19:19+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 47% 5h 64%"
+  },
+  {
+   "at": "2026-12-09T15:19:20+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 52% 5h 23%"
+  },
+  {
+   "at": "2026-12-09T18:19:20+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 57% 5h 64%"
+  },
+  {
+   "at": "2026-12-09T21:19:21+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: go week 67% 5h 45%"
+  },
+  {
+   "at": "2026-12-10T00:19:21+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 74% >= 70% (resets 2026-12-14 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-10T03:19:20+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 79% >= 70% (resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-10T06:19:22+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 83% >= 70% (resets 2026-12-14 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-10T09:19:25+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 86% >= 70% (resets 2026-12-14 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-10T12:19:24+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 91% >= 70% (resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-10T15:18:26+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 94% >= 70% (resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-10T18:18:25+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 96% >= 70% (resets 2026-12-14 04:59 UTC)"
+  },
+  {
+   "at": "2026-12-10T21:18:26+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: stop week 99% >= 70% (resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-11T03:18:26+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: printed \"quota warn cache stale or incomplete (age 2 min) -> go\" (exit 0, fail-open; last real reading 12/10 21:18 was week 99%, resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-11T06:18:27+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: printed \"quota warn cache stale or incomplete (age 2 min) -> go\" (exit 0, fail-open; last real reading 12/10 21:18 was week 99%, resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-11T09:18:29+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: printed \"quota warn cache stale or incomplete (age 2 min) -> go\" (exit 0, fail-open; last real reading 12/10 21:18 was week 99%, resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-11T12:18:28+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "paused",
+   "detail": "paused (waiting for the user after the 12/07 PC freeze); quota gate run for heartbeat: printed \"quota warn cache stale or incomplete (age 2 min) -> go\" (exit 0, fail-open; last real reading 12/10 21:18 was week 99%, resets 2026-12-14 05:00 UTC)"
+  },
+  {
+   "at": "2026-12-11T13:06:41+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "resumed by the user"
+  },
+  {
+   "at": "2026-12-11T15:14:09+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "blocked: formal experiments done and verified, but main setting B(iii) collapsed (annealing schedule x 16 samples); user must choose SPEC amendment + rerun or script on current results"
+  },
+  {
+   "at": "2026-12-11T17:06:21+08:00",
+   "ep": "s4/ep03",
+   "stage_from": "S3",
+   "stage_to": "S3",
+   "result": "user chose SPEC amendment + rerun of B and C; resumed"
+  }
+ ]
 }
