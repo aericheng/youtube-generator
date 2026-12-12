@@ -45,7 +45,8 @@ Reply to the user in 繁體中文 (Taiwan usage); keep technical terms in Englis
    changing anything. Otherwise set `lock = {"since": <now ISO>, "by": "scheduled run"}` and save.
 3. Quota gate: `voice/.venv-voxcpm/Scripts/python.exe autopilot/quota_check.py`.
    Exit 3 → release the lock, append history `{"at", "result": "quota", "detail": <printed line>}`, stop.
-   (Limits chosen by the user: week ≥ 70 % or 5 h ≥ 80 % → stop.)
+   (Limits: week ≥ 50 % or 5 h ≥ 80 % → stop; the week limit was lowered from 70 % on 2026-12-12. The numbers are
+   set in `quota_check.py`; always go by its exit code.)
 4. Work on `state.current` from its `stage` (section 2). Keep detailed progress in `<ep>/TASK-STATE.md`
    (git-ignored): what is done, what is next, decisions, file:line pointers. Write it after every sub-step.
 5. Re-run the quota gate after every stage and at least every ~45 minutes; stop when it says stop, or when this
@@ -83,7 +84,7 @@ never use `fork` and never spawn verifiers). Same failure twice → change metho
 | S6 | TTS: `voice/.venv-voxcpm/Scripts/python voice/tts_batch_en_vox.py --script <ep>/script.json --out <ep>/audio`; ASR `voice/check_narration_en.py`; QC `voice/qc_narration_en.py`; re-record real misreads with `--set-seed id=seed` (rewrite `say_en` if a word keeps failing). | ASR WER > 0 lines triaged; QC flags resolved or justified; `audio/timings.json` final |
 | S7 | Total re-render on the real timings (draft then 1080p last; log must have no MISSING-DATA/FALLBACK/MISMATCH/TEST-OVERRIDE/SAFE-AREA/OVERLAP/Traceback); fix batched issues. | Per-segment verifiers PASS (timing vs narration, overlaps, bottom 12 %, numbers) |
 | S8 | `voice/make_srt.py`; `bash <ep>/assemble.sh`; phone 720p (`ffmpeg -vf scale=1280:720 -crf 23`); `description.md` (EN + 繁中, chapters from segment starts) and `description.youtube.txt` (≤ 5000 UTF-8 bytes, no `<` `>`). | Full-video verifier: frames = sum of segments, audio lag 0, srt inside lines, description facts, chapters |
-| S9 | Upload unlisted: `publish/.venv/Scripts/python.exe publish/publish.py upload --ep <key e.g. s4e03> --video <ep>/out/<name>.mp4 --title "<option 1>" --desc <ep>/description.youtube.txt --srt zh-Hant=… --srt en=… --privacy unlisted`. Notify done (section 3). Append `{"ep", "video_id", "public": false}` to `done`, pop the next `queue` item into `current` with stage S1. If the queue is empty: set `current: null`, `paused: true`, and notify the user that the queue is finished and new topics are needed. | `publish.py` read-back shows unlisted + both captions |
+| S9 | Upload unlisted: `publish/.venv/Scripts/python.exe publish/publish.py upload --ep <key e.g. s4e03> --video <ep>/out/<name>.mp4 --title "<option 1>" --desc <ep>/description.youtube.txt --srt zh-Hant=… --srt en=… --privacy unlisted`. Notify done (section 3). Append `{"ep", "video_id", "public": false}` to `done`, pop the next `queue` item into `current` with stage S1. If the queue is empty: set `current: null`, `paused: true`, and notify the user that series 4 is finished. The production stops there (decided 2026-12-12): never add topics to the queue yourself; say in the notice that the `explainer-autopilot` schedule can now be switched off. | `publish.py` read-back shows unlisted + both captions |
 
 **Drafts from the hand-off repo (added 2026-12-11).** The user lets Claude Duet write S1 + S2 first drafts for
 queued episodes on its own cloud computer. They arrive as pull requests in a private hand-off repo, which the user
@@ -124,7 +125,10 @@ progress notices. Use `SendUserFile` with `status: "proactive"`, and also `PushN
 if deferred) with a one-line summary as a second channel. Write each notice to `autopilot/notices/<date>-<ep>-<kind>.md`
 first (create the folder if missing).
 - Episode done (S9): send `<ep>/out/<name>_phone_720p.mp4` and a note with the unlisted link, the 3 title options, an
-  honest known-flaws list, and "publish it in Studio when you are happy".
+  honest known-flaws list, and "publish it in Studio when you are happy". End the note with a short section
+  「你的五行」 that asks the user to write, in their own words, five lines on how this paper's problem differs from
+  their own research problem (added 2026-12-12: the series is kept as a learning tool). Only ask; never write those
+  lines for the user.
 - Blocked (section 4): a note with what failed and what you need.
 Also write a one-line summary as the run's final message.
 

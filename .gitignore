@@ -70,3 +70,4 @@ autopilot/heartbeat.txt
 autopilot/notices/
 s*/ep*/TASK-STATE.md
 autopilot/*.local.json
+autopilot/DUET-BRIEF.md

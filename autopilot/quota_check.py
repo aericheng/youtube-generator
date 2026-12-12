@@ -4,7 +4,8 @@
 
 Reads C:/Users/user/.claude/sl-usage-cache.json (refreshed about every 5 min by the statusline and the
 claude status watcher; same source as ops-audit/scripts/quota-gate.mjs).
-Limits (user's choice 2026-12-03): stop at 7-day usage >= 70 %, or 5-hour usage >= 80 %.
+Limits: stop at 7-day usage >= 50 % (lowered from 70 % on 2026-12-12 so the rest of the week stays free for
+the user's other work), or 5-hour usage >= 80 %. The two numbers live only in WEEK_LIMIT / FIVE_LIMIT below.
 A window whose resets_at has passed counts as 0 %. Fail-open like quota-gate.mjs: a missing, broken or
 stale (> 20 min) cache prints a warning and exits 0, because the run re-checks between stages.
 Also writes autopilot/heartbeat.txt (time + decision), which ops-audit health-check watches.
@@ -18,7 +19,7 @@ from pathlib import Path
 
 CACHE = Path("C:/Users/user/.claude/sl-usage-cache.json")
 HERE = Path(__file__).resolve().parent
-WEEK_LIMIT, FIVE_LIMIT = 70.0, 80.0
+WEEK_LIMIT, FIVE_LIMIT = 50.0, 80.0
 
 
 def pct(win):
