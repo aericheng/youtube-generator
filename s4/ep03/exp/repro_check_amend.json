@@ -1,0 +1,49 @@
+{
+ "config": "B(iii) seed 0 AMENDED (SPEC 11, anneal_steps=2500), first 1000 steps of the 10000-step formal run (gamma schedule uses anneal_steps=2500), 4096 rays, bf16, curve views [0, 1, 2, 3, 4, 5, 6, 7, 17, 18, 19, 20], evaluation at steps [500, 1000]",
+ "run_name": "c_prop16_lam0_N120_s0_an2500",
+ "formal_result": "runs/c_prop16_lam0_N120_s0_an2500/result.json",
+ "code_sha256_now": {
+  "scene.py": "4fc4164fe76069d08f9a81e192d6fc090625aebf5a46a002a77a569c002ec796",
+  "field.py": "5921dcc9a1d72da8dc05308267bf796ad5ac53f5c7ab3ae7730f622eae66ca2f",
+  "render3.py": "89dd326fd940c3af1800b5ab89ded9f16b045c00e92ab9e366fa2a5852fe1857"
+ },
+ "code_sha256_formal": {
+  "scene.py": "4fc4164fe76069d08f9a81e192d6fc090625aebf5a46a002a77a569c002ec796",
+  "field.py": "5921dcc9a1d72da8dc05308267bf796ad5ac53f5c7ab3ae7730f622eae66ca2f",
+  "render3.py": "89dd326fd940c3af1800b5ab89ded9f16b045c00e92ab9e366fa2a5852fe1857"
+ },
+ "code_unchanged": true,
+ "steps_cap": 1000,
+ "gamma_total_steps": 10000,
+ "anneal_steps": 2500,
+ "deterministic_algorithms": false,
+ "psnr_all_formal": {
+  "500": 25.724891565513634,
+  "1000": 27.182821357306466
+ },
+ "psnr_all_rerun": {
+  "500": 25.566613654536372,
+  "1000": 27.185826040338515
+ },
+ "diff_rerun_minus_formal_db": {
+  "500": -0.15827791097726163,
+  "1000": 0.003004683032049371
+ },
+ "abs_diff_db": {
+  "500": 0.15827791097726163,
+  "1000": 0.003004683032049371
+ },
+ "max_abs_diff_db": 0.15827791097726163,
+ "train_wall_s": 11.924913101131096,
+ "total_wall_s": 14.327375299995765,
+ "peak_mem_mb": 918.22509765625,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "precision": "bf16 autocast for the MLPs; hash table and trilinear interpolation in fp32; torch.compile not used (no triton on Windows)"
+ }
+}

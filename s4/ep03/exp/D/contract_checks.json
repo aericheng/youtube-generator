@@ -1,0 +1,12 @@
+{
+ "max_identity_err_r_le_1": 1.1102230246251565e-16,
+ "max_disparity_err_r_gt_1": 4.128641872824801e-16,
+ "jacobian_frobenius_diff_from_identity": {
+  "inside": 0.0,
+  "outside": 1.9999969999307534e-06
+ },
+ "radial_derivative_at_r1p7_autodiff": 0.34602076124567466,
+ "radial_derivative_at_r1p7_analytic": 0.34602076124567477,
+ "radial_derivative_abs_diff": 1.1102230246251565e-16,
+ "D.contract_ok": true
+}

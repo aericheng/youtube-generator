@@ -1,0 +1,119 @@
+{
+ "n_checks": 22,
+ "n_passed": 22,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "contract = Eq.10: identity inside, (2-1/r) x/r outside, radius 2 - 1/r",
+   "passed": true,
+   "detail": "max |c| = 1.999732 < 2"
+  },
+  {
+   "name": "contract is C1 at r = 1 (Jacobian -> identity from both sides) and radial derivative = 1/r^2",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "Eq. 8-9 linearisation: exact for an affine map, Monte-Carlo agrees to MC noise",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "Eq. 11 (g = 1/x): s<->t inverse, s=0 -> t_n, s=1 -> t_f, equal s steps = equal disparity steps; matches the general form",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "Eq. 15 == Eq. 14 under the density reading (aligned midpoint grid); literal reading differs; O(K) dist_loss == pairwise == numpy",
+   "passed": true,
+   "detail": "max rel err 9.95e-06"
+  },
+  {
+   "name": "facts 5 toy: s=[0,1/4,1/2,1], w=[.2,.5,.3] -> Eq.15 0.2766667, Eq.14 density ~0.2767, literal ~0.0318",
+   "passed": true,
+   "detail": "0.2766667 0.2766666 0.0318229"
+  },
+  {
+   "name": "bound (Eq. 12) via cumulative sums == brute force on random histograms (incl. coincident edges)",
+   "passed": true,
+   "detail": "200 random cases"
+  },
+  {
+   "name": "L_prop (Eq. 13): 0 when w <= bound; hand-computed value; gradient reaches only the proposal weights",
+   "passed": true,
+   "detail": "0.375000"
+  },
+  {
+   "name": "annealing Eq. 18: gamma(0)=0, gamma(N)=1, gamma(N/2)=10*0.5/(9*0.5+1)",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "resampling: sorted edges in [0,1] with fixed ends; uniform histogram -> equally spaced; mass concentrates where w is",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "hash grid: spatial_hash3 (torch) == uint32 python reference; HashField copy is deterministic given the seed",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "central group lies inside |x| <= R_obj = 0.35; far objects: distances 3.5->35 geometric, size 0.15 d, standing on the ground",
+   "passed": true,
+   "detail": "max |x| on central surfaces = 0.3444"
+  },
+  {
+   "name": "ray intersections: sphere/box/cylinder/ground hit points lie on the surface; shadow ray offsets consistent",
+   "passed": true,
+   "detail": "surfaces checked: [1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 16, 17, 18]"
+  },
+  {
+   "name": "dataset: id map vs depth (NaN iff id 0), fg mask = ids 1..5, GT depth re-derived from rays, 70/30 inward/outward, camera stats",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "floater metric on artificial weights (front / behind / near with X = max(0.03, 0.05 t*))",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "Model forward for every kind: weights >= 0, sum <= 1, sorted edges, query counts, proposal histograms bound the NeRF ones' structure",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "mapping a/b: samples stay inside the box [-1.5,1.5]^3 / [-64,64]^3 and field input u in [-1,1]^3; mapping c: |u| < 1",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "rule A: verdict branches, partly reasons and their priority, boundaries (1e-9 tolerance), capacity reading, fg_depth_ok",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "rule B: all 8 combinations of rule 0 (0a x 0b(iii) x 0b(iii')) give the registered verdict / reason pair",
+   "passed": true,
+   "detail": "000:faster/None|faster/None; 001:faster/None|None/reached_at_first_eval; 010:None/reached_at_first_eval|faster/None; 011:None/reached_at_first_eval|None/reached_at_first_eval; 100:None/baseline_not_trained|None/baseline_not_trained; 101:None/baseline_not_trained|None/baseline_not_trained; 110:None/baseline_not_trained|None/baseline_not_trained; 111:None/baseline_not_trained|None/baseline_not_trained"
+  },
+  {
+   "name": "rule B: never_reaches / faster / somewhat_faster / no_gain, quality, bound_ok, equal-time interpolation",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "rule C: ordered verdicts, F0 = 0 handling, not_testable, lam=0.1 verdict, monotone / compact / fg_depth_worse",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "name": "rule E (optional): ordered verdicts incl. fallback mixed",
+   "passed": true,
+   "detail": "ok"
+  }
+ ],
+ "torch": "2.8.0+cu128",
+ "device": "cuda"
+}

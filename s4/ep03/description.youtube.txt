@@ -1,0 +1,61 @@
+English
+
+Spin around once: a fence, a distant barn, a sky that never ends. A model that redraws it gets a fixed number of samples and parameters, yet must cover everything from your feet to infinity. We read Mip-NeRF 360 as three budget questions (where does space go, where do samples go, how is weight spread?) and test each piece with our own tiny version, including where it fails.
+
+Chapters
+0:00 Spin around: near, far, a sky that never ends
+0:44 Three problems, three budgets
+1:28 Recap: weights, coarse-to-fine and cones
+2:11 Where does infinite space go? Contraction
+3:06 Spacing samples in disparity (Experiment A)
+4:08 Proposal networks and online distillation
+5:14 Experiment B: does a proposal network pay for itself?
+6:37 Floaters and the distortion loss (Experiment C)
+8:13 The paper's own results and the "57%"
+9:11 Our scoreboard, limits and next episode
+
+Papers
+- J. T. Barron, B. Mildenhall, D. Verbin, P. P. Srinivasan, P. Hedman. Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. arXiv:2111.12077 (v3, 25 Mar 2022)
+- Earlier episodes of the series (this is episode 3):
+  - B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi, R. Ng. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. ECCV 2020. arXiv:2003.08934 (v2)
+  - T. Müller, A. Evans, C. Schied, A. Keller. Instant Neural Graphics Primitives with a Multiresolution Hash Encoding. ACM Trans. Graph. 41(4), Article 102 (SIGGRAPH 2022). arXiv:2201.05989 (v2)
+- Next episode: 3D Gaussian Splatting for Real-Time Radiance Field Rendering (arXiv:2308.04079)
+
+What is ours, what is the paper's
+- Every paper figure and table is redrawn, none is a screenshot. Animated in Manim; the rendered images come from our own model.
+- No code, weights, datasets or images from the paper's authors were used. All experiments run on our own pure-PyTorch code and our own analytically defined scene.
+- Tags: "Paper" / "Redrawn from" = the paper's own; "Our experiment" = our code and scene; "Computed" = computed by us; "Our reading" = our interpretation; "Illustration" = a diagram, not a result.
+- The paper's 57% mean-squared-error reduction has no derivation in the paper; we recompute it from the PSNR means (Table 1: 24.04 → 27.69 dB, a 3.65 dB gap = 0.43× the squared error).
+
+Our experiment: a tiny version, not a reproduction
+- One synthetic unbounded scene we defined; 120 training / 24 test views, 256 × 256; a hash-grid field instead of the paper's MLP; no integrated positional encoding; 10,000 steps; 3 seeds, mean ± sample std. Thresholds were set before any run.
+- Our pre-registered main proposal-network setting (16 big-network samples per ray) did not train in any of 3 seeds: 13.81 dB, 9.35 dB below a one-pass baseline. We then made one dated amendment (2026-12-11): annealing ends within the first 2,500 steps instead of across all 10,000. Chosen after seeing the failure; only one allowed; originals kept.
+- With the fix: 28.69 dB vs 24.75 dB for our coarse-plus-fine baseline, but that baseline varied by seed (gap 7.09 dB in one seed, 1.45 in another). By our pre-set rule a speed-up cannot be measured (null). Our weight-bound check failed (about 6% early, 8% at the end; bar 2%).
+- Distortion loss: no effect in both pre-registered tests. With 10 photos our floater measure was saturated; with 120, floater mass fell about 9%, short of the 10% bar. At weight 0.1 PSNR fell 7.05 dB.
+- Contraction plus disparity spacing (changed together): background PSNR +5.84 dB, but foreground depth error was 1.26 times the best box's.
+- Our Gaussian-linearization test: covariance error up to 26% (width 1/10 of distance), 244% (equal width); we do not know if it is our Gaussians or the method.
+- The opening clip used the original annealing schedule.
+
+Subtitles: English and Traditional Chinese.
+
+繁體中文
+
+原地轉一圈：圍籬、遠處的穀倉、沒有盡頭的天空。這集把 Mip-NeRF 360 讀成三個預算問題（空間、樣本、權重），並用我們自己的小型版本逐一檢驗，包括它失敗的地方。
+
+章節
+0:00 原地轉一圈：近處、遠方和沒有盡頭的天空
+0:44 三個問題，三種預算
+1:28 複習：權重、coarse-to-fine 與錐形光線
+2:11 無限遠的空間去哪了？contraction
+3:06 讓樣本在 disparity 上等距（實驗 A）
+4:08 proposal 網路與 online distillation
+5:14 實驗 B：proposal 網路划得來嗎？
+6:37 floater 與 distortion loss（實驗 C）
+8:13 論文自己的結果與「57%」
+9:11 我們的記分卡、限制與下集預告
+
+論文、實驗設定、未達門檻與修正的完整揭露：見上方英文段。本系列第 3 集。
+
+我們的實驗是小型版本；事前登記的主設定 3 個 seed 全部沒訓練起來（13.81 dB），之後做了一次有日期的修正，原始結果保留。片中所有論文圖表都是重畫的；沒有使用論文作者的程式碼、權重、資料集或圖片。
+
+字幕：英文、繁體中文。

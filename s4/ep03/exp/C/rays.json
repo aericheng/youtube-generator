@@ -1,0 +1,25 @@
+{
+ "fg": {
+  "view": 0,
+  "row": 128,
+  "col": 127,
+  "t_star": 0.8218188881874084
+ },
+ "ground_far": {
+  "view": 0,
+  "row": 0,
+  "col": 0,
+  "t_star": 14.567317008972168
+ },
+ "floater": {
+  "view": 18,
+  "row": 92,
+  "col": 4,
+  "F": 1.000001072883606
+ },
+ "rule": {
+  "fg": "foreground pixel of test view 0 closest to the image centre",
+  "ground_far": "ground pixel of test view 0 whose GT distance is closest to 30",
+  "floater": "the surface pixel with the largest floater_front F (stride-4 grid, all 24 test views) of the N=10 lam=0 seed-0 model"
+ }
+}

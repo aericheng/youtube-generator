@@ -1,0 +1,42 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "steps": 20000,
+ "ms_per_step": 11.135199922136962,
+ "train_wall_s": 231.39729881007224,
+ "test_psnr_db": 26.451238876629077,
+ "resolution": 512,
+ "depth_vmin": 0.5,
+ "depth_vmax": 100.0,
+ "spec": {
+  "name": "c_prop16_lam0.01_N120_s0_r512",
+  "cfg": {
+   "mapping": "c",
+   "kind": "prop",
+   "precision": "bf16",
+   "S_p0": 32,
+   "S_p1": 32,
+   "S_nerf": 16
+  },
+  "lam": 0.01,
+  "n_views": 120,
+  "seed": 0,
+  "steps": 20000,
+  "res": 512,
+  "eval_every": 4000,
+  "lr": 0.01,
+  "betas": [
+   0.9,
+   0.99
+  ],
+  "eps": 1e-15,
+  "mlp_weight_decay": 1e-06,
+  "batch_rays": 4096,
+  "precision": "bf16",
+  "probe_stride": 8,
+  "capacity": false,
+  "save_model": true
+ },
+ "turntable_psnr_db": 27.798006628303888,
+ "turntable_out_psnr_db": 33.46033156200096
+}

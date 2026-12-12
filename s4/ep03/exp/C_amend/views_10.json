@@ -1,0 +1,17 @@
+{
+ "train_view_ids": [
+  0,
+  24,
+  62,
+  78,
+  84,
+  99,
+  105,
+  112,
+  115,
+  117
+ ],
+ "n_outward": 6,
+ "rule": "FPS order from view 0; first n taken",
+ "vector": "6-D: camera position and 0.9 x unit view direction, Euclidean FPS from view 0"
+}

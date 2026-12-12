@@ -1,0 +1,713 @@
+1
+00:00:00,000 --> 00:00:05,694
+Spin around once: your shoes, a fence, a
+distant barn, and a sky that never ends.
+
+2
+00:00:06,044 --> 00:00:09,381
+A model that redraws it gets a fixed
+number of samples and
+
+3
+00:00:09,381 --> 00:00:13,120
+parameters, yet must cover everything from
+your feet to infinity.
+
+4
+00:00:13,470 --> 00:00:18,886
+The paper calls this unbounded: any camera
+direction, content at any distance.
+
+5
+00:00:19,236 --> 00:00:25,711
+That paper is Mip-NeRF 360. It adds three
+pieces to mip-NeRF, an anti-aliased NeRF.
+
+6
+00:00:26,061 --> 00:00:29,278
+We read them as budget questions: where
+does space
+
+7
+00:00:29,278 --> 00:00:32,237
+go, where do samples go, how is weight
+spread?
+
+8
+00:00:32,587 --> 00:00:35,228
+We also built a tiny version ourselves,
+and
+
+9
+00:00:35,228 --> 00:00:37,930
+tested each piece, including where it
+fails.
+
+10
+00:00:38,280 --> 00:00:41,253
+The headline claim is 57% less squared
+error
+
+11
+00:00:41,253 --> 00:00:44,293
+than mip-NeRF; we'll dissect it near the
+end.
+
+12
+00:00:44,643 --> 00:00:48,978
+The paper opens with three critical issues
+that unbounded scenes raise.
+
+13
+00:00:49,328 --> 00:00:52,749
+Parameterization: mip-NeRF needs bounded
+coordinates,
+
+14
+00:00:52,749 --> 00:00:56,105
+but a 360 degree scene can fill any amount
+of space.
+
+15
+00:00:56,455 --> 00:00:59,324
+Efficiency: bigger scenes need bigger
+networks,
+
+16
+00:00:59,324 --> 00:01:02,131
+and querying one along every ray is
+expensive.
+
+17
+00:01:02,481 --> 00:01:06,366
+Ambiguity: far content is seen by only a
+few rays,
+
+18
+00:01:06,366 --> 00:01:09,785
+and 3D from 2D photos was ambiguous
+already.
+
+19
+00:01:10,135 --> 00:01:12,250
+We read each problem as a budget.
+
+20
+00:01:12,600 --> 00:01:15,487
+Space: the paper's ideal gives more
+capacity
+
+21
+00:01:15,487 --> 00:01:18,178
+to what is near, and less to what is far.
+
+22
+00:01:18,528 --> 00:01:21,422
+Samples: the big network should be queried
+only
+
+23
+00:01:21,422 --> 00:01:24,007
+a few times per ray, where the content is.
+
+24
+00:01:24,357 --> 00:01:28,039
+Weight: along each ray, it should gather
+in one tight place.
+
+25
+00:01:28,389 --> 00:01:31,964
+Recap from episode 2: a pixel's color is a
+sum along
+
+26
+00:01:31,964 --> 00:01:35,126
+its ray, each sample's color times its
+weight.
+
+27
+00:01:35,476 --> 00:01:39,460
+mip-NeRF finds good samples in two passes:
+coarse and evenly
+
+28
+00:01:39,460 --> 00:01:43,777
+spaced, then fine, resampled where the
+coarse weights were large.
+
+29
+00:01:44,127 --> 00:01:46,669
+This paper calls that wasteful, because
+the
+
+30
+00:01:46,669 --> 00:01:49,329
+coarse picture never reaches the final
+image.
+
+31
+00:01:49,679 --> 00:01:53,180
+Mip-NeRF treats a pixel as a cone; each
+slice of it is
+
+32
+00:01:53,180 --> 00:01:57,071
+summarized as a Gaussian, a blob with a
+center and a spread.
+
+33
+00:01:57,421 --> 00:02:00,537
+The network then gets the average of its
+sine and cosine
+
+34
+00:02:00,537 --> 00:02:04,043
+features over that blob, called integrated
+positional encoding.
+
+35
+00:02:04,393 --> 00:02:07,815
+Our field is episode 1's hash grid. It
+takes points,
+
+36
+00:02:07,815 --> 00:02:10,842
+not blobs, so we skip the integrated
+encoding.
+
+37
+00:02:11,192 --> 00:02:14,675
+So where does infinite space go? The paper
+squeezes
+
+38
+00:02:14,675 --> 00:02:17,542
+it into a ball, a step called contraction.
+
+39
+00:02:17,892 --> 00:02:22,423
+Inside radius 1, nothing moves. Outside,
+distance r becomes
+
+40
+00:02:22,423 --> 00:02:26,494
+2 minus 1 over r, so everything stays
+under radius 2.
+
+41
+00:02:26,844 --> 00:02:32,439
+Notice: 2 minus the new radius is 1 over
+r, the inverse distance, or disparity.
+
+42
+00:02:32,789 --> 00:02:36,730
+But mip-NeRF feeds the network Gaussians,
+not points.
+
+43
+00:02:37,080 --> 00:02:40,777
+The paper's answer is to linearize: use
+the map's tangent
+
+44
+00:02:40,777 --> 00:02:44,602
+at the mean, so the covariance becomes J
+sigma J transpose.
+
+45
+00:02:44,952 --> 00:02:48,173
+We tested that against a million
+Monte-Carlo samples,
+
+46
+00:02:48,173 --> 00:02:51,090
+with Gaussians of our own, not mip-NeRF's
+cones.
+
+47
+00:02:51,440 --> 00:02:54,629
+Even for Gaussians a tenth as wide as
+their
+
+48
+00:02:54,629 --> 00:02:58,041
+distance, the covariance was off by up to
+26%.
+
+49
+00:02:58,391 --> 00:03:01,978
+At equal width, by up to 244%.
+
+50
+00:03:02,328 --> 00:03:05,965
+We don't know whether that is our
+Gaussians or the method.
+
+51
+00:03:06,315 --> 00:03:09,074
+Samples get the same treatment. The paper
+spaces
+
+52
+00:03:09,074 --> 00:03:11,718
+them evenly in disparity rather than
+distance.
+
+53
+00:03:12,068 --> 00:03:15,611
+Its coordinate s does that: with g of x
+equal to
+
+54
+00:03:15,611 --> 00:03:19,154
+1 over x, even steps in s are even in
+disparity.
+
+55
+00:03:19,504 --> 00:03:23,631
+With our near and far planes, 64 samples
+even in s put
+
+56
+00:03:23,631 --> 00:03:27,604
+about 80% within distance 1; even in
+distance, none.
+
+57
+00:03:27,954 --> 00:03:32,744
+Experiment A: same field, same 64 samples
+per ray; a small
+
+58
+00:03:32,744 --> 00:03:37,286
+box, a huge box, or contraction with
+disparity spacing.
+
+59
+00:03:37,636 --> 00:03:43,335
+Background PSNR, a pixel-accuracy score
+where higher is better, was 5.84
+
+60
+00:03:43,335 --> 00:03:48,955
+dB above the best box with the third
+setup, and the foreground 0.23 dB.
+
+61
+00:03:49,305 --> 00:03:54,369
+All three repeat runs, called seeds,
+agreed, and the near region used
+
+62
+00:03:54,369 --> 00:03:59,066
+about 342 times as many finest-level cells
+as with the huge box.
+
+63
+00:03:59,416 --> 00:04:03,689
+But foreground depth error was 1.26 times
+the best box's.
+
+64
+00:04:04,039 --> 00:04:08,219
+The map and the spacing changed together,
+so we can't credit either alone.
+
+65
+00:04:08,569 --> 00:04:12,461
+Where should samples go? Mip-NeRF 360 adds
+a much smaller
+
+66
+00:04:12,461 --> 00:04:16,354
+network that predicts only density: the
+proposal network.
+
+67
+00:04:16,704 --> 00:04:20,301
+Per ray, the proposal network runs twice
+with
+
+68
+00:04:20,301 --> 00:04:24,057
+64 samples; the big network runs once,
+with 32.
+
+69
+00:04:24,407 --> 00:04:28,338
+The twist: it never sees the photos. It is
+only trained to bound
+
+70
+00:04:28,338 --> 00:04:32,146
+the big network's weights, an idea called
+online distillation.
+
+71
+00:04:32,496 --> 00:04:35,156
+The loss punishes only underestimates,
+since
+
+72
+00:04:35,156 --> 00:04:37,938
+the proposal is coarser and should sit on
+top.
+
+73
+00:04:38,288 --> 00:04:43,566
+In 200 of our toy trials, identical points
+gave zero loss; with 16 of
+
+74
+00:04:43,566 --> 00:04:48,998
+20 shared, the loss was positive in 26%,
+short of the half we required.
+
+75
+00:04:49,348 --> 00:04:52,045
+The paper also flattens the proposal's
+weights
+
+76
+00:04:52,045 --> 00:04:54,917
+early in training, then sharpens them:
+annealing.
+
+77
+00:04:55,267 --> 00:04:59,426
+Ours is smaller: 32 and 32 proposal
+samples, 16 big
+
+78
+00:04:59,426 --> 00:05:03,586
+ones, and one proposal field shared by
+both stages.
+
+79
+00:05:03,936 --> 00:05:08,851
+In our final runs, described next, 6% of
+the big network's weight
+
+80
+00:05:08,851 --> 00:05:14,069
+stuck out above the proposal early on, 8%
+at the end; our bar was 2%.
+
+81
+00:05:14,419 --> 00:05:18,165
+Experiment B: does a proposal network pay
+for itself?
+
+82
+00:05:18,515 --> 00:05:22,797
+Four ways to place samples: one pass;
+coarse plus fine;
+
+83
+00:05:22,797 --> 00:05:26,923
+proposals with 16 big samples; and
+proposals with 32.
+
+84
+00:05:27,273 --> 00:05:30,358
+Everything else is shared; the distortion
+loss,
+
+85
+00:05:30,358 --> 00:05:33,048
+a penalty we meet later, is switched off.
+
+86
+00:05:33,398 --> 00:05:41,327
+Our first, pre-registered proposal run did
+not train: 13.81 dB, 9.35 below one pass.
+
+87
+00:05:41,677 --> 00:05:44,815
+None of its seeds ended higher than at
+step 500.
+
+88
+00:05:45,165 --> 00:05:48,684
+We changed one thing: annealing now ends
+within
+
+89
+00:05:48,684 --> 00:05:52,053
+the first 2,500 steps, not across all
+10,000.
+
+90
+00:05:52,403 --> 00:05:55,880
+We chose that fix after seeing the
+failure, and allowed
+
+91
+00:05:55,880 --> 00:05:59,232
+only one; our pass-fail thresholds predate
+every run.
+
+92
+00:05:59,582 --> 00:06:04,696
+With the fix, the proposal model ended
+3.94 dB above
+
+93
+00:06:04,696 --> 00:06:09,712
+our coarse-plus-fine baseline: 28.69
+against 24.75.
+
+94
+00:06:10,062 --> 00:06:14,093
+But the baseline varied by seed: the gap
+was
+
+95
+00:06:14,093 --> 00:06:17,850
+7.09 dB in one seed, and 1.45 in another.
+
+96
+00:06:18,200 --> 00:06:23,051
+In two seeds that baseline improved by
+less than 1 dB after its first
+
+97
+00:06:23,051 --> 00:06:28,605
+evaluation (one got worse), so by our
+pre-set rule we can't measure a speed-up.
+
+98
+00:06:28,955 --> 00:06:32,872
+Post hoc, against one pass only: by step
+500, both
+
+99
+00:06:32,872 --> 00:06:37,416
+proposal versions had passed its final
+PSNR in every seed.
+
+100
+00:06:37,766 --> 00:06:41,869
+With few views, the problem is ill-posed,
+showing up as floaters:
+
+101
+00:06:41,869 --> 00:06:45,467
+small dense clouds that look like blur
+from other angles.
+
+102
+00:06:45,817 --> 00:06:50,848
+And background collapse: distant surfaces
+turned into hazy clouds near the camera.
+
+103
+00:06:51,198 --> 00:06:54,411
+The paper's remedy, a distortion loss,
+multiplies every
+
+104
+00:06:54,411 --> 00:06:57,857
+pair of weights on a ray by their distance
+apart, and sums.
+
+105
+00:06:58,207 --> 00:07:02,118
+It is smallest when the weight sits in one
+tight spot, or is zero.
+
+106
+00:07:02,468 --> 00:07:07,486
+In the paper's one-scene ablation, PSNR
+barely moved: 24.41
+
+107
+00:07:07,486 --> 00:07:13,014
+without the loss, 24.37 with it; floaters
+show in the depth maps.
+
+108
+00:07:13,364 --> 00:07:21,600
+Experiment C: 10 photos or 120, with loss
+weight 0, the paper's 0.01, or 0.1.
+
+109
+00:07:21,950 --> 00:07:25,084
+Floater mass is the share of a ray's
+weight in front of
+
+110
+00:07:25,084 --> 00:07:28,333
+the true surface. These runs use the
+corrected annealing.
+
+111
+00:07:28,683 --> 00:07:32,889
+With 10 photos, test PSNR was near 13 dB.
+
+112
+00:07:33,239 --> 00:07:38,472
+Nearly all weight sat in front of the
+surface: floater mass near 1.0 either way.
+
+113
+00:07:38,822 --> 00:07:43,265
+Our reading: that measure is saturated, so
+it cannot show the loss's effect.
+
+114
+00:07:43,615 --> 00:07:48,564
+With all 120 photos, floater mass at 0.01
+was about 9%
+
+115
+00:07:48,564 --> 00:07:53,695
+below that at 0, short of the 10% bar we
+set in advance.
+
+116
+00:07:54,045 --> 00:08:00,202
+At 0.01 versus 0, the weights did tighten:
+the loss itself,
+
+117
+00:08:00,202 --> 00:08:05,629
+per ray, was 63% lower with 10 photos, 36%
+with 120.
+
+118
+00:08:05,979 --> 00:08:13,331
+With 120 photos at 0.1, PSNR fell 7.05 dB,
+two seeds much worse.
+
+119
+00:08:13,681 --> 00:08:16,881
+The paper's own data: nine scenes the
+authors
+
+120
+00:08:16,881 --> 00:08:19,583
+captured, five outdoors, four indoors.
+
+121
+00:08:19,933 --> 00:08:27,368
+Versus mip-NeRF, PSNR rises from 24.04 to
+27.69 dB.
+
+122
+00:08:27,718 --> 00:08:35,925
+Training takes 2.17 times longer, 6.89
+hours against 3.17, on a 32-core TPU.
+
+123
+00:08:36,275 --> 00:08:39,587
+Now the headline: squared error down 57%,
+though
+
+124
+00:08:39,587 --> 00:08:42,485
+the paper never says how it computed that.
+
+125
+00:08:42,835 --> 00:08:47,042
+We can reproduce it from the means: a 3.65
+dB
+
+126
+00:08:47,042 --> 00:08:51,156
+PSNR gap means 0.43 times the squared
+error.
+
+127
+00:08:51,506 --> 00:08:53,508
+That is 57% less.
+
+128
+00:08:53,858 --> 00:08:59,623
+One metric it loses: on LPIPS, a
+perceptual error score where
+
+129
+00:08:59,623 --> 00:09:05,672
+lower is better, Stable View Synthesis
+gets 0.211 against 0.237.
+
+130
+00:09:06,022 --> 00:09:11,205
+The authors suspect that is because it was
+trained on an LPIPS-like objective.
+
+131
+00:09:11,555 --> 00:09:14,641
+The paper never mentions Instant-NGP; how
+the
+
+132
+00:09:14,641 --> 00:09:17,794
+two compare is our question, not the
+authors'.
+
+133
+00:09:18,144 --> 00:09:21,017
+Our scoreboard comes from a tiny version:
+a
+
+134
+00:09:21,017 --> 00:09:23,957
+hash grid, one synthetic scene, three
+seeds.
+
+135
+00:09:24,307 --> 00:09:30,536
+Contraction and disparity spacing,
+together, held up in our setup: background
+
+136
+00:09:30,536 --> 00:09:36,523
+PSNR up 5.84 dB, but foreground depth
+error was 1.26 times the best box's.
+
+137
+00:09:36,873 --> 00:09:40,490
+Proposal network: speed-up not measurable;
+3.94
+
+138
+00:09:40,490 --> 00:09:43,875
+dB above the baseline, which varied by
+seed.
+
+139
+00:09:44,225 --> 00:09:48,496
+Distortion loss: no effect past our bar;
+with 10 photos our
+
+140
+00:09:48,496 --> 00:09:53,128
+measure was saturated, and with 120,
+floater mass fell about 9%.
+
+141
+00:09:53,478 --> 00:09:57,838
+Our limits: contraction and spacing moved
+together, our fix came after
+
+142
+00:09:57,838 --> 00:10:02,135
+a failure, and the opening clip used the
+original annealing schedule.
+
+143
+00:10:02,485 --> 00:10:05,171
+Our reading: nobody made infinity cheaper;
+the
+
+144
+00:10:05,171 --> 00:10:07,798
+paper just chose where the budget gets
+spent.
+
+145
+00:10:08,148 --> 00:10:13,399
+Next episode: 3D Gaussian Splatting.
+Papers and sources are in the description.

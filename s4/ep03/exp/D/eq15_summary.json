@@ -1,0 +1,23 @@
+{
+ "n": 1000,
+ "cells": 4096,
+ "grid_used_for_judgement": "aligned: the 4096 midpoint cells are distributed over the intervals in proportion to their width, so no cell straddles a bin edge (see README deviations)",
+ "density_max_rel_err": 3.1342493301647495e-05,
+ "density_median_rel_err": 2.8386281691018905e-07,
+ "literal_median_rel_diff": 0.9903750002733904,
+ "toy": {
+  "eq15": 0.27666666666666667,
+  "eq14_density": 0.27666664004324476,
+  "eq14_literal": 0.03182291433214834
+ },
+ "uniform_grid_not_used_for_judgement": {
+  "density_max_rel_err": 1.9289644074051913,
+  "density_median_rel_err": 0.0013940980784429768,
+  "literal_median_rel_diff": 0.9903715166117826,
+  "n_cases_density_rel_err_gt_1e3": 579
+ },
+ "D.eq15_ok": true,
+ "D.eq15_toy_matches_facts": true,
+ "D.eq15_max_rel_err": 3.1342493301647495e-05,
+ "D.eq15_literal_median_rel_diff": 0.9903750002733904
+}

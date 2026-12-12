@@ -1,0 +1,74 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "n_samples": 64,
+ "steps": 10000,
+ "batch_rays": 4096,
+ "resolution": 256,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "recon_views": [
+  1,
+  8,
+  17,
+  20
+ ],
+ "curve_views": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  17,
+  18,
+  19,
+  20
+ ],
+ "depth_vmin": 0.5,
+ "depth_vmax": 100.0,
+ "depth_scale": "log10, palette in experiments.depth_color; NaN (no GT surface) = black",
+ "params": {
+  "a": {
+   "encoding": 11446640,
+   "mlp": 9619,
+   "big": 11456259,
+   "cheap": 0
+  },
+  "b": {
+   "encoding": 11446640,
+   "mlp": 9619,
+   "big": 11456259,
+   "cheap": 0
+  },
+  "c": {
+   "encoding": 11446640,
+   "mlp": 9619,
+   "big": 11456259,
+   "cheap": 0
+  }
+ },
+ "runs": {
+  "a": [
+   "a_single_S64_s0",
+   "a_single_S64_s1",
+   "a_single_S64_s2"
+  ],
+  "b": [
+   "b_single_S64_s0",
+   "b_single_S64_s1",
+   "b_single_S64_s2"
+  ],
+  "c": [
+   "c_single_S64_s0",
+   "c_single_S64_s1",
+   "c_single_S64_s2"
+  ]
+ },
+ "capacity_volume": "volume_u = #(128^3 voxels of u-space with any probe sample of the region) x (2/128)^3"
+}

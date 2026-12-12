@@ -1,0 +1,14 @@
+{
+ "D.kalman_accurate_small": false,
+ "D.kalman_visible_error_large": true,
+ "D.kalman_worst": {
+  "r_mu": 1.0,
+  "eps": 1.0,
+  "dir": "diag",
+  "cov_rel_err": 2.435995537942531
+ },
+ "D.kalman_cov_err_small_max": 0.2571481052271026,
+ "D.kalman_cov_err_large_max": 2.435995537942531,
+ "n_cases_mean_err_below_3x_noise": 5,
+ "n_cases": 40
+}

@@ -1,0 +1,690 @@
+[
+ {
+  "id": "s01_01",
+  "seg": 1,
+  "start": 0.0,
+  "end": 5.6937,
+  "dur": 5.6937,
+  "en": "Spin around once: your shoes, a fence, a distant barn, and a sky that never ends."
+ },
+ {
+  "id": "s01_02",
+  "seg": 1,
+  "start": 6.0437,
+  "end": 13.1203,
+  "dur": 7.0765,
+  "en": "A model that redraws it gets a fixed number of samples and parameters, yet must cover everything from your feet to infinity."
+ },
+ {
+  "id": "s01_03",
+  "seg": 1,
+  "start": 13.4703,
+  "end": 18.8856,
+  "dur": 5.4154,
+  "en": "The paper calls this unbounded: any camera direction, content at any distance."
+ },
+ {
+  "id": "s01_04",
+  "seg": 1,
+  "start": 19.2356,
+  "end": 25.7111,
+  "dur": 6.4755,
+  "en": "That paper is Mip-NeRF 360. It adds three pieces to mip-NeRF, an anti-aliased NeRF."
+ },
+ {
+  "id": "s01_05",
+  "seg": 1,
+  "start": 26.0611,
+  "end": 32.2371,
+  "dur": 6.176,
+  "en": "We read them as budget questions: where does space go, where do samples go, how is weight spread?"
+ },
+ {
+  "id": "s01_06",
+  "seg": 1,
+  "start": 32.5871,
+  "end": 37.93,
+  "dur": 5.3429,
+  "en": "We also built a tiny version ourselves, and tested each piece, including where it fails."
+ },
+ {
+  "id": "s01_07",
+  "seg": 1,
+  "start": 38.28,
+  "end": 44.2933,
+  "dur": 6.0134,
+  "en": "The headline claim is 57% less squared error than mip-NeRF; we'll dissect it near the end."
+ },
+ {
+  "id": "s02_01",
+  "seg": 2,
+  "start": 44.6433,
+  "end": 48.9784,
+  "dur": 4.335,
+  "en": "The paper opens with three critical issues that unbounded scenes raise."
+ },
+ {
+  "id": "s02_02",
+  "seg": 2,
+  "start": 49.3284,
+  "end": 56.1052,
+  "dur": 6.7768,
+  "en": "Parameterization: mip-NeRF needs bounded coordinates, but a 360 degree scene can fill any amount of space."
+ },
+ {
+  "id": "s02_03",
+  "seg": 2,
+  "start": 56.4552,
+  "end": 62.1312,
+  "dur": 5.676,
+  "en": "Efficiency: bigger scenes need bigger networks, and querying one along every ray is expensive."
+ },
+ {
+  "id": "s02_04",
+  "seg": 2,
+  "start": 62.4812,
+  "end": 69.7852,
+  "dur": 7.304,
+  "en": "Ambiguity: far content is seen by only a few rays, and 3D from 2D photos was ambiguous already."
+ },
+ {
+  "id": "s02_05",
+  "seg": 2,
+  "start": 70.1352,
+  "end": 72.2497,
+  "dur": 2.1144,
+  "en": "We read each problem as a budget."
+ },
+ {
+  "id": "s02_06",
+  "seg": 2,
+  "start": 72.5997,
+  "end": 78.178,
+  "dur": 5.5783,
+  "en": "Space: the paper's ideal gives more capacity to what is near, and less to what is far."
+ },
+ {
+  "id": "s02_07",
+  "seg": 2,
+  "start": 78.528,
+  "end": 84.0074,
+  "dur": 5.4794,
+  "en": "Samples: the big network should be queried only a few times per ray, where the content is."
+ },
+ {
+  "id": "s02_08",
+  "seg": 2,
+  "start": 84.3574,
+  "end": 88.0393,
+  "dur": 3.6819,
+  "en": "Weight: along each ray, it should gather in one tight place."
+ },
+ {
+  "id": "s03_01",
+  "seg": 3,
+  "start": 88.3893,
+  "end": 95.1261,
+  "dur": 6.7368,
+  "en": "Recap from episode 2: a pixel's color is a sum along its ray, each sample's color times its weight."
+ },
+ {
+  "id": "s03_02",
+  "seg": 3,
+  "start": 95.4761,
+  "end": 103.7769,
+  "dur": 8.3008,
+  "en": "mip-NeRF finds good samples in two passes: coarse and evenly spaced, then fine, resampled where the coarse weights were large."
+ },
+ {
+  "id": "s03_03",
+  "seg": 3,
+  "start": 104.1269,
+  "end": 109.3286,
+  "dur": 5.2017,
+  "en": "This paper calls that wasteful, because the coarse picture never reaches the final image."
+ },
+ {
+  "id": "s03_04",
+  "seg": 3,
+  "start": 109.6786,
+  "end": 117.0708,
+  "dur": 7.3922,
+  "en": "Mip-NeRF treats a pixel as a cone; each slice of it is summarized as a Gaussian, a blob with a center and a spread."
+ },
+ {
+  "id": "s03_05",
+  "seg": 3,
+  "start": 117.4208,
+  "end": 124.0432,
+  "dur": 6.6224,
+  "en": "The network then gets the average of its sine and cosine features over that blob, called integrated positional encoding."
+ },
+ {
+  "id": "s03_06",
+  "seg": 3,
+  "start": 124.3932,
+  "end": 130.8423,
+  "dur": 6.4491,
+  "en": "Our field is episode 1's hash grid. It takes points, not blobs, so we skip the integrated encoding."
+ },
+ {
+  "id": "s04_01",
+  "seg": 4,
+  "start": 131.1923,
+  "end": 137.5425,
+  "dur": 6.3503,
+  "en": "So where does infinite space go? The paper squeezes it into a ball, a step called contraction."
+ },
+ {
+  "id": "s04_02",
+  "seg": 4,
+  "start": 137.8925,
+  "end": 146.4935,
+  "dur": 8.601,
+  "en": "Inside radius 1, nothing moves. Outside, distance r becomes 2 minus 1 over r, so everything stays under radius 2."
+ },
+ {
+  "id": "s04_03",
+  "seg": 4,
+  "start": 146.8435,
+  "end": 152.4386,
+  "dur": 5.5951,
+  "en": "Notice: 2 minus the new radius is 1 over r, the inverse distance, or disparity."
+ },
+ {
+  "id": "s04_04",
+  "seg": 4,
+  "start": 152.7886,
+  "end": 156.7304,
+  "dur": 3.9418,
+  "en": "But mip-NeRF feeds the network Gaussians, not points."
+ },
+ {
+  "id": "s04_05",
+  "seg": 4,
+  "start": 157.0804,
+  "end": 164.6024,
+  "dur": 7.522,
+  "en": "The paper's answer is to linearize: use the map's tangent at the mean, so the covariance becomes J sigma J transpose."
+ },
+ {
+  "id": "s04_06",
+  "seg": 4,
+  "start": 164.9524,
+  "end": 171.0902,
+  "dur": 6.1378,
+  "en": "We tested that against a million Monte-Carlo samples, with Gaussians of our own, not mip-NeRF's cones."
+ },
+ {
+  "id": "s04_07",
+  "seg": 4,
+  "start": 171.4402,
+  "end": 178.041,
+  "dur": 6.6008,
+  "en": "Even for Gaussians a tenth as wide as their distance, the covariance was off by up to 26%."
+ },
+ {
+  "id": "s04_08",
+  "seg": 4,
+  "start": 178.391,
+  "end": 181.9776,
+  "dur": 3.5866,
+  "en": "At equal width, by up to 244%."
+ },
+ {
+  "id": "s04_09",
+  "seg": 4,
+  "start": 182.3276,
+  "end": 185.9648,
+  "dur": 3.6371,
+  "en": "We don't know whether that is our Gaussians or the method."
+ },
+ {
+  "id": "s05_01",
+  "seg": 5,
+  "start": 186.3148,
+  "end": 191.7181,
+  "dur": 5.4034,
+  "en": "Samples get the same treatment. The paper spaces them evenly in disparity rather than distance."
+ },
+ {
+  "id": "s05_02",
+  "seg": 5,
+  "start": 192.0681,
+  "end": 199.1544,
+  "dur": 7.0863,
+  "en": "Its coordinate s does that: with g of x equal to 1 over x, even steps in s are even in disparity."
+ },
+ {
+  "id": "s05_03",
+  "seg": 5,
+  "start": 199.5044,
+  "end": 207.6041,
+  "dur": 8.0997,
+  "en": "With our near and far planes, 64 samples even in s put about 80% within distance 1; even in distance, none."
+ },
+ {
+  "id": "s05_04",
+  "seg": 5,
+  "start": 207.9541,
+  "end": 217.2857,
+  "dur": 9.3317,
+  "en": "Experiment A: same field, same 64 samples per ray; a small box, a huge box, or contraction with disparity spacing."
+ },
+ {
+  "id": "s05_05",
+  "seg": 5,
+  "start": 217.6357,
+  "end": 228.9547,
+  "dur": 11.319,
+  "en": "Background PSNR, a pixel-accuracy score where higher is better, was 5.84 dB above the best box with the third setup, and the foreground 0.23 dB."
+ },
+ {
+  "id": "s05_06",
+  "seg": 5,
+  "start": 229.3047,
+  "end": 239.0665,
+  "dur": 9.7617,
+  "en": "All three repeat runs, called seeds, agreed, and the near region used about 342 times as many finest-level cells as with the huge box."
+ },
+ {
+  "id": "s05_07",
+  "seg": 5,
+  "start": 239.4165,
+  "end": 243.6894,
+  "dur": 4.273,
+  "en": "But foreground depth error was 1.26 times the best box's."
+ },
+ {
+  "id": "s05_08",
+  "seg": 5,
+  "start": 244.0394,
+  "end": 248.2186,
+  "dur": 4.1791,
+  "en": "The map and the spacing changed together, so we can't credit either alone."
+ },
+ {
+  "id": "s06_01",
+  "seg": 6,
+  "start": 248.5686,
+  "end": 256.3543,
+  "dur": 7.7858,
+  "en": "Where should samples go? Mip-NeRF 360 adds a much smaller network that predicts only density: the proposal network."
+ },
+ {
+  "id": "s06_02",
+  "seg": 6,
+  "start": 256.7043,
+  "end": 264.0574,
+  "dur": 7.353,
+  "en": "Per ray, the proposal network runs twice with 64 samples; the big network runs once, with 32."
+ },
+ {
+  "id": "s06_03",
+  "seg": 6,
+  "start": 264.4074,
+  "end": 272.1462,
+  "dur": 7.7388,
+  "en": "The twist: it never sees the photos. It is only trained to bound the big network's weights, an idea called online distillation."
+ },
+ {
+  "id": "s06_04",
+  "seg": 6,
+  "start": 272.4962,
+  "end": 277.9376,
+  "dur": 5.4414,
+  "en": "The loss punishes only underestimates, since the proposal is coarser and should sit on top."
+ },
+ {
+  "id": "s06_05",
+  "seg": 6,
+  "start": 278.2876,
+  "end": 288.9982,
+  "dur": 10.7106,
+  "en": "In 200 of our toy trials, identical points gave zero loss; with 16 of 20 shared, the loss was positive in 26%, short of the half we required."
+ },
+ {
+  "id": "s06_06",
+  "seg": 6,
+  "start": 289.3482,
+  "end": 294.9171,
+  "dur": 5.5689,
+  "en": "The paper also flattens the proposal's weights early in training, then sharpens them: annealing."
+ },
+ {
+  "id": "s06_07",
+  "seg": 6,
+  "start": 295.2671,
+  "end": 303.5857,
+  "dur": 8.3186,
+  "en": "Ours is smaller: 32 and 32 proposal samples, 16 big ones, and one proposal field shared by both stages."
+ },
+ {
+  "id": "s06_08",
+  "seg": 6,
+  "start": 303.9357,
+  "end": 314.0691,
+  "dur": 10.1334,
+  "en": "In our final runs, described next, 6% of the big network's weight stuck out above the proposal early on, 8% at the end; our bar was 2%."
+ },
+ {
+  "id": "s07_01",
+  "seg": 7,
+  "start": 314.4191,
+  "end": 318.1649,
+  "dur": 3.7457,
+  "en": "Experiment B: does a proposal network pay for itself?"
+ },
+ {
+  "id": "s07_02",
+  "seg": 7,
+  "start": 318.5149,
+  "end": 326.9234,
+  "dur": 8.4085,
+  "en": "Four ways to place samples: one pass; coarse plus fine; proposals with 16 big samples; and proposals with 32."
+ },
+ {
+  "id": "s07_03",
+  "seg": 7,
+  "start": 327.2734,
+  "end": 333.0483,
+  "dur": 5.775,
+  "en": "Everything else is shared; the distortion loss, a penalty we meet later, is switched off."
+ },
+ {
+  "id": "s07_04",
+  "seg": 7,
+  "start": 333.3983,
+  "end": 341.3267,
+  "dur": 7.9284,
+  "en": "Our first, pre-registered proposal run did not train: 13.81 dB, 9.35 below one pass."
+ },
+ {
+  "id": "s07_05",
+  "seg": 7,
+  "start": 341.6767,
+  "end": 344.8147,
+  "dur": 3.138,
+  "en": "None of its seeds ended higher than at step 500."
+ },
+ {
+  "id": "s07_06",
+  "seg": 7,
+  "start": 345.1647,
+  "end": 352.0527,
+  "dur": 6.888,
+  "en": "We changed one thing: annealing now ends within the first 2,500 steps, not across all 10,000."
+ },
+ {
+  "id": "s07_07",
+  "seg": 7,
+  "start": 352.4027,
+  "end": 359.2316,
+  "dur": 6.8289,
+  "en": "We chose that fix after seeing the failure, and allowed only one; our pass-fail thresholds predate every run."
+ },
+ {
+  "id": "s07_08",
+  "seg": 7,
+  "start": 359.5816,
+  "end": 369.7117,
+  "dur": 10.1302,
+  "en": "With the fix, the proposal model ended 3.94 dB above our coarse-plus-fine baseline: 28.69 against 24.75."
+ },
+ {
+  "id": "s07_09",
+  "seg": 7,
+  "start": 370.0618,
+  "end": 377.8502,
+  "dur": 7.7885,
+  "en": "But the baseline varied by seed: the gap was 7.09 dB in one seed, and 1.45 in another."
+ },
+ {
+  "id": "s07_10",
+  "seg": 7,
+  "start": 378.2002,
+  "end": 388.6049,
+  "dur": 10.4047,
+  "en": "In two seeds that baseline improved by less than 1 dB after its first evaluation (one got worse), so by our pre-set rule we can't measure a speed-up."
+ },
+ {
+  "id": "s07_11",
+  "seg": 7,
+  "start": 388.9549,
+  "end": 397.4165,
+  "dur": 8.4616,
+  "en": "Post hoc, against one pass only: by step 500, both proposal versions had passed its final PSNR in every seed."
+ },
+ {
+  "id": "s08_01",
+  "seg": 8,
+  "start": 397.7665,
+  "end": 405.4669,
+  "dur": 7.7004,
+  "en": "With few views, the problem is ill-posed, showing up as floaters: small dense clouds that look like blur from other angles."
+ },
+ {
+  "id": "s08_02",
+  "seg": 8,
+  "start": 405.8169,
+  "end": 410.8475,
+  "dur": 5.0305,
+  "en": "And background collapse: distant surfaces turned into hazy clouds near the camera."
+ },
+ {
+  "id": "s08_03",
+  "seg": 8,
+  "start": 411.1975,
+  "end": 417.8574,
+  "dur": 6.66,
+  "en": "The paper's remedy, a distortion loss, multiplies every pair of weights on a ray by their distance apart, and sums."
+ },
+ {
+  "id": "s08_04",
+  "seg": 8,
+  "start": 418.2074,
+  "end": 422.1179,
+  "dur": 3.9104,
+  "en": "It is smallest when the weight sits in one tight spot, or is zero."
+ },
+ {
+  "id": "s08_05",
+  "seg": 8,
+  "start": 422.4679,
+  "end": 433.0138,
+  "dur": 10.546,
+  "en": "In the paper's one-scene ablation, PSNR barely moved: 24.41 without the loss, 24.37 with it; floaters show in the depth maps."
+ },
+ {
+  "id": "s08_06",
+  "seg": 8,
+  "start": 433.3638,
+  "end": 441.5996,
+  "dur": 8.2358,
+  "en": "Experiment C: 10 photos or 120, with loss weight 0, the paper's 0.01, or 0.1."
+ },
+ {
+  "id": "s08_07",
+  "seg": 8,
+  "start": 441.9496,
+  "end": 448.3328,
+  "dur": 6.3832,
+  "en": "Floater mass is the share of a ray's weight in front of the true surface. These runs use the corrected annealing."
+ },
+ {
+  "id": "s08_08",
+  "seg": 8,
+  "start": 448.6828,
+  "end": 452.8889,
+  "dur": 4.2061,
+  "en": "With 10 photos, test PSNR was near 13 dB."
+ },
+ {
+  "id": "s08_09",
+  "seg": 8,
+  "start": 453.2389,
+  "end": 458.4723,
+  "dur": 5.2334,
+  "en": "Nearly all weight sat in front of the surface: floater mass near 1.0 either way."
+ },
+ {
+  "id": "s08_10",
+  "seg": 8,
+  "start": 458.8223,
+  "end": 463.2652,
+  "dur": 4.4429,
+  "en": "Our reading: that measure is saturated, so it cannot show the loss's effect."
+ },
+ {
+  "id": "s08_11",
+  "seg": 8,
+  "start": 463.6152,
+  "end": 473.6951,
+  "dur": 10.0799,
+  "en": "With all 120 photos, floater mass at 0.01 was about 9% below that at 0, short of the 10% bar we set in advance."
+ },
+ {
+  "id": "s08_12",
+  "seg": 8,
+  "start": 474.0451,
+  "end": 485.6288,
+  "dur": 11.5837,
+  "en": "At 0.01 versus 0, the weights did tighten: the loss itself, per ray, was 63% lower with 10 photos, 36% with 120."
+ },
+ {
+  "id": "s08_13",
+  "seg": 8,
+  "start": 485.9787,
+  "end": 493.3313,
+  "dur": 7.3526,
+  "en": "With 120 photos at 0.1, PSNR fell 7.05 dB, two seeds much worse."
+ },
+ {
+  "id": "s09_01",
+  "seg": 9,
+  "start": 493.6813,
+  "end": 499.583,
+  "dur": 5.9017,
+  "en": "The paper's own data: nine scenes the authors captured, five outdoors, four indoors."
+ },
+ {
+  "id": "s09_02",
+  "seg": 9,
+  "start": 499.933,
+  "end": 507.3685,
+  "dur": 7.4355,
+  "en": "Versus mip-NeRF, PSNR rises from 24.04 to 27.69 dB."
+ },
+ {
+  "id": "s09_03",
+  "seg": 9,
+  "start": 507.7185,
+  "end": 515.9252,
+  "dur": 8.2066,
+  "en": "Training takes 2.17 times longer, 6.89 hours against 3.17, on a 32-core TPU."
+ },
+ {
+  "id": "s09_04",
+  "seg": 9,
+  "start": 516.2752,
+  "end": 522.4851,
+  "dur": 6.2099,
+  "en": "Now the headline: squared error down 57%, though the paper never says how it computed that."
+ },
+ {
+  "id": "s09_05",
+  "seg": 9,
+  "start": 522.8351,
+  "end": 531.1561,
+  "dur": 8.321,
+  "en": "We can reproduce it from the means: a 3.65 dB PSNR gap means 0.43 times the squared error."
+ },
+ {
+  "id": "s09_06",
+  "seg": 9,
+  "start": 531.5061,
+  "end": 533.5083,
+  "dur": 2.0023,
+  "en": "That is 57% less."
+ },
+ {
+  "id": "s09_07",
+  "seg": 9,
+  "start": 533.8583,
+  "end": 545.6721,
+  "dur": 11.8138,
+  "en": "One metric it loses: on LPIPS, a perceptual error score where lower is better, Stable View Synthesis gets 0.211 against 0.237."
+ },
+ {
+  "id": "s09_08",
+  "seg": 9,
+  "start": 546.0221,
+  "end": 551.2053,
+  "dur": 5.1831,
+  "en": "The authors suspect that is because it was trained on an LPIPS-like objective."
+ },
+ {
+  "id": "s10_01",
+  "seg": 10,
+  "start": 551.5553,
+  "end": 557.7945,
+  "dur": 6.2393,
+  "en": "The paper never mentions Instant-NGP; how the two compare is our question, not the authors'."
+ },
+ {
+  "id": "s10_02",
+  "seg": 10,
+  "start": 558.1445,
+  "end": 563.9569,
+  "dur": 5.8124,
+  "en": "Our scoreboard comes from a tiny version: a hash grid, one synthetic scene, three seeds."
+ },
+ {
+  "id": "s10_03",
+  "seg": 10,
+  "start": 564.3069,
+  "end": 576.5232,
+  "dur": 12.2162,
+  "en": "Contraction and disparity spacing, together, held up in our setup: background PSNR up 5.84 dB, but foreground depth error was 1.26 times the best box's."
+ },
+ {
+  "id": "s10_04",
+  "seg": 10,
+  "start": 576.8732,
+  "end": 583.8752,
+  "dur": 7.002,
+  "en": "Proposal network: speed-up not measurable; 3.94 dB above the baseline, which varied by seed."
+ },
+ {
+  "id": "s10_05",
+  "seg": 10,
+  "start": 584.2252,
+  "end": 593.128,
+  "dur": 8.9028,
+  "en": "Distortion loss: no effect past our bar; with 10 photos our measure was saturated, and with 120, floater mass fell about 9%."
+ },
+ {
+  "id": "s10_06",
+  "seg": 10,
+  "start": 593.478,
+  "end": 602.1353,
+  "dur": 8.6572,
+  "en": "Our limits: contraction and spacing moved together, our fix came after a failure, and the opening clip used the original annealing schedule."
+ },
+ {
+  "id": "s10_07",
+  "seg": 10,
+  "start": 602.4852,
+  "end": 607.7978,
+  "dur": 5.3125,
+  "en": "Our reading: nobody made infinity cheaper; the paper just chose where the budget gets spent."
+ },
+ {
+  "id": "s10_08",
+  "seg": 10,
+  "start": 608.1478,
+  "end": 613.3987,
+  "dur": 5.2509,
+  "en": "Next episode: 3D Gaussian Splatting. Papers and sources are in the description."
+ }
+]

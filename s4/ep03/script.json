@@ -1,0 +1,1000 @@
+[
+ {
+  "id": "s01_01",
+  "seg": 1,
+  "en": "Spin around once: your shoes, a fence, a distant barn, and a sky that never ends.",
+  "zh": "原地轉一圈：你的鞋子、一道圍籬、遠處的穀倉，還有一片沒有盡頭的天空。",
+  "src": [
+   "our reading（開場情境，無數字）"
+  ],
+  "visual": "turntable 並排：左半播朝內一圈 hero/turntable/rgb_*.png、右半播朝外一圈 hero/turntable_out/rgb_*.png；左標「Looking in」右標「Looking out」；標籤 Our experiment（our scene, our renderer）。hero 若品質不佳照放，旁白不評價；失敗到不能放則改 gt_*.png（outline 待辦 9）；加小字「original annealing schedule (before our fix)」"
+ },
+ {
+  "id": "s01_02",
+  "seg": 1,
+  "en": "A model that redraws it gets a fixed number of samples and parameters, yet must cover everything from your feet to infinity.",
+  "zh": "要把這個畫面重新畫出來的模型，取樣點和參數量都是固定的，卻得涵蓋從你腳邊到無限遠的一切。",
+  "src": [
+   "our reading",
+   "SPEC §1.2（遠方物件 10–100 倍 R_obj；天空只由方向決定）"
+  ],
+  "visual": "俯視示意：中心小圓＝中央物件群；一條光線上一排等距小點，標「a fixed number of samples」；同心虛圈 10× 與 100× R，8 個遠方物件小點從 10× 圈排到 100× 圈（第一個與最後一個正好在圈上）（位置讀 scene.py SCENE3，不手抄），最外圈標「sky: direction only」；小字「distances 10–100× the object radius」；標籤 Illustration"
+ },
+ {
+  "id": "s01_03",
+  "seg": 1,
+  "en": "The paper calls this unbounded: any camera direction, content at any distance.",
+  "zh": "論文把這種場景叫做 unbounded：相機可以朝任何方向，內容可以在任何距離。",
+  "src": [
+   "facts §1.1 p.1 (Abstract)",
+   "facts §1.2 p.1"
+  ],
+  "visual": "字卡「Unbounded: any direction, any distance」；小字純文字「Barron et al., arXiv:2111.12077, p.1」；標籤 Paper"
+ },
+ {
+  "id": "s01_04",
+  "seg": 1,
+  "en": "That paper is Mip-NeRF 360. It adds three pieces to mip-NeRF, an anti-aliased NeRF.",
+  "zh": "這篇論文是 Mip-NeRF 360。它替 mip-NeRF（抗鋸齒版的 NeRF）加了三個元件。",
+  "say_en": "That paper is mip nerf three sixty. It adds three pieces to mip nerf, an anti-aliased nerf.",
+  "src": [
+   "facts §1.1 p.1 (Abstract：non-linear scene parameterization、online distillation、distortion-based regularizer)",
+   "facts §9（Abstract：mip-NeRF 是 a NeRF variant that addresses sampling and aliasing）、facts §2；論文標題 Unbounded Anti-Aliased Neural Radiance Fields"
+  ],
+  "visual": "三張卡依序彈出，卡名只寫「contraction」「proposal network」「distortion loss」；標籤 Paper（p.1）"
+ },
+ {
+  "id": "s01_05",
+  "seg": 1,
+  "en": "We read them as budget questions: where does space go, where do samples go, how is weight spread?",
+  "zh": "我們把它們讀成預算問題：空間要放到哪裡、取樣要放到哪裡、權重要怎麼攤開？",
+  "src": [
+   "our reading（outline 第 1 段第 3 點；論文本身沒有「預算」這個框架）"
+  ],
+  "visual": "三張卡下方各長出一行：「Where does space go?」「Where do samples go?」「How is weight spread?」；每個標籤 Our reading"
+ },
+ {
+  "id": "s01_06",
+  "seg": 1,
+  "en": "We also built a tiny version ourselves, and tested each piece, including where it fails.",
+  "zh": "我們也自己做了一個縮小版，逐一測試這三個元件，包括它們哪裡會失敗。",
+  "src": [
+   "SPEC §0、§1.2（自製解析式無界場景、自己寫的 PyTorch；事前登記「不成立」分支）"
+  ],
+  "visual": "小卡「Our version: tiny field (ep01 hash grid), synthetic scene, our own code」，內文含「our choice, not the paper's」；標籤 Illustration"
+ },
+ {
+  "id": "s01_07",
+  "seg": 1,
+  "en": "The headline claim is 57% less squared error than mip-NeRF; we'll dissect it near the end.",
+  "zh": "論文的主打宣稱是：均方誤差比 mip-NeRF 少 57%；這個數字我們留到最後再拆開來看。",
+  "say_en": "The headline claim is fifty-seven percent less squared error than mip nerf; we'll dissect it near the end.",
+  "src": [
+   "facts §1.1 p.1 (Abstract)",
+   "facts §8.3 p.1, p.7, p.8"
+  ],
+  "visual": "字卡「Paper's headline: 57% lower MSE vs mip-NeRF — where does it come from? (later)」；標籤 Paper"
+ },
+ {
+  "id": "s02_01",
+  "seg": 2,
+  "en": "The paper opens with three critical issues that unbounded scenes raise.",
+  "zh": "論文一開頭，就列出無界場景會碰到的三個關鍵問題。",
+  "src": [
+   "facts §1.2 p.1"
+  ],
+  "visual": "光線示意：左端相機、右端「∞」，光線上一排固定個數的等距小點（標「a fixed number of samples」），下方橫軸「distance: 0 → ∞」；標籤 Illustration"
+ },
+ {
+  "id": "s02_02",
+  "seg": 2,
+  "en": "Parameterization: mip-NeRF needs bounded coordinates, but a 360 degree scene can fill any amount of space.",
+  "zh": "Parameterization（參數化）：mip-NeRF 要求座標有界，但 360 度的場景可以占據任意大的空間。",
+  "say_en": "Parameterization: mip nerf needs bounded coordinates, but a three hundred sixty degree scene can fill any amount of space.",
+  "src": [
+   "facts §1.2 p.1"
+  ],
+  "visual": "第一張卡「Parameterization — space can be arbitrarily large」＋小字「mip-NeRF needs bounded coordinates」；標籤 Paper（p.1）"
+ },
+ {
+  "id": "s02_03",
+  "seg": 2,
+  "en": "Efficiency: bigger scenes need bigger networks, and querying one along every ray is expensive.",
+  "zh": "Efficiency（效率）：更大的場景需要更大的網路，但沿著每條光線去查詢大網路，成本很高。",
+  "src": [
+   "facts §1.2 p.1"
+  ],
+  "visual": "第二張卡「Efficiency — big scenes need big networks, queried along every ray」；標籤 Paper（p.1–2）"
+ },
+ {
+  "id": "s02_04",
+  "seg": 2,
+  "en": "Ambiguity: far content is seen by only a few rays, and 3D from 2D photos was ambiguous already.",
+  "zh": "Ambiguity（歧義）：遠處的內容只有少數光線看得到，而且從 2D 照片重建 3D 本來就有歧義。",
+  "say_en": "Ambiguity: far content is seen by only a few rays, and three D from two D photos was ambiguous already.",
+  "src": [
+   "facts §1.2 p.1"
+  ],
+  "visual": "第三張卡「Ambiguity — many different scenes explain the same photos」；標籤 Paper（p.2–3）。右欄（光線下方）一個貼合文字的小面板「addressed in §2, §3, §4」（主對話裁定 2026-12-12：措辭照論文 p.3「addressed in Sections 2, 3, and 4 respectively」），面板邊上標籤 Paper · p.3（論文 p.3 分章：§2 回答 parameterization、§3 efficiency、§4 ambiguity）；沒有 flat-picture 小圖（S7 第四輪：依 outline 刪減順序，字量預算不夠，貼圖平面例子已自畫面刪除）"
+ },
+ {
+  "id": "s02_05",
+  "seg": 2,
+  "en": "We read each problem as a budget.",
+  "zh": "我們把每個問題都讀成一種預算。",
+  "src": [
+   "our reading"
+  ],
+  "visual": "三張卡右側各長出一個箭頭：「space budget」「sample budget」「weight budget」；每個標籤 Our reading"
+ },
+ {
+  "id": "s02_06",
+  "seg": 2,
+  "en": "Space: the paper's ideal gives more capacity to what is near, and less to what is far.",
+  "zh": "空間：論文心目中的理想做法，是把較多容量給近處的內容，較少給遠處。",
+  "src": [
+   "facts §1.3 p.1"
+  ],
+  "visual": "「space budget」箭頭旁小字引文「more capacity to nearby content, less to distant content」；標籤 Paper（p.1）"
+ },
+ {
+  "id": "s02_07",
+  "seg": 2,
+  "en": "Samples: the big network should be queried only a few times per ray, where the content is.",
+  "zh": "取樣：大網路在每條光線上只該被查詢少數幾次，而且查在有內容的地方。",
+  "src": [
+   "facts §10 p.2（a large NeRF MLP that is evaluated relatively few times；facts.md 第 587 行）",
+   "facts §1.2 p.1（Efficiency）",
+   "our reading（「where the content is」是我們的讀法；把它叫作「預算」）"
+  ],
+  "visual": "底部光線上：許多小點（右上方小字「cheap」）、白色淡帶內三顆大點（帶正下方白字「costly」；「where the content is」由旁白說，不上畫面）；「sample budget」標題加白底線；標籤 Our reading"
+ },
+ {
+  "id": "s02_08",
+  "seg": 2,
+  "en": "Weight: along each ray, it should gather in one tight place.",
+  "zh": "權重：沿著每條光線，它應該集中在一小段。",
+  "src": [
+   "facts §5 p.6（consolidating weights into as small a region as possible）",
+   "our reading（把它叫作「預算」）"
+  ],
+  "visual": "「weight budget」箭頭旁：一條光線上權重長條，一邊散開、一邊集中；標籤 Illustration。（S7 第四輪：flat-picture 小圖——相機前一塊貼圖平面——不在 s02_08 上畫面，也不在 s02_04；字量與右欄空間都放不下，整個不出現。）"
+ },
+ {
+  "id": "s03_01",
+  "seg": 3,
+  "en": "Recap from episode 2: a pixel's color is a sum along its ray, each sample's color times its weight.",
+  "zh": "複習第二集：一個像素的顏色，是沿著光線把每個取樣點的顏色乘上它的權重，再加起來。",
+  "say_en": "Recap from episode two: a pixel's color is a sum along its ray, each sample's color times its weight.",
+  "src": [
+   "facts §2 p.3 (Eq. 3–4)",
+   "facts §9.1（與 NeRF Eq. 5 同構；w_i = T_i·α_i）"
+  ],
+  "visual": "一排區間長條疊在光線上，每條上方標 w_i，並把 w_i 拆成「alpha」與「T」兩段；左上純文字「see episode 2」；標籤 Illustration"
+ },
+ {
+  "id": "s03_02",
+  "seg": 3,
+  "en": "mip-NeRF finds good samples in two passes: coarse and evenly spaced, then fine, resampled where the coarse weights were large.",
+  "zh": "mip-NeRF 用兩輪找出好的取樣點：先粗略、均勻地取樣，再依據粗略的權重，在權重大的地方重新取樣。",
+  "say_en": "mip nerf finds good samples in two passes: coarse and evenly spaced, then fine, resampled where the coarse weights were large.",
+  "src": [
+   "facts §2 p.3 (Eq. 5–6)"
+  ],
+  "visual": "同一條光線：上排「coarse: evenly spaced」→ 權重長條 → 下排「fine: resampled where the weights are」；標籤 Illustration（文字可附「after Eq. 5–6, p.3」；長條高度是示意值，不是論文數據）"
+ },
+ {
+  "id": "s03_03",
+  "seg": 3,
+  "en": "This paper calls that wasteful, because the coarse picture never reaches the final image.",
+  "zh": "這篇論文認為這很浪費，因為粗略那一輪的畫面，根本不會出現在最終影像裡。",
+  "src": [
+   "facts §1.3 p.2"
+  ],
+  "visual": "粗略那一排變灰、打叉；小字「the coarse rendering does not contribute to the final image」；標籤 Paper（p.2）"
+ },
+ {
+  "id": "s03_04",
+  "seg": 3,
+  "en": "Mip-NeRF treats a pixel as a cone; each slice of it is summarized as a Gaussian, a blob with a center and a spread.",
+  "zh": "mip-NeRF 把一個像素當成一個圓錐；圓錐的每一小段，被簡化成一個 Gaussian：一團有中心、有範圍的橢圓。",
+  "say_en": "mip nerf treats a pixel as a cone; each slice of it is summarized as a Gaussian, a blob with a center and a spread.",
+  "src": [
+   "facts §2 p.3"
+  ],
+  "visual": "frustum 旁邊一個橢圓代表 Gaussian (μ, Σ)；標籤 Illustration"
+ },
+ {
+  "id": "s03_05",
+  "seg": 3,
+  "en": "The network then gets the average of its sine and cosine features over that blob, called integrated positional encoding.",
+  "zh": "網路拿到的是它的 sine、cosine 特徵在這團橢圓上的平均，這叫 integrated positional encoding。",
+  "src": [
+   "facts §2 p.3 (Eq. 1)",
+   "facts §2 p.3 (Eq. 1)；衰減曲線＝我們直接畫 Eq. 1 的因子 exp(−2^{2ℓ−1}σ²)，σ ∈ {0.001, 0.01, 0.1}"
+  ],
+  "visual": "Eq. 1 以 MathTex 逐項出現：sin／cos 上下堆疊、乘上 exp(−2^{2ℓ−1} diag Σ)；下方一行「L is not given in the paper」；標籤 Paper · Eq. 1, p.3。【原旁白（s03_06，已刪；僅紀錄，不唸、不上畫面）：The wider the blob, the more the high frequencies average away.】 其畫面：小圖：x 軸 ℓ = 0…10、y 軸衰減因子，三條曲線（σ = 0.001、0.01、0.1）；標籤 Computed · from Eq. 1"
+ },
+ {
+  "id": "s03_06",
+  "seg": 3,
+  "en": "Our field is episode 1's hash grid. It takes points, not blobs, so we skip the integrated encoding.",
+  "zh": "我們用的 field 是第一集的 hash grid。它吃的是點而不是橢圓，所以我們不用 integrated encoding。",
+  "say_en": "Our field is episode one's hash grid. It takes points, not blobs, so we skip the integrated encoding.",
+  "src": [
+   "SPEC §1.3（輸入：只對取樣點做 contract，沒有 Gaussian、沒有 IPE）",
+   "facts §9.3（全文搜尋 hash、grid、instant 皆無）"
+  ],
+  "visual": "兩欄比較卡：左「Paper's field: 8×1024 MLP, IPE」右「Our field: ep01 hash grid, point samples (no IPE)」；標籤 Illustration，卡內文「our choice, not the paper's」；卡內文再加一行「the paper never mentions hash encoding」（併入此 Illustration 卡，不另標 Paper）。【原旁白（s03_08，已刪；僅紀錄，不唸、不上畫面）：That is our choice; the paper never mentions hash encodings.】 其畫面：同上一張 Illustration 卡的內文小字「the paper never mentions hash encoding」（facts §9.3；不另標 Paper，併入該卡）"
+ },
+ {
+  "id": "s04_01",
+  "seg": 4,
+  "en": "So where does infinite space go? The paper squeezes it into a ball, a step called contraction.",
+  "zh": "那無限大的空間要放到哪裡去？論文把它擠進一顆球裡，這一步叫 contraction。",
+  "src": [
+   "facts §3.2 p.3 (Eq. 10)；Fig. 2 caption p.4"
+  ],
+  "visual": "2D 方格（D/contract_grid.csv，x ∈ [−6, 6]²）中心有單位圓「unchanged: ‖x‖ ≤ 1」；標籤 Computed"
+ },
+ {
+  "id": "s04_02",
+  "seg": 4,
+  "en": "Inside radius 1, nothing moves. Outside, distance r becomes 2 minus 1 over r, so everything stays under radius 2.",
+  "zh": "半徑 1 以內，什麼都不動。半徑 1 以外，距離 r 會變成 2 減 r 分之 1，所以一切都落在半徑 2 以內。",
+  "say_en": "Inside radius one, nothing moves. Outside, distance R becomes two minus one over R, so everything stays under radius two.",
+  "src": [
+   "facts §3.2 p.3 (Eq. 10)",
+   "facts §3.2【自算】‖contract(x)‖ = 2 − 1/r（r > 1）、r = 1 時為 1、r → ∞ 時趨近 2"
+  ],
+  "visual": "方格被 contract 動畫壓成圓盤，邊界圓標「radius 2」；Eq. 10 分段式顯示；標籤 Computed（附「after Fig. 2, p.4」；Fig. 2 沒有格線，格線是我們自己的資料，與 s04_01 同一張圖同一種標籤）。獨立小卡「norm not stated in paper: we read it as L2」標籤 Our reading"
+ },
+ {
+  "id": "s04_03",
+  "seg": 4,
+  "en": "Notice: 2 minus the new radius is 1 over r, the inverse distance, or disparity.",
+  "zh": "注意：2 減掉新的半徑，剛好是 r 分之 1，也就是距離的倒數，叫做視差。",
+  "say_en": "Notice: two minus the new radius is one over R, the inverse distance, or disparity.",
+  "src": [
+   "facts §3.2【自算】2 − r' = 1/r（對應「distant points distributed proportionally to disparity」p.3；same motivation as NDC）",
+   "judgement D.contract_ok = true",
+   "summary.md 〔D/contract_checks.json｜max_identity_err_r_le_1 = 1.1e-16；max_disparity_err_r_gt_1 = 4.1e-16〕"
+  ],
+  "visual": "r（對數刻度）對 ‖contract‖ 的曲線（D/contract_profile.csv），標出 r = 1、2、100；一行「2 − ‖contract(x)‖ = 1/r」；小字「same motivation as NDC (p.3)」；標籤 Computed。【原旁白（s04_04，已刪；僅紀錄，不唸、不上畫面）：We checked it numerically: the largest error was rounding noise.】 其畫面：曲線下方一行「max error 4.1e-16」（取自 contract_checks.json，不手抄）；標籤 Computed"
+ },
+ {
+  "id": "s04_04",
+  "seg": 4,
+  "en": "But mip-NeRF feeds the network Gaussians, not points.",
+  "zh": "但 mip-NeRF 餵給網路的是 Gaussian，不是點。",
+  "say_en": "But mip nerf feeds the network Gaussians, not points.",
+  "src": [
+   "facts §3.1 p.3（既有的參數化是對點做的，必須 re-parameterize Gaussians）"
+  ],
+  "visual": "點 → 橢圓的過渡動畫，橢圓被 contract 扭曲成不規則形狀；標籤 Illustration"
+ },
+ {
+  "id": "s04_05",
+  "seg": 4,
+  "en": "The paper's answer is to linearize: use the map's tangent at the mean, so the covariance becomes J sigma J transpose.",
+  "zh": "論文的答案是線性化：在平均值那一點用映射的切線來取代它，於是新的 covariance 變成 J 乘 sigma 乘 J 的轉置。",
+  "src": [
+   "facts §3.1 p.3 (Eq. 8–9)"
+  ],
+  "visual": "Eq. 8–9 以 MathTex 顯示；兩個橢圓：暗灰＝原 Gaussian、淺灰（TXT）＝線性化後的 contracted Gaussian（不用紅色：紅色全片保留給取樣點）；標籤 Paper · Eq. 8–9, p.3。【原旁白移到畫面：It notes this matches an extended Kalman filter.】接：公式旁小字「functionally equivalent to the classic Extended Kalman filter」（論文 p.3 逐字，含 classic）；標籤 Paper（p.3）"
+ },
+ {
+  "id": "s04_06",
+  "seg": 4,
+  "en": "We tested that against a million Monte-Carlo samples, with Gaussians of our own, not mip-NeRF's cones.",
+  "zh": "我們拿一百萬個 Monte-Carlo 樣本來檢驗它；用的是我們自己的 Gaussian，不是 mip-NeRF 的圓錐。",
+  "say_en": "We tested that against a million Monte-Carlo samples, with Gaussians of our own, not mip nerf's cones.",
+  "src": [
+   "SPEC §5 D3（10⁶ 個樣本；our own Gaussians）",
+   "outline 待辦 6"
+  ],
+  "visual": "紅色（SAMPLE_C）小點雲（10⁶ 個 Monte-Carlo 樣本過 contract，畫面抽 1,500 個並註明）與淺灰線性化橢圓（橢圓畫在點的上層）；帶色票的圖例「Linearised (Eq. 8–9) vs Monte-Carlo」（灰線＝linearised、紅點＝Monte-Carlo）；小字「our own Gaussians, not mip-NeRF's frustum formula」；標籤 Computed"
+ },
+ {
+  "id": "s04_07",
+  "seg": 4,
+  "en": "Even for Gaussians a tenth as wide as their distance, the covariance was off by up to 26%.",
+  "zh": "即使 Gaussian 的寬度只有它距離的十分之一，covariance 最多還是差了 26%。",
+  "say_en": "Even for Gaussians a tenth as wide as their distance, the covariance was off by up to twenty-six percent.",
+  "src": [
+   "judgement D.kalman_accurate_small = false；D.kalman_cov_err_small_max = 0.2571（ε ≤ 0.1）"
+  ],
+  "visual": "D/kalman.csv 的表：r_μ ＝ 0.5…100 對 ε ＝ 0.01、0.1、0.3、1 的 cov_rel_err；ε ≤ 0.1 的最大格圈起來；標籤 Computed"
+ },
+ {
+  "id": "s04_08",
+  "seg": 4,
+  "en": "At equal width, by up to 244%.",
+  "zh": "寬度和距離一樣大時，最多差了 244%。",
+  "say_en": "At equal width, by up to two hundred forty-four percent.",
+  "src": [
+   "judgement D.kalman_visible_error_large = true；D.kalman_cov_err_large_max = 2.436（ε = 1）；D.kalman_worst = {r_mu 1.0, eps 1.0, diag}"
+  ],
+  "visual": "同一張表，ε = 1 的最大格（r_μ = 1.0, diag）圈起來；標籤 Computed"
+ },
+ {
+  "id": "s04_09",
+  "seg": 4,
+  "en": "We don't know whether that is our Gaussians or the method.",
+  "say_en": "We don't know... whether that is our Gaussians, or the method.",
+  "zh": "我們不知道這是我們的 Gaussian 造成的，還是方法本身的問題。",
+  "src": [
+   "our reading（outline 第 4 段 D3 分支：不下原因）"
+  ],
+  "visual": "結論字卡「cause unknown: our Gaussians or the method」；標籤 Our reading"
+ },
+ {
+  "id": "s05_01",
+  "seg": 5,
+  "en": "Samples get the same treatment. The paper spaces them evenly in disparity rather than distance.",
+  "zh": "取樣點也要配合。論文讓它們在視差上等距，而不是在距離上等距。",
+  "src": [
+   "facts §3.3 p.4 (Eq. 11)"
+  ],
+  "visual": "橫軸 t（0 → ∞，對數壓縮）：上排 64 個 t 等距點、下排 64 個 s 等距點（D/s_space.csv，兩排都照實際資料畫）；標籤 Computed · our t_n = 0.2, t_f = 1000"
+ },
+ {
+  "id": "s05_02",
+  "seg": 5,
+  "en": "Its coordinate s does that: with g of x equal to 1 over x, even steps in s are even in disparity.",
+  "zh": "做法是引入座標 s：g(x) 取 x 分之 1 的時候，s 上的等距步伐，在視差上就是等距。",
+  "say_en": "Its coordinate S does that: with G of X equal to one over X, even steps in S are even in disparity.",
+  "src": [
+   "facts §3.3 p.4 (Eq. 11；g(x) = 1/x)",
+   "facts §3.3【自算】t = 1 / (s/t_f + (1 − s)/t_n)"
+  ],
+  "visual": "Eq. 11 兩行加 g(x) = 1/x 的展開 t = 1 / (s/t_f + (1 − s)/t_n)；標籤 Computed · expansion not in paper；小字「g = log: DONeRF spacing」"
+ },
+ {
+  "id": "s05_03",
+  "seg": 5,
+  "en": "With our near and far planes, 64 samples even in s put about 80% within distance 1; even in distance, none.",
+  "zh": "用我們自訂的近、遠平面，在 s 上等距的 64 個取樣點，約 80% 落在距離 1 以內；在距離上等距，一個都沒有。",
+  "say_en": "With our near and far planes, sixty-four samples even in S put about eighty percent within distance one; even in distance, none.",
+  "src": [
+   "facts §13.2（t_n、t_f 論文沒給）；SPEC §1.3（我們自訂 0.2、1000）",
+   "judgement D.frac_t_le_1 = 0.797；D.frac_t_le_1_tlinear = 0.0",
+   "summary.md 〔D/s_space_summary.json｜frac_t_le_1〕"
+  ],
+  "visual": "同一張 s／t 雙排圖，距離 1 以內的點標色；另一張獨立小卡「paper does not give t_n, t_f (Eq. 11)」標籤 Paper；雙排圖標籤 Computed。畫面小字加「our near and far planes: t_n = 0.2, t_f = 1,000」（數值放畫面；這行小字屬於雙排圖，同標 Computed）"
+ },
+ {
+  "id": "s05_04",
+  "seg": 5,
+  "en": "Experiment A: same field, same 64 samples per ray; a small box, a huge box, or contraction with disparity spacing.",
+  "zh": "實驗 A：同樣的 field、每條光線同樣 64 個取樣點；一個小盒子、一個巨大的盒子，或是 contraction 加視差間距。",
+  "say_en": "Experiment A: same field, same sixty-four samples per ray; a small box, a huge box, or contraction with disparity spacing.",
+  "src": [
+   "judgement A.n_samples = 64",
+   "SPEC §1.4（(a) u = x/1.5；(b) u = x/64；(c) contract + s-space）"
+  ],
+  "visual": "設定卡：三個縮圖 (a) 小盒、(b) 巨盒、(c) contracted 球；上方「same field · same 64 samples per ray」；標籤 Illustration，卡內文「ep01 hash grid — our choice, not the paper's」"
+ },
+ {
+  "id": "s05_05",
+  "seg": 5,
+  "en": "Background PSNR, a pixel-accuracy score where higher is better, was 5.84 dB above the best box with the third setup, and the foreground 0.23 dB.",
+  "zh": "背景 PSNR（衡量像素準確度的分數，越高越好），第三種設定比最好的盒子高 5.84 dB，前景高 0.23 dB。",
+  "say_en": "Background PSNR, a pixel-accuracy score where higher is better, was five point eight four dB above the best box with the third setup, and the foreground zero point two three dB.",
+  "src": [
+   "judgement A.verdict = helps；A.bg_gain_db_mean = 5.835；A.fg_delta_db_mean = 0.2298",
+   "summary.md 〔A/final.csv｜psnr_bg, psnr_fg｜c 對 max(a,b)，逐 seed〕",
+   "補充固定規則 4：旁白不講因果，只說「第三種設定（contraction 加視差間距，一起改）」",
+   "judgement A.fg_delta_db_mean = 0.22978815995206148 → 0.23",
+   "summary.md 〔A/final.csv｜psnr_fg｜c 對 max(a,b)，逐 seed〕"
+  ],
+  "visual": "左：3 組長條（psnr_fg、psnr_bg，每組 3 變體，誤差線＝3 seeds 樣本標準差，A/final.csv）；右：A/recon/*_view{id}.png 固定視角並排（朝內 1 張、朝外 1 張、三變體＋GT）；標籤 Our experiment · 3 seeds。【原旁白（s05_06，已刪；僅紀錄，不唸、不上畫面）：The foreground was 0.23 dB above.】"
+ },
+ {
+  "id": "s05_06",
+  "seg": 5,
+  "en": "All three repeat runs, called seeds, agreed, and the near region used about 342 times as many finest-level cells as with the huge box.",
+  "zh": "三次重複訓練（稱為 seed）的結論一致；而且近處區域用到的最細層 cell，大約是巨大盒子的 342 倍。",
+  "say_en": "All three repeat runs, called seeds, agreed, and the near region used about three hundred forty-two times as many finest-level cells as with the huge box.",
+  "src": [
+   "judgement A.bg_gain_db_min = 5.487；A.fg_delta_db_min = 0.0969；A.capacity_reading = doubled；A.cells_finest_near_ratio = 342.1",
+   "summary.md 〔A/capacity.csv｜cells_finest｜region=near〕"
+  ],
+  "visual": "句首先在前一張 PSNR 長條圖旁淡入結論卡「both gains positive」「in all 3 seeds」（約 +0.75 至 +3.6 s）；約 +3.9 s 起換成容量長條圖：標題「Experiment A · finest-level cells used · mean of 3 seeds · log scale」，近／中／遠三區（near／mid／far）各變體 (a)(b)(c) 的 cells_finest 與 weight_share（A/capacity.csv，對數軸）；約 +5.9 s 出現呼叫「(c) vs (b)」「×342」（箭頭加白底線）與「(a) has the most」「10.0M cells」；右上標籤 Our experiment"
+ },
+ {
+  "id": "s05_07",
+  "seg": 5,
+  "en": "But foreground depth error was 1.26 times the best box's.",
+  "zh": "但前景的深度誤差，是最好那個盒子的 1.26 倍。",
+  "say_en": "But foreground depth error was one point two six times the best box's.",
+  "src": [
+   "judgement A.fg_depth_ok = false；A.fg_depth_ratio = 1.259",
+   "summary.md 〔A/final.csv｜fg_depth_rel_med：a 0.0132、c 0.0166〕"
+  ],
+  "visual": "A 結果旁加一格「foreground depth error ×1.26」；標籤 Our experiment"
+ },
+ {
+  "id": "s05_08",
+  "seg": 5,
+  "en": "The map and the spacing changed together, so we can't credit either alone.",
+  "zh": "映射和間距是一起改的，所以我們沒辦法把功勞單獨算給其中任何一個。",
+  "src": [
+   "SPEC §8 補充固定規則 4（旁白不講因果；結論只說這組設定一起）"
+  ],
+  "visual": "字卡「(c) changes the map and the spacing together」；標籤 Our reading。接一張無對應旁白的對照小卡（獨立面板）：「Paper's own ablation (bicycle scene): without contraction 23.77 vs full model 24.37 dB」（訓練時間 8.79 vs 7.09 h 不上畫面：與本段的畫質論點無關，且該畫面只有約 5 秒）＋小字「not our setup — shown for context」；標籤 Redrawn from Barron et al., Mip-NeRF 360, Table 2, p.8（facts §8.4 H 列）"
+ },
+ {
+  "id": "s06_01",
+  "seg": 6,
+  "en": "Where should samples go? Mip-NeRF 360 adds a much smaller network that predicts only density: the proposal network.",
+  "zh": "取樣點該放在哪裡？Mip-NeRF 360 另外放了一個小得多、只預測密度的網路：proposal network。",
+  "say_en": "Where should samples go? mip nerf three sixty adds a much smaller network that predicts only density: the proposal network.",
+  "src": [
+   "facts §4.1 p.4",
+   "facts §6.1 p.6（proposal 4 層 × 256；NeRF MLP 8 層 × 1024，只上畫面）"
+  ],
+  "visual": "流程圖：左小「Proposal MLP (density only, 4×256)」→「ŵ」→ 重採樣 → 右大「NeRF MLP (colour + density, 8×1024)」；虛線標「L_prop · stop-gradient」；標籤 Redrawn from Barron et al., Mip-NeRF 360, Fig. 3, p.4（concept; our own data）；層數與寬度小字做成獨立小面板，標 Paper（p.6）；不與流程圖共用標籤"
+ },
+ {
+  "id": "s06_02",
+  "seg": 6,
+  "en": "Per ray, the proposal network runs twice with 64 samples; the big network runs once, with 32.",
+  "zh": "每條光線上，proposal network 跑兩次、每次 64 個取樣點；大網路只跑一次、32 個取樣點。",
+  "say_en": "Per ray, the proposal network runs twice with sixty-four samples; the big network runs once, with thirty-two.",
+  "src": [
+   "facts §6.1 p.6",
+   "facts §6.1【自算】2 × 64 = 128、128 + 32 = 160",
+   "facts §9.1（NeRF 每條光線 64 + 192 = 256 次，NeRF p.17）"
+  ],
+  "visual": "並排計數卡「Mip-NeRF 360: 128 small + 32 big = 160 queries / ray」；標籤 Computed（卡內小字純文字「(p.6)」）。【原旁白（s06_03，已刪；僅紀錄，不唸、不上畫面）：That is 128 small queries plus 32 big ones; NeRF used 256 big ones.】 其畫面：第二張計數卡「NeRF (ep02): 64 + 192 = 256 queries / ray」；標籤 Computed（卡內小字純文字「NeRF p.9, p.17; ep02」）"
+ },
+ {
+  "id": "s06_03",
+  "seg": 6,
+  "en": "The twist: it never sees the photos. It is only trained to bound the big network's weights, an idea called online distillation.",
+  "zh": "關鍵在於：它從來沒看過照片。它被訓練的唯一目標，是替大網路的權重畫出上界；這個做法叫 online distillation。",
+  "src": [
+   "facts §4.1 p.2, p.4–5（兩個網路隨機初始化、一起訓練，只上畫面）"
+  ],
+  "visual": "proposal 方塊旁加「no photo loss」標記；引文卡「Both MLPs are initialized randomly and trained jointly」；標籤 Paper（p.5）"
+ },
+ {
+  "id": "s06_04",
+  "seg": 6,
+  "en": "The loss punishes only underestimates, since the proposal is coarser and should sit on top.",
+  "zh": "這個 loss 只懲罰低估，因為 proposal 比較粗，本來就應該蓋在上面。",
+  "src": [
+   "facts §4.2 p.5 (Eq. 12–13)"
+  ],
+  "visual": "一組示意的兩個 histogram（場景內現算的一個挑選過的玩具例子，不是 D/prop_toy.json 的 200 次試驗之一）；白框＋淡白填色標出 proposal 低估的部分（不用紅色：紅色保留給取樣點）；Eq. 12–13 標「only penalises under-estimates」；標籤 Illustration（附 after Eq. 12–13, p.5；卡內小字「picked toy example · 8 bins: our choice」）；公式的 Paper 標籤另貼在公式旁。文字量以約 18 字為上限"
+ },
+ {
+  "id": "s06_05",
+  "seg": 6,
+  "en": "In 200 of our toy trials, identical points gave zero loss; with 16 of 20 shared, the loss was positive in 26%, short of the half we required.",
+  "zh": "在 200 次我們自己的玩具試驗裡，一模一樣的點，loss 是零；20 個點裡有 16 個相同時，有 26% 的次數 loss 大於零，沒有達到我們事先要求的一半。",
+  "say_en": "In two hundred of our toy trials, identical points gave zero loss; with sixteen of twenty shared, the loss was positive in twenty-six percent, short of the half we required.",
+  "src": [
+   "judgement D.prop_toy_same_max_loss = 7.7e-33（捨入誤差內為零）；D.prop_toy_frac_positive_16of20 = 0.26；D.prop_toy_ok = false（卡片不放「as the bound predicts」之類判斷詞）",
+   "SPEC §5 D5（重複 200 次）",
+   "SPEC §5 D5：D.prop_toy_ok 要求共用 16/20 點時 ℒ_prop > 0 的比例 > 50%（實測 0.26，未達）"
+  ],
+  "visual": "D5 結果卡：「same points → max loss 7.7e-33 over 200 trials」「16 of 20 shared → loss > 0 in 26% of trials」；小字「8 bins per histogram: our choice」（README 事後觀察 3：bin 數是事後無紀錄的自選）；標籤 Computed"
+ },
+ {
+  "id": "s06_06",
+  "seg": 6,
+  "en": "The paper also flattens the proposal's weights early in training, then sharpens them: annealing.",
+  "zh": "論文還會在訓練初期把 proposal 的權重壓平，之後再慢慢變尖：這叫 annealing。",
+  "src": [
+   "facts §3.4 p.11 (Eq. 18；b = 10)"
+  ],
+  "visual": "獨立小卡：「ŵ^(exponent): 0 → 1 over training (Eq. 18, b = 10)」；標籤 Paper · p.11"
+ },
+ {
+  "id": "s06_07",
+  "seg": 6,
+  "en": "Ours is smaller: 32 and 32 proposal samples, 16 big ones, and one proposal field shared by both stages.",
+  "zh": "我們的版本小很多：proposal 兩階段各 32 個取樣點、大網路 16 個，而且兩個階段共用同一個 proposal field。",
+  "say_en": "Ours is smaller: thirty-two and thirty-two proposal samples, sixteen big ones, and one proposal field shared by both stages.",
+  "src": [
+   "SPEC §1.3（×0.5：32／32／16；兩階段共用同一個 proposal field）",
+   "judgement B.n_samples.prop = 32；B.n_samples.nerf = 16",
+   "facts §6.1（論文沒寫是否共用）"
+  ],
+  "visual": "小卡「Our scaled-down version: proposal 32 + 32, NeRF 16 (paper: 64 + 64, 32); one shared proposal field」；標籤 Our experiment（這是我們實驗的設定值，不是示意）。「our choice, not the paper's」只掛在取樣數那幾列；proposal field 那一列的 Paper 欄寫論文 p.6 的原話「the proposal MLP」（單數；論文沒有另外說明兩階段是否共用，畫面不寫 not stated 也不寫 shared，只引原話）"
+ },
+ {
+  "id": "s06_08",
+  "seg": 6,
+  "en": "In our final runs, described next, 6% of the big network's weight stuck out above the proposal early on, 8% at the end; our bar was 2%.",
+  "zh": "在我們最後採用的訓練裡（下一段說明），大網路的權重有 6% 在早期超出 proposal 的上界，到最後是 8%；我們事先定的門檻是 2%。",
+  "say_en": "In our final runs, described next, six percent of the big network's weight stuck out above the proposal early on, eight percent at the end; our bar was two percent.",
+  "src": [
+   "judgement B.viol_mass_1_early = 0.06359948093692462（三 seed 平均、第 2 階段、4% 進度＝第 400 步）→ 6%",
+   "judgement B.viol_mass_1_final = 0.07505300641059875（第 10000 步）→ 7.505% 取整數 8%",
+   "judgement B.bound_ok = false；B.bound_ok_early = false（門檻 0.02，兩者都未達標；門檻 2% 旁白也唸）",
+   "judgement B.viol_mass_1_steps = {early: 400, final: 10000}",
+   "SPEC §3（viol_mass 定義：被低估的 NeRF 質量占比，合併比例）；SPEC §11（B 為修正版 run）；outline 第 6 段分支（B.bound_ok = false 且 early 也 false）"
+  ],
+  "visual": "我們自己的 Fig.-4 風格圖：同一條光線三個時刻（早／中／終）各一格（B_amend/hist_ray.csv，修正版 seed 0）；右側小字「share of big-network weight above the proposal: 6% at step 400 · 8% at step 10,000 (3-seed mean; our bar: 2%)」；標籤 Our experiment · seed 0, one ray（小字數字為 3 seeds 平均）"
+ },
+ {
+  "id": "s07_01",
+  "seg": 7,
+  "en": "Experiment B: does a proposal network pay for itself?",
+  "zh": "實驗 B 要問：proposal network 值不值得？",
+  "src": [
+   "SPEC §3（實驗 B）"
+  ],
+  "visual": "四條曲線的空座標先出現（顏色固定：(i) 灰、(ii) 藍、(iii) 玫瑰色、(iii′) 桃色）；標籤 Our experiment · 3 seeds · same field, same contraction"
+ },
+ {
+  "id": "s07_02",
+  "seg": 7,
+  "en": "Four ways to place samples: one pass; coarse plus fine; proposals with 16 big samples; and proposals with 32.",
+  "zh": "四種放取樣點的方式：單一輪；coarse 加 fine；proposal 加 16 個大取樣點；還有 proposal 加 32 個。",
+  "say_en": "Four ways to place samples: one pass; coarse plus fine; proposals with sixteen big samples; and proposals with thirty-two.",
+  "src": [
+   "judgement B.n_samples.i.big = 64；ii.big = 128；iii.big = 16；iii_prime.big = 32（取樣數是設定、不是結果）",
+   "SPEC §1.3、§3"
+  ],
+  "visual": "一排小卡：每個變體的每光線查詢數（cheap／big：(i) 0+64、(ii) 0+128、(iii) 64+16、(iii′) 64+32，取自 B/meta.json）；下方一行「same field · same contraction」；標籤 Our experiment"
+ },
+ {
+  "id": "s07_03",
+  "seg": 7,
+  "en": "Everything else is shared; the distortion loss, a penalty we meet later, is switched off.",
+  "zh": "其餘設定都相同；後面才會介紹的 distortion loss，這裡先關掉。",
+  "src": [
+   "SPEC §3（同一個 field 設定、同樣的座標映射、λ = 0）"
+  ],
+  "visual": "同一排小卡下方一行「λ = 0」；標籤 Our experiment"
+ },
+ {
+  "id": "s07_04",
+  "seg": 7,
+  "en": "Our first, pre-registered proposal run did not train: 13.81 dB, 9.35 below one pass.",
+  "zh": "我們第一次、事前登記的 proposal 設定沒有訓練起來：13.81 dB，比單階段低 9.35 dB。",
+  "say_en": "Our first, pre-registered proposal run did not train: thirteen point eight one dB, nine point three five below one pass.",
+  "src": [
+   "judgement B_orig.vs_single_pass_db = -9.35301832657185（(iii) 減 (i)，24 張最終值）→ 9.35",
+   "summary.md 〔B/final.csv｜psnr_all｜variant=iii〕13.81 ± 1.11（逐 seed 13.2365／13.0921／15.0901，平均 13.8062；三 seed 平均）",
+   "SPEC §11.1（12 張曲線視角：第 500 步 14.25／14.24／15.88 dB，第 10000 步 13.64／13.58／15.62 dB）；B/curves.csv｜psnr_all｜variant=iii｜step=500 對 step=10000（讀回 14.2497／14.2386／15.8763 → 13.6377／13.5778／15.6206；seed 2 曲線中間曾到 16.19，旁白只講「最終 ≤ 第 500 步」）",
+   "summary.orig.md／judgement.orig.json（原事前登記設定）；README 事後觀察 5：講的是原設定的失敗，不是 proposal 方法本身的品質"
+  ],
+  "visual": "原結果曲線（B/curves.csv）：三個 seed 的 (iii) 近乎平坦的線（約 +1 s 起），(i)(ii)(iii′) 的三 seed 平均線（約 +2.2 s 起），左下角標「original run (before our fix)」；右側約 +3.1 s 起兩個白底線 call-out：「(iii) final PSNR, 24 views, mean of 3 seeds」「13.81 dB」與「(iii) minus (i), final, 24 views」「−9.35 dB」，其下小字「(i) (ii) (iii′): mean of 3 seeds」「(iii): one line per seed」；約 +7.15 s 該小字離場，換成各 (iii) 線第 500 步的圈、最後一點的白點與側表（見 s07_05）；標籤 Our experiment · original, pre-registered setup"
+ },
+ {
+  "id": "s07_05",
+  "seg": 7,
+  "en": "None of its seeds ended higher than at step 500.",
+  "zh": "而且沒有任何 seed 的最終結果比第 500 步時更高。",
+  "say_en": "None of its seeds ended higher than at step five hundred.",
+  "src": [
+   "SPEC §11.1（12 張曲線視角：第 500 步 14.25／14.24／15.88 dB，第 10000 步 13.64／13.58／15.62 dB）；B/curves.csv｜psnr_all｜variant=iii｜step=500 對 step=10000（讀回 14.2497／14.2386／15.8763 → 13.6377／13.5778／15.6206；seed 2 曲線中間曾到 16.19，旁白只講「最終 ≤ 第 500 步」）"
+  ],
+  "visual": "同一張原結果曲線（圈與點、表在上一句尾端約 +7.15 s 已進場）：每條 (iii) 線第 500 步畫一個白圈、最後一點畫一個白點；數字不在點旁，而在右側表「(iii), 12 views: step 500 → 10,000」：seed 0 14.25 → 13.64、seed 1 14.24 → 13.58、seed 2 15.88 → 15.62；句首標籤換成 Our experiment · original run"
+ },
+ {
+  "id": "s07_06",
+  "seg": 7,
+  "en": "We changed one thing: annealing now ends within the first 2,500 steps, not across all 10,000.",
+  "zh": "我們只改了一件事：annealing 現在在前 2,500 步就走完，不再拉長到全部 10,000 步。",
+  "say_en": "We changed one thing: annealing now ends within the first two thousand five hundred steps, not across all ten thousand.",
+  "src": [
+   "SPEC §11.2（r = min(n − 1, 2500)/2500；b = 10 不變）",
+   "judgement B.steps（10,000 步）"
+  ],
+  "visual": "兩條 annealing 指數曲線：原本（10,000 步）與修正版（2,500 步）；標籤 Computed（附 after Eq. 18, p.11；曲線是 Eq. 18 的確切值，不是示意），卡內文含「our fix, not the paper's」"
+ },
+ {
+  "id": "s07_07",
+  "seg": 7,
+  "en": "We chose that fix after seeing the failure, and allowed only one; our pass-fail thresholds predate every run.",
+  "zh": "這個修法是看過失敗之後才選的，而且只允許修一次；不過各項成敗門檻，在任何一次訓練之前就已經定好了。",
+  "src": [
+   "SPEC §11 開頭（看過正式結果之後才寫、非事前登記；只做這一次修正、不論好壞都照登）",
+   "judgement thresholds_fixed_on = 2026-12-03"
+  ],
+  "visual": "字卡三行「fix chosen after seeing the failure (post hoc)」「one fix only · results reported as they come」「thresholds fixed 2026-12-03, before any run」；標籤 Our experiment（附 protocol；這是我們流程的事實揭露，不是解讀）"
+ },
+ {
+  "id": "s07_08",
+  "seg": 7,
+  "en": "With the fix, the proposal model ended 3.94 dB above our coarse-plus-fine baseline: 28.69 against 24.75.",
+  "zh": "修正之後，proposal 模型最後比我們的 coarse 加 fine 基準高 3.94 dB：28.69 對 24.75。",
+  "say_en": "With the fix, the proposal model ended three point nine four dB above our coarse-plus-fine baseline: twenty-eight point six nine against twenty-four point seven five.",
+  "src": [
+   "judgement B.quality = iii_better；B.final_gap_db = 3.9434342923804167 → 3.94",
+   "summary.md 〔B_amend/final.csv｜psnr_all｜variant=iii〕28.69 ± 0.10（逐 seed 28.7963／28.6726／28.5973；平均 28.6887）",
+   "summary.md 〔B_amend/final.csv｜psnr_all｜variant=ii〕24.75 ± 2.78（平均 24.7454；(ii) 沿用原 run，SPEC §11.3）",
+   "(iii′) 32 個大取樣點版本 31.15 ± 0.19（summary.md 〔B_amend/final.csv｜psnr_all｜variant=iii_prime〕，平均 31.1495）只放畫面、不唸"
+  ],
+  "visual": "四條曲線（B_amend/curves.csv，三 seed 平均，陰影帶＝±1 樣本標準差），左下標「after our post hoc fix · (i), (ii) not re-run」；不畫 (ii) 最終 PSNR 水平虛線、不畫雙箭頭、不顯示倍數；右側約 +2.4 s 白底線 call-out「(iii) minus (ii), final PSNR, mean of 3 seeds」「+3.94 dB」，小字註記「shaded band: mean ± 1 SD」；約 +3.6 s 小卡「final PSNR, 24 views」「mean ± SD of 3 seeds」：(iii) 28.69 ± 0.10、(iii′) 31.15 ± 0.19、(ii) 24.75 ± 2.78、(i) 23.16 ± 0.14；約 +7.3 s 與 +9.2 s，(iii) 的 28.69 與 (ii) 的 24.75 兩個數字依序變白並加白底線；標籤 Our experiment · 3 seeds"
+ },
+ {
+  "id": "s07_09",
+  "seg": 7,
+  "en": "But the baseline varied by seed: the gap was 7.09 dB in one seed, and 1.45 in another.",
+  "zh": "但基準每個 seed 差很多：有一個 seed 差距是 7.09 dB，另一個是 1.45。",
+  "say_en": "But the baseline varied by seed: the gap was seven point oh nine dB in one seed, and one point four five in another.",
+  "src": [
+   "judgement B.final_gap_db_per_seed = [7.092142258911739, 3.2926029642843027, 1.4455576539452082]（最大 7.09、最小 1.45；第三個 3.29 只放畫面）",
+   "summary.md 〔B_amend/final.csv｜psnr_all｜variant=ii〕逐 seed 21.7041／25.3800／27.1517（B.final_gap_db_per_seed 對應；畫面）",
+   "補充固定規則 2：不用 clearly 之類強度詞；旁白不說「穩定贏」"
+  ],
+  "visual": "(ii) 三個 seed 各自的細線（B_amend/curves.csv）並排，右側列出三個 seed 的 (ii) 最終 PSNR（21.70／25.38／27.15）與差距（+7.09／+3.29／+1.45）；標籤 Our experiment · 3 seeds"
+ },
+ {
+  "id": "s07_10",
+  "seg": 7,
+  "en": "In two seeds that baseline improved by less than 1 dB after its first evaluation (one got worse), so by our pre-set rule we can't measure a speed-up.",
+  "zh": "有兩個 seed，那個基準在第一個評估點之後進步不到 1 dB（其中一個反而變差）；依照我們事先定的規則，量不出加速倍數。",
+  "say_en": "In two seeds that baseline improved by less than one dB after its first evaluation, and one of them got worse, so by our pre-set rule we can't measure a speed-up.",
+  "src": [
+   "judgement B.speed_verdict = null；B.speed_verdict_reason = \"baseline_not_trained\"；B.speed_verdict_prime = null（同 reason）；B.rule0.a_baseline_not_trained = true；B.speedup_per_seed = [null, null, null]",
+   "SPEC §3 規則 0a；SPEC §11.3（(ii) 不重跑、不修；為了讓速度判定有值而改基準＝看著結果挑基準）；SPEC §11.5（不得寫成「比 coarse+fine 快 X 倍」）",
+   "judgement posthoc.B_ii_gain_per_seed (post-hoc) = [−0.9445, +0.4655, +1.6817]（(ii) 最終步 − 第一個評估點，12 張曲線視角；只放畫面並標 post hoc）；旁白只用規則 0a 的門檻 1 dB 與「兩個 seed」（SPEC §3 規則 0a、§11.3）"
+  ],
+  "visual": "圖上仍是 (ii) 三個 seed 的細線（實線／虛線／點線）；右側獨立小面板（面板標籤 Our experiment · post hoc）「(ii), 12 views, step 500 → 10,000」：seed 0 −0.94 dB、seed 1 +0.47 dB、seed 2 +1.68 dB（約 +1.0 至 +2.4 s 逐列進場）；其下約 +2.9 s「pre-set rule: baseline must gain」「≥ 1 dB after first evaluation」；約 +3.4 s「ms per step」小卡「(i) 13.68 · (ii) 27.40」「(iii) 11.07 · (iii′) 13.41」（B_amend/final.csv，量到的事實）；約 +6.7 s（句內說到「can't measure」前）才在圖左下出現大字白底線「speed-up」「not measurable」與小字「step times, not a speed-up」（約 +8.0 s 變白）；不畫雙箭頭、不顯示倍數（outline 6:20）；主標籤 Our experiment · 3 seeds"
+ },
+ {
+  "id": "s07_11",
+  "seg": 7,
+  "en": "Post hoc, against one pass only: by step 500, both proposal versions had passed its final PSNR in every seed.",
+  "zh": "事後補加，只對單階段：到第 500 步，兩個 proposal 版本在每個 seed 都已經超過單階段模型的最終 PSNR。",
+  "say_en": "Post hoc, against one pass only: by step five hundred, both proposal versions had passed its final PSNR in every seed.",
+  "src": [
+   "judgement posthoc.B_vs_single.iii.n_seeds_reached_at_first_eval = 3；posthoc.B_vs_single.iii_prime.n_seeds_reached_at_first_eval = 3；n_seeds_not_reached = 0（兩者都是）",
+   "judgement posthoc.B_vs_single (post-hoc)：目標＝(i) 各 seed 最終步、12 張曲線視角的 psnr_all（23.10／23.46／23.28）；比較對象是單階段 (i)、不是 (ii)",
+   "不報倍數：ratio（約 23／約 20）落在第一個評估點，只是下界（SPEC §11.5）；不用 faster 之類的字",
+   "SPEC §11.5 引用規則（每次標「事後補加」）"
+  ],
+  "visual": "面板「step 500 · 12 views」，圖例 (iii)／(iii′)／「(i) final」；seed 0／1／2 三組（約 +1.3、+2.8、+4.3 s 依序進場）各有第 500 步 (iii) 與 (iii′) 的點與數字（25.72／26.39、25.33／26.57、25.91／26.41）和 (i) 最終 PSNR 的水平虛線（23.10／23.46／23.28；B_amend/curves.csv）；左上角延續上一句的單行「speed-up: not measurable」（白底線）；右上角標「post hoc · vs single pass · not a speed-up」；標籤 Our experiment · post hoc · after the fix（註明這些第 500 步數值來自修正後的 run）；(i) 的水平線用 (i) 的變體色（不用白虛線）。【2026-12-11 S5：原本掛在這裡的論文消融小卡（Table 2 無 proposal 列 24.26 vs 24.37、18.89 h vs 7.09 h）與 × 2.66 面板移除——這句只有約 8 秒，字量超過上限一倍以上，且 × 2.66 會搶過我們自己的 post hoc 結果；Table 2 的該列改在 s09_06 的 Table 2 重畫中高亮，× 2.66 不上畫面】"
+ },
+ {
+  "id": "s08_01",
+  "seg": 8,
+  "en": "With few views, the problem is ill-posed, showing up as floaters: small dense clouds that look like blur from other angles.",
+  "zh": "看過的角度不多的時候，問題是病態的，會表現成 floater：小塊濃密的雲，換個角度看就是一團模糊。",
+  "src": [
+   "facts §5 p.6（floaters 定義）；facts §1.3 p.2–3"
+  ],
+  "visual": "一條光線上的權重長條，兩列：「spread out」「compact」（同樣總權重），旁註「same total weight · along the ray: camera → far」；分三波進場（框與標籤→長條→列標籤）；右側字卡「Floaters／Background collapse」，旁白唸到 floaters 時「Floaters」變白；左框上 Illustration pill、右側字卡上 Paper · p.6 pill、右下出處 p.6"
+ },
+ {
+  "id": "s08_02",
+  "seg": 8,
+  "en": "And background collapse: distant surfaces turned into hazy clouds near the camera.",
+  "zh": "還有 background collapse：遠處的表面，被錯誤地重建成靠近相機的一團半透明霧。",
+  "src": [
+   "facts §5 p.6"
+  ],
+  "visual": "同一張字卡「Background collapse」變白（Floaters 退回灰）；左框長條換成兩列：「expected: weight at the far surface」（權重集中在遠處表面）與「collapsed: hazy weight near the camera」（近處一片霧狀權重）；標籤沿用（Illustration pill、Paper · p.6 pill、出處 p.6）"
+ },
+ {
+  "id": "s08_03",
+  "seg": 8,
+  "en": "The paper's remedy, a distortion loss, multiplies every pair of weights on a ray by their distance apart, and sums.",
+  "zh": "論文的解法是 distortion loss：把光線上每一對權重互乘，再乘上它們相距多遠，然後全部加起來。",
+  "src": [
+   "facts §5 p.6 (Eq. 14)"
+  ],
+  "visual": "Eq. 14 積分形式以 MathTex 顯示，三處括號標註：「every pair of weights」「distance apart」「sum」；標籤 Paper · Eq. 14–15, p.6，出處 Eq. 14, p.6"
+ },
+ {
+  "id": "s08_04",
+  "seg": 8,
+  "en": "It is smallest when the weight sits in one tight spot, or is zero.",
+  "zh": "當權重集中在一個很小的地方，或是全部為零的時候，它最小。",
+  "src": [
+   "facts §5 p.6（minimized by w = 0 or consolidating weights）",
+   "facts §5 p.6 (Eq. 15)"
+  ],
+  "visual": "兩條光線並排（Illustration）：左「one tight spot」權重集中成一束窄長條，右「all weights zero」；上方接 Eq. 15（MathTex，Paper · Eq. 14–15, p.6，出處 Eq. 15, p.6），兩處大括號標「midpoint distances」「interval widths」。原先預計放在此句的 Eq. 14→15 轉換與 D4 小圖改到 s08_05 的 D4 面板（見該句）。"
+ },
+ {
+  "id": "s08_05",
+  "seg": 8,
+  "en": "In the paper's one-scene ablation, PSNR barely moved: 24.41 without the loss, 24.37 with it; floaters show in the depth maps.",
+  "zh": "論文在單一場景的消融實驗裡，PSNR 幾乎沒變：沒有這個 loss 是 24.41，有的話是 24.37；差別出現在深度圖的 floater。",
+  "say_en": "In the paper's one-scene ablation, PSNR barely moved: twenty-four point four one without the loss, twenty-four point three seven with it; floaters show in the depth maps.",
+  "src": [
+   "facts §8.4 Table 2 B 列與 Complete Model p.8（24.41、24.37、ΔPSNR +0.04）",
+   "facts §8.4 B 列說明（does not substantially affect our metrics but results in floater artifacts）"
+  ],
+  "visual": "左上對照卡（獨立面板）：「Paper's ablation (bicycle scene)」，「without L_dist 24.41 dB」「with L_dist 24.37 dB」（兩數白粗加底線），小字「floaters show in the depth maps, not in PSNR」（旁白唸到 depth maps 時，約 9.4 s，「depth maps」加白底線、該兩行小字轉白）；標籤 Redrawn from · Table 2, p.8。左下 Our reading 卡一行：「w_s = w / width」（原「(paper: height = w)」於 S7 刪字，見 script.notes.md），標籤 Our reading（toy 兩數 0.2767／0.0318 與「1,000 random histograms」副標已刪）。右側 D4 面板只放數字（不畫分布圖），分波進場：「divided-by-width reading: within 0.004%」→「flat reading: ~99% off (median)」→「post hoc grid」（S7 刪字：原「aligned grid, chosen after equal-width failed」縮成 3 字的事後選格揭露）；標籤 Computed（D/eq15_check.csv，D.eq15_ok = true）；格子揭露不寫 4096。"
+ },
+ {
+  "id": "s08_06",
+  "seg": 8,
+  "en": "Experiment C: 10 photos or 120, with loss weight 0, the paper's 0.01, or 0.1.",
+  "zh": "實驗 C：用 10 張或 120 張照片，loss 權重是 0、論文的 0.01，或 0.1。",
+  "say_en": "Experiment C: ten photos or a hundred twenty, with loss weight zero, the paper's zero point zero one, or zero point one.",
+  "src": [
+   "SPEC §4（N ∈ {10, 120}；λ ∈ {0, 0.01, 0.1}）",
+   "facts §6.1 p.6–7（λ = 0.01）"
+  ],
+  "visual": "設定卡：兩個 N（N = 10、N = 120）乘三個 λ（0／0.01／0.1）的 2×3 格，右下「3 seeds each」，左下「our choice, not the paper's — except λ = 0.01」；λ = 0.01 欄另標 Paper · p.7；框上標籤 Illustration"
+ },
+ {
+  "id": "s08_07",
+  "seg": 8,
+  "en": "Floater mass is the share of a ray's weight in front of the true surface. These runs use the corrected annealing.",
+  "zh": "Floater 質量，是一條光線上落在真實表面前方的權重比例。這些訓練用的都是修正後的 annealing。",
+  "src": [
+   "SPEC §1.5（floater_front 的定義）",
+   "SPEC §11.2（C 的六個設定全部以修正版重訓）"
+  ],
+  "visual": "一條光線的權重剖面（N=120、λ=0，C_amend/ray_profiles.csv），GT 表面一條垂直虛線標「true surface t*=0.82」，表面前方的區域塗淡色並標「floater mass 0.15」，標題「floater mass = weight in front of the true surface」；腳註「C runs repeated after the 2026-12-11 amendment: corrected annealing (2,500 steps)」（保留到 s08_13 段尾）；標籤 Our experiment · seed 0"
+ },
+ {
+  "id": "s08_08",
+  "seg": 8,
+  "en": "With 10 photos, test PSNR was near 13 dB.",
+  "zh": "只有 10 張照片時，測試視角的 PSNR 約 13 dB。",
+  "say_en": "With ten photos, test PSNR was near thirteen dB.",
+  "src": [
+   "judgement C.N10.verdict = no_effect（C.primary）；C.N10.rel1_mean = 6.323527582996477e-05（0.0063%，捨入為 0 → about the same）",
+   "judgement C.N10.F0_mean = 0.9998476902643839；C.N10.F1_mean = 0.9999109109242758（≈ 1.0）",
+   "summary.md 〔C_amend/final.csv｜psnr_all｜n_views=10〕13.46 ± 0.08（λ = 0）、12.97 ± 0.30（λ = 0.01）、12.60 ± 0.07（λ = 0.1）",
+   "主對話 2026-12-11 指示：不把「模型沒訓練起來」當事實講，只講測試視角約 13 dB、權重幾乎全在表面前方（floater 指標飽和）；judgement C.N10.dpsnr1_mean = -0.494820306372052（−0.49 dB）只放畫面"
+  ],
+  "visual": "結果頁 N = 10：標題「Experiment C · 10 photos」，三欄 λ = 0／0.01／0.1，一列「test PSNR (dB)」13.46／12.97／12.60；此句只有 PSNR 一列，其餘到 s08_09；標籤 Our experiment · 10 training photos"
+ },
+ {
+  "id": "s08_09",
+  "seg": 8,
+  "en": "Nearly all weight sat in front of the surface: floater mass near 1.0 either way.",
+  "zh": "幾乎所有權重都落在表面前方：不管有沒有 loss，floater 質量都接近 1.0。",
+  "say_en": "Nearly all weight sat in front of the surface: floater mass near one point oh either way.",
+  "src": [
+   "judgement C.N10.verdict = no_effect（C.primary）；C.N10.rel1_mean = 6.323527582996477e-05（0.0063%，捨入為 0 → about the same）",
+   "judgement C.N10.F0_mean = 0.9998476902643839；C.N10.F1_mean = 0.9999109109242758（≈ 1.0）",
+   "summary.md 〔C_amend/final.csv｜psnr_all｜n_views=10〕13.46 ± 0.08（λ = 0）、12.97 ± 0.30（λ = 0.01）、12.60 ± 0.07（λ = 0.1）",
+   "主對話 2026-12-11 指示：不把「模型沒訓練起來」當事實講，只講測試視角約 13 dB、權重幾乎全在表面前方（floater 指標飽和）；judgement C.N10.dpsnr1_mean = -0.494820306372052（−0.49 dB）只放畫面"
+  ],
+  "visual": "同一畫面接長條：N = 10 三根長條「floater mass · mean ± SD (3 seeds)」（λ = 0、0.01、0.1：1.00／1.00／0.28，誤差線為 3 seeds 樣本標準差，C_amend/final.csv），右側三張 RGB 渲染縮圖（renders: view 4, seed 0；不放深度圖），λ = 0.1 長條旁小框：「mass moved behind the surface: 0.61–0.67」「foreground depth error 0.72 → 2.89」（C_amend/final.csv：mass_behind、fg_depth_rel_med）；標籤 Our experiment · 10 training photos"
+ },
+ {
+  "id": "s08_10",
+  "seg": 8,
+  "en": "Our reading: that measure is saturated, so it cannot show the loss's effect.",
+  "zh": "我們的解讀：這個指標已經飽和，所以看不出這個 loss 的作用。",
+  "src": [
+   "judgement C.N10.verdict = no_effect；解讀（our reading，非量到的事實）：floater_front_mean ≈ 1.0 已飽和；mass_behind 0.61–0.67、前景深度誤差 0.72→2.89（λ = 0.1，只放畫面，不說它移除了 floater）；C.N10.lam01_verdict = costs_quality 與 C.N10.F2_mean = 0.2760629206895828 只放畫面、不唸"
+  ],
+  "visual": "同一張畫面，接 callout「floater verdict: no effect」（由 judgement.json 的 C.primary 決定；與結果數字同一個 callout 樣式）、右下 Our reading 卡「10 photos: floater measure saturated (≈ 1.0)」（標籤 Our reading）、再一行小字「ΔPSNR −0.49 dB (λ=0.01 vs 0)」；標籤 Our experiment · 10 training photos"
+ },
+ {
+  "id": "s08_11",
+  "seg": 8,
+  "en": "With all 120 photos, floater mass at 0.01 was about 9% below that at 0, short of the 10% bar we set in advance.",
+  "zh": "用全部 120 張照片時，λ = 0.01 的 floater 質量比 λ = 0 約低 9%，沒有達到我們事先定的 10% 門檻。",
+  "say_en": "With all a hundred twenty photos, floater mass at zero point zero one was about nine percent below that at zero, short of the ten percent bar we set in advance.",
+  "src": [
+   "judgement C.N120.verdict = no_effect（C.secondary）；C.N120.rel1_mean = -0.09404280087948284 → 9.4% → 顯示取整數 9%（SPEC §8 顯示規則 2：捨入後的 9 未碰到 10% 門檻，不需多一位）；C.N120.n_seeds_rel1_le_m30 = 0",
+   "judgement C.N120.F0_mean = 0.10732016712427139；C.N120.F1_mean = 0.09727548807859421（0.107 → 0.097，畫面）",
+   "judgement C.N120.dpsnr1_mean = 0.3384013070377456（+0.34 dB，逐 seed +0.08／+0.67／+0.26，旁白不提；只放畫面（三 seed 樣本標準差 0.30 < 0.34，依補充固定規則 2 不標「雜訊內」））；逐 seed rel1 −6.2%／−11.0%／−11.0%（畫面）",
+   "SPEC §4（partly 門檻 rel1_mean ≤ −0.10，旁白稱「our 10% bar」）；補充固定規則 4（不講因果）"
+  ],
+  "visual": "N = 120 一組長條「floater mass · mean ± SD (3 seeds)」（0.107／0.097／0.449，C_amend/final.csv），三個 callout：「λ: 0 → 0.01」「0.107 → 0.097 (−9%)」「bar set in advance: −10%」，接「→ not reached: no effect」（判定由 judgement.json 的 C.secondary 決定），一行「per seed: −6.2% −11.0% −11.0%」；下排小字「ΔPSNR +0.34 dB (seeds +0.08 / +0.67 / +0.26)」；標籤 Our experiment · 3 seeds"
+ },
+ {
+  "id": "s08_12",
+  "seg": 8,
+  "en": "At 0.01 versus 0, the weights did tighten: the loss itself, per ray, was 63% lower with 10 photos, 36% with 120.",
+  "zh": "λ = 0.01 對 0，權重確實變緊了：這個 loss 本身在每條光線上的值，10 張時低了 63%，120 張時低了 36%。",
+  "say_en": "At zero point zero one versus zero, the weights did tighten: the loss itself, per ray, was sixty-three percent lower with ten photos, thirty-six with a hundred twenty.",
+  "src": [
+   "judgement C.N120.compact = true；C.N120.dist15_ratio = 0.6440708314723319 → (1 − ratio) × 100 = 35.593% → 36%",
+   "judgement C.N10.compact = true；C.N10.dist15_ratio = 0.3650221375174983 → 63.498% → 63%（量到的事實，旁白也唸）",
+   "summary.md 〔C_amend/final.csv｜dist15_mean｜λ = 0.01 對 λ = 0〕；SPEC §4（compact 門檻 ratio ≤ 0.8）；不說這是 loss「造成」"
+  ],
+  "visual": "標題「Experiment C · loss per ray (Eq. 15)」，圖例 λ=0／λ=0.01，警示行「loss value, not the floater test — both floater verdicts: no effect」（白粗，先於 63%／36% 出現）；兩列橫條：「10 photos」0.0826 → 0.0301（63% lower）、「120 photos」0.00341 → 0.00220（36% lower），小字「row bars scaled to λ=0 · % from unrounded values」（C_amend/final.csv 的 dist15_mean，＝公式 15）；標籤 Our experiment · mean of 3 seeds"
+ },
+ {
+  "id": "s08_13",
+  "seg": 8,
+  "en": "With 120 photos at 0.1, PSNR fell 7.05 dB, two seeds much worse.",
+  "zh": "120 張照片、λ 為 0.1 時，PSNR 平均降了 7.05 dB，其中兩個 seed 明顯變差。",
+  "say_en": "With a hundred twenty photos at zero point one, PSNR fell seven point oh five dB, two seeds much worse.",
+  "src": [
+   "judgement C.N120.dpsnr2_mean = -7.048617713536296 → 7.05（fell）",
+   "summary.md 〔C_amend/final.csv｜psnr_all｜n_views=120, lam=0.1〕21.64 ± 6.13；README 修正版重跑結果：逐 seed PSNR 20.59／16.11／28.22（λ = 0 的 seed 為 28.80／28.67／28.60），F 0.49／0.76／0.10",
+   "judgement C.N120.rel2_per_seed = [3.416817798311096, 6.382374453608755, -0.09510284662567085]（兩個 seed floater 質量變多，畫面）"
+  ],
+  "visual": "N = 120 的三根 λ 長條都留在畫面上（長條本身沒有額外強調），表頭「λ=0.1: seed／floater／ΔPSNR vs λ=0」，三列 seed 0／1／2：floater 0.49／0.76／0.10，ΔPSNR −8.21／−12.56／−0.37 dB（不放絕對 PSNR；旁白「two seeds much worse」時，約 5.0 s，兩個變差 seed 的 ΔPSNR 格轉白並加白底線＝實際的強調）；三個 callout：「mean ΔPSNR −7.05 dB」「2 of 3 seeds much worse」「seed 2: −0.37 dB」；標籤 Our experiment · 3 seeds（畫面標 dots: each seed）"
+ },
+ {
+  "id": "s09_01",
+  "seg": 9,
+  "en": "The paper's own data: nine scenes the authors captured, five outdoors, four indoors.",
+  "zh": "論文自己的資料：作者拍攝了九個場景，五個在戶外、四個在室內。",
+  "src": [
+   "facts §7.1 p.7"
+  ],
+  "visual": "Table 1 重畫（重新排版、不是截圖）：七列（NeRF (this paper's setup)、mip-NeRF、NeRF++、Stable View Synthesis、mip-NeRF w/bigger MLP、NeRF++ w/bigger MLPs、Our Model）三欄 PSNR／LPIPS／Time，標題「9 scenes: 5 outdoor, 4 indoor · 7 of N rows shown（N＝Table 1 全表列數）」，句尾 Our Model 列白粗、其他列淡化；標籤 Redrawn from · Table 1, p.7"
+ },
+ {
+  "id": "s09_02",
+  "seg": 9,
+  "en": "Versus mip-NeRF, PSNR rises from 24.04 to 27.69 dB.",
+  "zh": "對比 mip-NeRF，PSNR 從 24.04 升到 27.69 dB。",
+  "say_en": "Versus mip nerf, PSNR rises from twenty-four point zero four to twenty-seven point six nine dB.",
+  "src": [
+   "facts §8.2 Table 1 p.7"
+  ],
+  "visual": "mip-NeRF 列轉白粗，兩個 callout 依序進場：「PSNR 24.04 → 27.69 dB」「LPIPS 0.441 → 0.237」；標籤沿用 Redrawn from"
+ },
+ {
+  "id": "s09_03",
+  "seg": 9,
+  "en": "Training takes 2.17 times longer, 6.89 hours against 3.17, on a 32-core TPU.",
+  "zh": "訓練時間是 2.17 倍，6.89 小時對 3.17 小時，是在 32 核心的 TPU 上量的。",
+  "say_en": "Training takes two point one seven times longer, six point eight nine hours against three point one seven, on a thirty-two-core TPU.",
+  "src": [
+   "facts §8.2 Table 1 p.7（6.89、3.17）",
+   "facts §8.2【自算】6.89 / 3.17 = 2.1735；facts §6.2（TPU v2 32 cores）",
+   "facts §8.2 Table 1 與文字 p.7（26.19、26.39；∼3× slower）",
+   "facts §8.2【自算】22.71/6.89 = 3.30、19.88/6.89 = 2.89"
+  ],
+  "visual": "表格清場後兩條長條「mip-NeRF 3.17 h」「Our Model 6.89 h」（標題「training time (hours)」）與右邊「parameters」欄 9.9M／0.7M（Table 1；Table 2 寫 9.0M，facts §13.5），標籤 Redrawn from · Table 1, p.7；「× 2.17（6.89 ÷ 3.17）」做成獨立小面板，標籤 Computed；下方純文字「TPU v2, 32 cores (paper's setup)」於句尾進場。原 s09_04 的兩個 bigger 列高亮已刪，畫面不再出現。"
+ },
+ {
+  "id": "s09_04",
+  "seg": 9,
+  "en": "Now the headline: squared error down 57%, though the paper never says how it computed that.",
+  "zh": "現在來看主打數字：均方誤差降了 57%，但論文從來沒有說它是怎麼算的。",
+  "say_en": "Now the headline: squared error down fifty-seven percent, though the paper never says how it computed that.",
+  "src": [
+   "facts §8.3 p.1, p.7, p.8（論文沒寫算法）"
+  ],
+  "visual": "清場後標題「The paper does not say how 57% is computed」（句中加白底線）；標籤 Computed；出處「numbers from pp.1, 7, 17 (Tables 1, 5)」為純文字小字"
+ },
+ {
+  "id": "s09_05",
+  "seg": 9,
+  "en": "We can reproduce it from the means: a 3.65 dB PSNR gap means 0.43 times the squared error.",
+  "zh": "我們可以用平均重現它：平均 PSNR 差 3.65 dB，代表均方誤差變成約 0.43 倍。",
+  "say_en": "We can reproduce it from the means: a three point six five dB PSNR gap means zero point four three times the squared error.",
+  "src": [
+   "facts §8.3【自算】27.69 − 24.04 = 3.65；10^(−0.365) = 0.4315（旁白取 0.43）；56.85%（旁白取 57%）"
+  ],
+  "visual": "三行算式依序進場：「27.69 − 24.04 = 3.65 dB」→「MSE ratio 10^(−0.365) = 0.4315」→「56.85% ≈ 57%」；句尾約 2.5 s 起 9 點小圖（逐場景 MSE 降幅，灰點）開始進場：軸 0–100%、標題「per-scene MSE cut, 9 scenes」，最低點標「treehill 31.77%」、最高點標「bonsai 76.72%」；句尾約 0.6 s 前再進 57% 與「mean of the 9 MSEs: 48.57% lower」兩個白刻度；標籤 Computed"
+ },
+ {
+  "id": "s09_06",
+  "seg": 9,
+  "en": "That is 57% less.",
+  "zh": "也就是少了約 57%。",
+  "say_en": "That is fifty-seven percent less.",
+  "src": [
+   "facts §8.3【自算】27.69 − 24.04 = 3.65；10^(−0.365) = 0.4315（旁白取 0.43）；56.85%（旁白取 57%）"
+  ],
+  "visual": "與上一句同畫面；只做「56.85% ≈ 57%」加白底線的強調；9 點小圖與兩個白刻度已在 s09_05 尾段進場並停到 s09_06 結束（48.57% 先平均 9 個場景的 MSE 再算降幅；9 個降幅的平均是 54.55%，不上畫面）。Table 2 整表重畫取消：H 列在 s05_08、B 列在 s08_05、D 列（無 proposal）在 s10_04 記分卡的論文對照小字；標籤 Computed"
+ },
+ {
+  "id": "s09_07",
+  "seg": 9,
+  "en": "One metric it loses: on LPIPS, a perceptual error score where lower is better, Stable View Synthesis gets 0.211 against 0.237.",
+  "zh": "有一項沒贏：LPIPS（感知誤差分數，越低越好）上，Stable View Synthesis 是 0.211，對 0.237。",
+  "say_en": "One metric it loses: on L P I P S, a perceptual error score where lower is better, Stable View Synthesis gets zero point two one one against zero point two three seven.",
+  "src": [
+   "facts §8.2 Table 1 與文字 p.7（0.211、0.237；This may be due to SVS being supervised to minimize an LPIPS-like perceptual loss）",
+   "facts §8.6【自算】逐場景 SVS 在 8 個場景 LPIPS 較低（只上畫面）"
+  ],
+  "visual": "清場換成 LPIPS 對照：標題「LPIPS ↓ lower is better」，左「Stable View Synthesis 0.211」、右「Our Model 0.237」（大字白粗），下方一行「SVS is lower in 8 of 9 scenes (Table 5, p.17)」自帶 Computed pill；標籤 Paper · Table 1 and text, p.7"
+ },
+ {
+  "id": "s09_08",
+  "seg": 9,
+  "en": "The authors suspect that is because it was trained on an LPIPS-like objective.",
+  "zh": "作者推測，那是因為它訓練時用了類似 LPIPS 的目標函數。",
+  "say_en": "The authors suspect that is because it was trained on an L P I P S-like objective.",
+  "src": [
+   "facts §8.2 Table 1 與文字 p.7（0.211、0.237；This may be due to SVS being supervised to minimize an LPIPS-like perceptual loss）",
+   "facts §8.6【自算】逐場景 SVS 在 8 個場景 LPIPS 較低（只上畫面）"
+  ],
+  "visual": "同畫面，下方引文兩行「This may be due to SVS being supervised to directly minimize an LPIPS-like perceptual loss …」，句中「LPIPS-like」加白底線；標籤 Paper"
+ },
+ {
+  "id": "s10_01",
+  "seg": 10,
+  "en": "The paper never mentions Instant-NGP; how the two compare is our question, not the authors'.",
+  "zh": "論文完全沒有提到 Instant-NGP；兩者怎麼比，是我們的問題，不是作者的。",
+  "say_en": "The paper never mentions Instant N G P; how the two compare is our question, not the authors'.",
+  "src": [
+   "facts §9.3（全文無 instant、hash、grid）",
+   "facts §11 p.8（Limitations：thin structures；離中心太遠品質下降、訓練數小時只上畫面）",
+   "facts §13 items 10、13、15、2"
+  ],
+  "visual": "標題「Not in the paper:」下方四行清單：「rendering speed」「variance across runs」「sensitivity of λ, a, b」「values of t_n, t_f, L」，再一行「and no mention of Instant-NGP」（句中 Instant-NGP 加白底線）；標籤 Paper · full text（論文 18 頁，搜尋範圍是全文）；原旁白後半（論文自述限制、無重複實驗）不上畫面，三張自述限制小卡取消"
+ },
+ {
+  "id": "s10_02",
+  "seg": 10,
+  "en": "Our scoreboard comes from a tiny version: a hash grid, one synthetic scene, three seeds.",
+  "zh": "我們的記分卡來自一個縮小版：hash grid、一個合成場景、三個 seed。",
+  "src": [
+   "SPEC §1.3、§1.6（hash grid field、1 個合成場景、3 seeds）",
+   "judgement A.steps = 10000（每次訓練 10,000 步，只上畫面）"
+  ],
+  "visual": "記分卡三列空格，列名：「Contraction + disparity spacing」「Proposal network」「Distortion loss」；下方免責聲明「ours: scaled-down, hash grid, synthetic scene, 3 seeds — not a replacement for the paper's results」（句中 hash grid、synthetic scene、three seeds 依序加白底線，整個記分卡期間不離場）；標籤 Our experiment（第一列列名一律寫「Contraction + disparity spacing」，與 s10_03 一致）"
+ },
+ {
+  "id": "s10_03",
+  "seg": 10,
+  "en": "Contraction and disparity spacing, together, held up in our setup: background PSNR up 5.84 dB, but foreground depth error was 1.26 times the best box's.",
+  "zh": "Contraction 加視差間距（兩者一起）在我們的設定裡站得住腳：背景 PSNR 多了 5.84 dB，但前景深度誤差是最好盒子的 1.26 倍。",
+  "say_en": "Contraction and disparity spacing, together, held up in our setup: background PSNR up five point eight four dB, but foreground depth error was one point two six times the best box's.",
+  "src": [
+   "judgement A.verdict = helps；A.bg_gain_db_mean = 5.835；A.fg_depth_ok = false；A.fg_depth_ratio = 1.259",
+   "outline 記分卡固定措辭（held up in our setup）",
+   "SPEC §8 補充固定規則 4（A 的變體同時改了 contraction 與 disparity 取樣，只能說「這組設定一起」）"
+  ],
+  "visual": "記分卡第一列（列名「Contraction + disparity spacing」）填入 verdict「held up in our setup」；兩個 callout「+5.84 dB／background PSNR」「× 1.26／foreground depth error vs best box」（兩數依旁白加白底線）；標籤 Our experiment"
+ },
+ {
+  "id": "s10_04",
+  "seg": 10,
+  "en": "Proposal network: speed-up not measurable; 3.94 dB above the baseline, which varied by seed.",
+  "zh": "Proposal network：加速無法量測；比基準高 3.94 dB，但那個基準每個 seed 不一樣。",
+  "say_en": "Proposal network: speed-up not measurable; three point nine four dB above the baseline, which varied by seed.",
+  "src": [
+   "judgement B.speed_verdict = null（reason baseline_not_trained）→ 固定短語「speed-up not measurable」",
+   "judgement B.quality = iii_better；B.final_gap_db = 3.9434342923804167 → 3.94；B.final_gap_db_per_seed = [7.09, 3.29, 1.45]（畫面）",
+   "outline 第 10 段記分卡固定措辭"
+  ],
+  "visual": "記分卡第二列：verdict「speed-up not measurable」；callout「+3.94 dB／vs coarse+fine, mean of 3 seeds」與「+7.09 / +3.29 / +1.45／per seed」；小字「after our post hoc fix · original run: 13.81 dB」（與 +3.94 同進同出）；不填倍數；句尾另一行論文對照小字：「paper, Table 2 (bicycle): without it 18.89 h vs 7.09 h, 24.26 vs 24.37 dB」，自帶 Paper · p.7–8 標示，與我們的結果分行、字級不大於我們的小字，不寫 × 2.66，不寫單次實驗的說法（論文沒有這樣寫）；標籤 Our experiment"
+ },
+ {
+  "id": "s10_05",
+  "seg": 10,
+  "en": "Distortion loss: no effect past our bar; with 10 photos our measure was saturated, and with 120, floater mass fell about 9%.",
+  "zh": "Distortion loss：沒有超過我們事先門檻的效果；10 張照片時我們的指標已飽和，120 張時 floater 質量約降了 9%。",
+  "say_en": "Distortion loss: no effect past our bar; with ten photos our measure was saturated, and with a hundred twenty, floater mass fell about nine percent.",
+  "src": [
+   "judgement C.primary = no_effect → 固定短語「no visible effect」；C.secondary = no_effect",
+   "judgement C.N10.rel1_mean = 6.323527582996477e-05（約 0，畫面「≈ 1.0 either way」）；C.N120.rel1_mean = -0.09404280087948284 → 9.4% → 顯示 9%",
+   "summary.md 〔C_amend/final.csv｜psnr_all｜n_views=10〕約 13 dB；outline 第 10 段記分卡固定措辭；補充固定規則 4",
+   "judgement C.primary = no_effect 的固定短語「no visible effect」改寫為「no effect past our bar」（避免與「fell about 9%」自相矛盾）"
+  ],
+  "visual": "記分卡第三列：verdict「no effect past our bar」（C.primary = no_effect，C.secondary = no_effect）；兩行小字「10 photos: floater mass ≈ 1.0 either way (saturated)」「PSNR ≈ 13 dB」；「120 photos: floater mass」下接 callout「−9% (bar: −10%)」（−9% 與 verdict 同級、停留不短於 verdict；「saturated」指 N=10 的 floater 指標，不是 PSNR）；標籤 Our experiment"
+ },
+ {
+  "id": "s10_06",
+  "seg": 10,
+  "en": "Our limits: contraction and spacing moved together, our fix came after a failure, and the opening clip used the original annealing schedule.",
+  "zh": "我們的限制：contraction 和間距是一起動的、修正是在失敗之後才做的，而且片頭那段影片用的是原本的 annealing 時程。",
+  "src": [
+   "SPEC §8 補充固定規則 4",
+   "SPEC §11.2（hero 不重跑，仍是原時程）",
+   "hero/meta.json steps = 20000（畫面小字寫 20,000 steps）"
+  ],
+  "visual": "記分卡清場後的卡片，標題「our limits」，四行對應旁白：「contraction + spacing: changed together」「fix chosen after a failed run (post hoc)」「opening clip: 20,000 steps, original annealing」「hash grid · 1 synthetic scene · 3 seeds」；標籤 Illustration"
+ },
+ {
+  "id": "s10_07",
+  "seg": 10,
+  "en": "Our reading: nobody made infinity cheaper; the paper just chose where the budget gets spent.",
+  "zh": "我們的讀法：沒有人讓無限遠變便宜，論文只是選擇了預算要花在哪裡。",
+  "src": [
+   "our reading"
+  ],
+  "visual": "三張卡（contraction／proposal network／distortion loss）縮回片頭的三個預算問題，下方各接箭頭與一行問句「Where does space go?」「Where do samples go?」「How is weight spread?」（空間綠、取樣紅、權重黃）；標籤 Our reading"
+ },
+ {
+  "id": "s10_08",
+  "seg": 10,
+  "en": "Next episode: 3D Gaussian Splatting. Papers and sources are in the description.",
+  "zh": "下一集：3D Gaussian Splatting。論文與出處都放在資訊欄。",
+  "say_en": "Next episode: three D Gaussian Splatting. Papers and sources are in the description.",
+  "src": [
+   "下一集主題由主對話指定（佇列下一集是 3D Gaussian Splatting；不承諾日期）"
+  ],
+  "visual": "字卡「Next: 3D Gaussian Splatting」（標籤 Illustration）；接出處卡（唯一不帶標籤的元素，停到結尾）：Barron et al. Mip-NeRF 360 arXiv:2111.12077 v3 (2022-03-25)；前兩集 NeRF arXiv:2003.08934、Instant-NGP arXiv:2201.05989；論文圖表皆為重畫；本片未使用作者的程式碼、權重、資料或圖片"
+ }
+]

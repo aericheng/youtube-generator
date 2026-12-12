@@ -1,0 +1,21 @@
+{
+ "D.contract_ok": true,
+ "D.s_space": "disparity_uniform",
+ "D.kalman_accurate_small": false,
+ "D.kalman_visible_error_large": true,
+ "D.kalman_worst": {
+  "r_mu": 1.0,
+  "eps": 1.0,
+  "dir": "diag",
+  "cov_rel_err": 2.435995537942531
+ },
+ "D.kalman_cov_err_small_max": 0.2571481052271026,
+ "D.kalman_cov_err_large_max": 2.435995537942531,
+ "D.eq15_ok": true,
+ "D.eq15_toy_matches_facts": true,
+ "D.eq15_max_rel_err": 3.1342493301647495e-05,
+ "D.eq15_literal_median_rel_diff": 0.9903750002733904,
+ "D.prop_toy_same_max_loss": 7.70371785161948e-33,
+ "D.prop_toy_frac_positive_16of20": 0.26,
+ "D.prop_toy_ok": false
+}

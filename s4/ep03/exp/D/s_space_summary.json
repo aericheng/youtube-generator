@@ -1,0 +1,19 @@
+{
+ "t_n": 0.2,
+ "t_f": 1000.0,
+ "n": 64,
+ "s_space_uniformity": 1.000000000000017,
+ "frac_t_le_1": 0.796875,
+ "frac_t_le_10": 0.984375,
+ "frac_t_le_100": 1.0,
+ "max_t": 24.965866978740006,
+ "frac_t_le_1_tlinear": 0.0,
+ "frac_t_le_10_tlinear": 0.015625,
+ "frac_t_le_100_tlinear": 0.09375,
+ "max_t_tlinear": 992.1890625,
+ "n_in_central_group_range_0p55_1p25": 13,
+ "n_in_central_group_range_tlinear": 0,
+ "n_t_gt_3p5": 4,
+ "n_t_gt_3p5_tlinear": 64,
+ "D.s_space": "disparity_uniform"
+}

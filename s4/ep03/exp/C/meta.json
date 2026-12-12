@@ -1,0 +1,61 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "steps": 10000,
+ "batch_rays": 4096,
+ "resolution": 256,
+ "lams": [
+  0.0,
+  0.01,
+  0.1
+ ],
+ "n_views": [
+  10,
+  120
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "recon_views": [
+  1,
+  8,
+  17,
+  20
+ ],
+ "floater_view_n10": 18,
+ "probe_stride": 1,
+ "runs": {
+  "N10_lam0": [
+   "c_prop16_lam0_N10_s0",
+   "c_prop16_lam0_N10_s1",
+   "c_prop16_lam0_N10_s2"
+  ],
+  "N10_lam0.01": [
+   "c_prop16_lam0.01_N10_s0",
+   "c_prop16_lam0.01_N10_s1",
+   "c_prop16_lam0.01_N10_s2"
+  ],
+  "N10_lam0.1": [
+   "c_prop16_lam0.1_N10_s0",
+   "c_prop16_lam0.1_N10_s1",
+   "c_prop16_lam0.1_N10_s2"
+  ],
+  "N120_lam0": [
+   "c_prop16_lam0_N120_s0",
+   "c_prop16_lam0_N120_s1",
+   "c_prop16_lam0_N120_s2"
+  ],
+  "N120_lam0.01": [
+   "c_prop16_lam0.01_N120_s0",
+   "c_prop16_lam0.01_N120_s1",
+   "c_prop16_lam0.01_N120_s2"
+  ],
+  "N120_lam0.1": [
+   "c_prop16_lam0.1_N120_s0",
+   "c_prop16_lam0.1_N120_s1",
+   "c_prop16_lam0.1_N120_s2"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+2026-12-11 17:19:18 started job pid 687335
+2026-12-11 17:24:18 gpu_used_mib=3669 free_ram_kb=22372612
+2026-12-11 17:29:19 gpu_used_mib=5296 free_ram_kb=21921512
+2026-12-11 17:34:20 gpu_used_mib=5269 free_ram_kb=22080868
+2026-12-11 17:39:20 gpu_used_mib=3450 free_ram_kb=22216332
+2026-12-11 17:44:21 gpu_used_mib=3500 free_ram_kb=21593156
+2026-12-11 17:49:21 gpu_used_mib=8905 free_ram_kb=21657588
+2026-12-11 17:54:22 gpu_used_mib=3385 free_ram_kb=21418332
+2026-12-11 17:59:22 gpu_used_mib=3507 free_ram_kb=21232464
+2026-12-11 18:04:23 gpu_used_mib=3617 free_ram_kb=21107904
+2026-12-11 18:09:24 gpu_used_mib=3680 free_ram_kb=21093872
+2026-12-11 18:14:24 gpu_used_mib=3701 free_ram_kb=21767456
+2026-12-11 18:19:24 job exit code 0

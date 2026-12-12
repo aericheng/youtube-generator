@@ -1,0 +1,616 @@
+[13:45:48] === run_all --stage B,C,hero,summary  code {'scene.py': '4fc4164fe76069d08f9a81e192d6fc090625aebf5a46a002a77a569c002ec796', 'field.py': '5921dcc9a1d72da8dc05308267bf796ad5ac53f5c7ab3ae7730f622eae66ca2f', 'render3.py': '89dd326fd940c3af1800b5ab89ded9f16b045c00e92ab9e366fa2a5852fe1857'}
+[13:45:48] --- stage B start
+[13:45:48] [cache] c_single_S64_s0: final PSNR 23.052 dB
+[13:45:48] [cache] c_single_S64_s1: final PSNR 23.322 dB
+[13:45:48] [cache] c_single_S64_s2: final PSNR 23.104 dB
+[13:45:50] [run] c_cf_s0: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'cf', 'precision': 'bf16', 'S_c': 32, 'S_f_new': 64}  params={'encoding': 22893280, 'mlp': 19238, 'big': 11456259, 'cheap': 11456259}
+[13:46:08]   c_cf_s0 step   500 wall    14.3s loss 0.0749 PSNR 23.04 fg 19.66 bg 23.66
+[13:46:25]   c_cf_s0 step  1000 wall    28.2s loss 0.0656 PSNR 22.55 fg 19.56 bg 22.99
+[13:46:42]   c_cf_s0 step  1500 wall    42.0s loss 0.0652 PSNR 22.27 fg 19.12 bg 22.68
+[13:46:59]   c_cf_s0 step  2000 wall    55.8s loss 0.0637 PSNR 22.04 fg 18.96 bg 22.43
+[13:47:16]   c_cf_s0 step  2500 wall    69.5s loss 0.0576 PSNR 22.03 fg 18.84 bg 22.47
+[13:47:33]   c_cf_s0 step  3000 wall    83.3s loss 0.0562 PSNR 22.04 fg 18.83 bg 22.49
+[13:47:50]   c_cf_s0 step  3500 wall    97.0s loss 0.0519 PSNR 22.13 fg 18.48 bg 22.65
+[13:48:06]   c_cf_s0 step  4000 wall   110.7s loss 0.0514 PSNR 22.04 fg 18.18 bg 22.60
+[13:48:23]   c_cf_s0 step  4500 wall   124.4s loss 0.0538 PSNR 22.17 fg 18.47 bg 22.71
+[13:48:40]   c_cf_s0 step  5000 wall   138.2s loss 0.0496 PSNR 22.11 fg 18.18 bg 22.70
+[13:48:57]   c_cf_s0 step  5500 wall   151.9s loss 0.0484 PSNR 22.22 fg 18.37 bg 22.79
+[13:49:14]   c_cf_s0 step  6000 wall   165.6s loss 0.0476 PSNR 22.20 fg 18.19 bg 22.83
+[13:49:31]   c_cf_s0 step  6500 wall   179.3s loss 0.0500 PSNR 22.16 fg 18.18 bg 22.78
+[13:49:48]   c_cf_s0 step  7000 wall   193.0s loss 0.0467 PSNR 22.26 fg 18.33 bg 22.85
+[13:50:05]   c_cf_s0 step  7500 wall   206.8s loss 0.0486 PSNR 22.19 fg 18.48 bg 22.74
+[13:50:22]   c_cf_s0 step  8000 wall   220.5s loss 0.0469 PSNR 22.19 fg 18.08 bg 22.85
+[13:50:39]   c_cf_s0 step  8500 wall   234.2s loss 0.0478 PSNR 22.09 fg 17.97 bg 22.76
+[13:50:56]   c_cf_s0 step  9000 wall   247.9s loss 0.0450 PSNR 22.22 fg 17.92 bg 22.95
+[13:51:13]   c_cf_s0 step  9500 wall   261.7s loss 0.0443 PSNR 22.21 fg 18.04 bg 22.89
+[13:51:48] [done] c_cf_s0: final PSNR 21.704 (fg 17.56 bg 22.44) F=0.3535  27.15 ms/step  peak 2358 MiB  wall 275s  eval+probe 19s
+[13:51:49] [run] c_cf_s1: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'cf', 'precision': 'bf16', 'S_c': 32, 'S_f_new': 64}  params={'encoding': 22893280, 'mlp': 19238, 'big': 11456259, 'cheap': 11456259}
+[13:52:06]   c_cf_s1 step   500 wall    14.1s loss 0.0720 PSNR 25.24 fg 20.32 bg 26.57
+[13:52:23]   c_cf_s1 step  1000 wall    28.0s loss 0.0619 PSNR 25.88 fg 20.67 bg 27.32
+[13:52:40]   c_cf_s1 step  1500 wall    42.0s loss 0.0619 PSNR 25.85 fg 20.77 bg 27.09
+[13:52:58]   c_cf_s1 step  2000 wall    55.9s loss 0.0564 PSNR 25.76 fg 20.57 bg 26.94
+[13:53:15]   c_cf_s1 step  2500 wall    69.8s loss 0.0556 PSNR 25.82 fg 20.59 bg 27.05
+[13:53:32]   c_cf_s1 step  3000 wall    83.7s loss 0.0554 PSNR 25.79 fg 20.53 bg 26.99
+[13:53:49]   c_cf_s1 step  3500 wall    97.7s loss 0.0524 PSNR 25.84 fg 20.75 bg 27.01
+[13:54:06]   c_cf_s1 step  4000 wall   111.5s loss 0.0528 PSNR 25.68 fg 20.64 bg 26.80
+[13:54:23]   c_cf_s1 step  4500 wall   125.4s loss 0.0521 PSNR 25.59 fg 20.36 bg 26.75
+[13:54:40]   c_cf_s1 step  5000 wall   139.2s loss 0.0497 PSNR 25.63 fg 20.45 bg 26.77
+[13:54:57]   c_cf_s1 step  5500 wall   153.1s loss 0.0514 PSNR 25.48 fg 20.30 bg 26.61
+[13:55:14]   c_cf_s1 step  6000 wall   167.0s loss 0.0489 PSNR 25.57 fg 20.40 bg 26.75
+[13:55:31]   c_cf_s1 step  6500 wall   180.8s loss 0.0492 PSNR 25.49 fg 20.37 bg 26.59
+[13:55:48]   c_cf_s1 step  7000 wall   194.7s loss 0.0453 PSNR 25.59 fg 20.56 bg 26.70
+[13:56:05]   c_cf_s1 step  7500 wall   208.5s loss 0.0478 PSNR 25.55 fg 20.50 bg 26.71
+[13:56:23]   c_cf_s1 step  8000 wall   222.4s loss 0.0492 PSNR 25.48 fg 20.63 bg 26.52
+[13:56:40]   c_cf_s1 step  8500 wall   236.3s loss 0.0468 PSNR 25.51 fg 20.42 bg 26.65
+[13:56:57]   c_cf_s1 step  9000 wall   250.2s loss 0.0474 PSNR 25.62 fg 20.59 bg 26.74
+[13:57:14]   c_cf_s1 step  9500 wall   264.1s loss 0.0476 PSNR 25.58 fg 20.67 bg 26.68
+[13:57:49] [done] c_cf_s1: final PSNR 25.380 (fg 20.41 bg 26.51) F=0.1458  27.52 ms/step  peak 2361 MiB  wall 278s  eval+probe 19s
+[13:57:50] [run] c_cf_s2: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'cf', 'precision': 'bf16', 'S_c': 32, 'S_f_new': 64}  params={'encoding': 22893280, 'mlp': 19238, 'big': 11456259, 'cheap': 11456259}
+[13:58:07]   c_cf_s2 step   500 wall    14.1s loss 0.0721 PSNR 25.37 fg 20.55 bg 26.84
+[13:58:24]   c_cf_s2 step  1000 wall    28.0s loss 0.0623 PSNR 26.17 fg 20.90 bg 27.94
+[13:58:41]   c_cf_s2 step  1500 wall    42.0s loss 0.0615 PSNR 26.48 fg 21.04 bg 28.35
+[13:58:59]   c_cf_s2 step  2000 wall    56.0s loss 0.0563 PSNR 26.74 fg 20.95 bg 28.88
+[13:59:16]   c_cf_s2 step  2500 wall    69.9s loss 0.0551 PSNR 26.70 fg 21.16 bg 28.75
+[13:59:33]   c_cf_s2 step  3000 wall    83.8s loss 0.0527 PSNR 26.83 fg 21.11 bg 28.95
+[13:59:50]   c_cf_s2 step  3500 wall    97.7s loss 0.0521 PSNR 26.88 fg 21.12 bg 29.02
+[14:00:07]   c_cf_s2 step  4000 wall   111.7s loss 0.0497 PSNR 26.90 fg 21.30 bg 29.03
+[14:00:24]   c_cf_s2 step  4500 wall   125.6s loss 0.0504 PSNR 27.08 fg 21.35 bg 29.37
+[14:00:41]   c_cf_s2 step  5000 wall   139.6s loss 0.0499 PSNR 27.12 fg 21.40 bg 29.40
+[14:00:59]   c_cf_s2 step  5500 wall   153.5s loss 0.0496 PSNR 27.00 fg 21.21 bg 29.25
+[14:01:16]   c_cf_s2 step  6000 wall   167.5s loss 0.0462 PSNR 26.82 fg 20.90 bg 29.13
+[14:01:33]   c_cf_s2 step  6500 wall   181.4s loss 0.0460 PSNR 27.01 fg 21.31 bg 29.34
+[14:01:50]   c_cf_s2 step  7000 wall   195.3s loss 0.0464 PSNR 26.96 fg 21.17 bg 29.31
+[14:02:07]   c_cf_s2 step  7500 wall   209.2s loss 0.0443 PSNR 27.14 fg 21.42 bg 29.39
+[14:02:24]   c_cf_s2 step  8000 wall   223.0s loss 0.0473 PSNR 26.98 fg 21.27 bg 29.25
+[14:02:41]   c_cf_s2 step  8500 wall   236.9s loss 0.0486 PSNR 27.12 fg 21.35 bg 29.38
+[14:02:58]   c_cf_s2 step  9000 wall   250.8s loss 0.0456 PSNR 27.01 fg 21.08 bg 29.41
+[14:03:16]   c_cf_s2 step  9500 wall   264.9s loss 0.0438 PSNR 26.86 fg 21.15 bg 28.98
+[14:03:52] [done] c_cf_s2: final PSNR 27.152 (fg 21.39 bg 29.28) F=0.1206  27.53 ms/step  peak 2360 MiB  wall 279s  eval+probe 19s
+[14:03:52] [run] c_prop16_lam0_N120_s0: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:03:59]   c_prop16_lam0_N120_s0 step   500 wall     5.9s loss 0.2276 PSNR 14.25 fg 12.36 bg 14.33
+[14:04:06]   c_prop16_lam0_N120_s0 step  1000 wall    11.7s loss 0.2620 PSNR 14.15 fg 11.92 bg 14.26
+[14:04:13]   c_prop16_lam0_N120_s0 step  1500 wall    17.7s loss 0.2662 PSNR 13.96 fg 11.48 bg 14.09
+[14:04:20]   c_prop16_lam0_N120_s0 step  2000 wall    23.4s loss 0.2510 PSNR 14.00 fg 11.50 bg 14.13
+[14:04:27]   c_prop16_lam0_N120_s0 step  2500 wall    29.3s loss 0.2521 PSNR 13.80 fg 11.13 bg 13.95
+[14:04:34]   c_prop16_lam0_N120_s0 step  3000 wall    35.1s loss 0.2331 PSNR 13.74 fg 11.26 bg 13.87
+[14:04:41]   c_prop16_lam0_N120_s0 step  3500 wall    40.9s loss 0.2350 PSNR 13.69 fg 11.09 bg 13.84
+[14:04:48]   c_prop16_lam0_N120_s0 step  4000 wall    46.7s loss 0.2232 PSNR 13.71 fg 11.07 bg 13.86
+[14:04:56]   c_prop16_lam0_N120_s0 step  4500 wall    52.9s loss 0.2158 PSNR 13.70 fg 11.17 bg 13.85
+[14:05:03]   c_prop16_lam0_N120_s0 step  5000 wall    58.9s loss 0.1945 PSNR 13.69 fg 11.11 bg 13.83
+[14:05:10]   c_prop16_lam0_N120_s0 step  5500 wall    64.6s loss 0.2021 PSNR 13.70 fg 11.21 bg 13.84
+[14:05:17]   c_prop16_lam0_N120_s0 step  6000 wall    70.3s loss 0.1949 PSNR 13.63 fg 11.03 bg 13.79
+[14:05:24]   c_prop16_lam0_N120_s0 step  6500 wall    75.9s loss 0.1897 PSNR 13.57 fg 11.11 bg 13.71
+[14:05:31]   c_prop16_lam0_N120_s0 step  7000 wall    81.9s loss 0.1868 PSNR 13.54 fg 11.07 bg 13.68
+[14:05:38]   c_prop16_lam0_N120_s0 step  7500 wall    87.8s loss 0.1768 PSNR 13.63 fg 11.22 bg 13.76
+[14:05:45]   c_prop16_lam0_N120_s0 step  8000 wall    93.4s loss 0.1787 PSNR 13.55 fg 11.07 bg 13.70
+[14:05:52]   c_prop16_lam0_N120_s0 step  8500 wall    99.3s loss 0.1722 PSNR 13.50 fg 11.08 bg 13.63
+[14:05:59]   c_prop16_lam0_N120_s0 step  9000 wall   104.9s loss 0.1647 PSNR 13.59 fg 11.15 bg 13.72
+[14:06:05]   c_prop16_lam0_N120_s0 step  9500 wall   110.6s loss 0.1665 PSNR 13.62 fg 11.09 bg 13.76
+[14:06:27] [done] c_prop16_lam0_N120_s0: final PSNR 13.237 (fg 10.93 bg 13.43) F=0.9994  11.09 ms/step  peak 917 MiB  wall 116s  eval+probe 15s
+[14:06:27] [run] c_prop16_lam0_N120_s1: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:06:34]   c_prop16_lam0_N120_s1 step   500 wall     5.7s loss 0.1956 PSNR 14.24 fg 11.93 bg 14.37
+[14:06:41]   c_prop16_lam0_N120_s1 step  1000 wall    11.4s loss 0.2396 PSNR 14.02 fg 11.59 bg 14.16
+[14:06:48]   c_prop16_lam0_N120_s1 step  1500 wall    17.1s loss 0.2501 PSNR 14.01 fg 11.50 bg 14.15
+[14:06:54]   c_prop16_lam0_N120_s1 step  2000 wall    22.7s loss 0.2388 PSNR 13.95 fg 11.25 bg 14.12
+[14:07:01]   c_prop16_lam0_N120_s1 step  2500 wall    28.3s loss 0.2388 PSNR 13.82 fg 11.22 bg 13.98
+[14:07:08]   c_prop16_lam0_N120_s1 step  3000 wall    33.8s loss 0.2265 PSNR 13.82 fg 11.28 bg 13.97
+[14:07:15]   c_prop16_lam0_N120_s1 step  3500 wall    39.4s loss 0.2116 PSNR 13.76 fg 11.23 bg 13.91
+[14:07:21]   c_prop16_lam0_N120_s1 step  4000 wall    45.0s loss 0.2257 PSNR 13.73 fg 11.24 bg 13.87
+[14:07:28]   c_prop16_lam0_N120_s1 step  4500 wall    50.6s loss 0.2088 PSNR 13.67 fg 11.23 bg 13.80
+[14:07:35]   c_prop16_lam0_N120_s1 step  5000 wall    56.3s loss 0.2176 PSNR 13.77 fg 11.30 bg 13.90
+[14:07:42]   c_prop16_lam0_N120_s1 step  5500 wall    62.0s loss 0.2123 PSNR 13.68 fg 11.10 bg 13.83
+[14:07:49]   c_prop16_lam0_N120_s1 step  6000 wall    67.6s loss 0.2023 PSNR 13.72 fg 11.28 bg 13.85
+[14:07:55]   c_prop16_lam0_N120_s1 step  6500 wall    73.1s loss 0.2009 PSNR 13.67 fg 11.31 bg 13.79
+[14:08:02]   c_prop16_lam0_N120_s1 step  7000 wall    78.9s loss 0.1916 PSNR 13.63 fg 11.24 bg 13.76
+[14:08:09]   c_prop16_lam0_N120_s1 step  7500 wall    84.6s loss 0.2011 PSNR 13.74 fg 11.30 bg 13.87
+[14:08:16]   c_prop16_lam0_N120_s1 step  8000 wall    90.2s loss 0.1884 PSNR 13.68 fg 11.27 bg 13.81
+[14:08:23]   c_prop16_lam0_N120_s1 step  8500 wall    96.0s loss 0.1840 PSNR 13.69 fg 11.20 bg 13.83
+[14:08:30]   c_prop16_lam0_N120_s1 step  9000 wall   101.6s loss 0.1780 PSNR 13.65 fg 11.35 bg 13.77
+[14:08:36]   c_prop16_lam0_N120_s1 step  9500 wall   107.2s loss 0.1745 PSNR 13.63 fg 11.24 bg 13.76
+[14:08:58] [done] c_prop16_lam0_N120_s1: final PSNR 13.092 (fg 10.76 bg 13.28) F=1.0000  10.78 ms/step  peak 918 MiB  wall 113s  eval+probe 15s
+[14:08:58] [run] c_prop16_lam0_N120_s2: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:09:05]   c_prop16_lam0_N120_s2 step   500 wall     6.0s loss 0.2853 PSNR 15.88 fg 16.20 bg 15.81
+[14:09:12]   c_prop16_lam0_N120_s2 step  1000 wall    11.8s loss 0.3111 PSNR 16.00 fg 16.78 bg 15.90
+[14:09:19]   c_prop16_lam0_N120_s2 step  1500 wall    17.5s loss 0.2987 PSNR 16.19 fg 17.11 bg 16.10
+[14:09:26]   c_prop16_lam0_N120_s2 step  2000 wall    23.4s loss 0.2821 PSNR 16.15 fg 16.92 bg 16.08
+[14:09:33]   c_prop16_lam0_N120_s2 step  2500 wall    29.1s loss 0.2604 PSNR 16.01 fg 16.78 bg 15.94
+[14:09:40]   c_prop16_lam0_N120_s2 step  3000 wall    35.1s loss 0.2559 PSNR 15.98 fg 16.54 bg 15.93
+[14:09:47]   c_prop16_lam0_N120_s2 step  3500 wall    41.0s loss 0.2409 PSNR 15.91 fg 16.76 bg 15.84
+[14:09:55]   c_prop16_lam0_N120_s2 step  4000 wall    47.0s loss 0.2339 PSNR 15.89 fg 16.61 bg 15.81
+[14:10:02]   c_prop16_lam0_N120_s2 step  4500 wall    53.0s loss 0.2144 PSNR 15.87 fg 16.53 bg 15.80
+[14:10:09]   c_prop16_lam0_N120_s2 step  5000 wall    58.8s loss 0.2141 PSNR 15.79 fg 16.51 bg 15.72
+[14:10:16]   c_prop16_lam0_N120_s2 step  5500 wall    64.6s loss 0.2008 PSNR 15.82 fg 16.49 bg 15.74
+[14:10:23]   c_prop16_lam0_N120_s2 step  6000 wall    70.4s loss 0.2051 PSNR 15.79 fg 16.64 bg 15.72
+[14:10:30]   c_prop16_lam0_N120_s2 step  6500 wall    76.2s loss 0.1901 PSNR 15.84 fg 16.47 bg 15.76
+[14:10:37]   c_prop16_lam0_N120_s2 step  7000 wall    82.2s loss 0.1927 PSNR 15.85 fg 16.67 bg 15.77
+[14:10:44]   c_prop16_lam0_N120_s2 step  7500 wall    88.4s loss 0.1909 PSNR 15.77 fg 16.59 bg 15.69
+[14:10:51]   c_prop16_lam0_N120_s2 step  8000 wall    94.1s loss 0.1817 PSNR 15.78 fg 16.60 bg 15.70
+[14:10:58]   c_prop16_lam0_N120_s2 step  8500 wall    99.9s loss 0.1774 PSNR 15.76 fg 16.44 bg 15.68
+[14:11:05]   c_prop16_lam0_N120_s2 step  9000 wall   105.6s loss 0.1731 PSNR 15.61 fg 16.47 bg 15.53
+[14:11:12]   c_prop16_lam0_N120_s2 step  9500 wall   111.5s loss 0.1658 PSNR 15.70 fg 16.45 bg 15.62
+[14:11:34] [done] c_prop16_lam0_N120_s2: final PSNR 15.090 (fg 14.48 bg 15.14) F=0.6985  10.94 ms/step  peak 917 MiB  wall 117s  eval+probe 15s
+[14:11:34] [run] c_prop32_lam0_N120_s0: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 32}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:11:43]   c_prop32_lam0_N120_s0 step   500 wall     7.0s loss 0.0774 PSNR 25.63 fg 20.75 bg 27.17
+[14:11:51]   c_prop32_lam0_N120_s0 step  1000 wall    14.1s loss 0.0469 PSNR 27.86 fg 21.70 bg 30.32
+[14:12:00]   c_prop32_lam0_N120_s0 step  1500 wall    21.0s loss 0.0436 PSNR 28.79 fg 22.10 bg 31.74
+[14:12:08]   c_prop32_lam0_N120_s0 step  2000 wall    27.9s loss 0.0399 PSNR 29.31 fg 22.37 bg 32.45
+[14:12:17]   c_prop32_lam0_N120_s0 step  2500 wall    34.7s loss 0.0397 PSNR 29.62 fg 22.44 bg 33.07
+[14:12:25]   c_prop32_lam0_N120_s0 step  3000 wall    41.6s loss 0.0408 PSNR 29.82 fg 22.65 bg 33.26
+[14:12:33]   c_prop32_lam0_N120_s0 step  3500 wall    48.4s loss 0.0398 PSNR 30.06 fg 22.85 bg 33.65
+[14:12:42]   c_prop32_lam0_N120_s0 step  4000 wall    55.3s loss 0.0377 PSNR 30.18 fg 22.73 bg 33.93
+[14:12:50]   c_prop32_lam0_N120_s0 step  4500 wall    62.1s loss 0.0428 PSNR 30.24 fg 22.89 bg 33.84
+[14:12:59]   c_prop32_lam0_N120_s0 step  5000 wall    69.0s loss 0.0428 PSNR 30.52 fg 23.07 bg 34.36
+[14:13:07]   c_prop32_lam0_N120_s0 step  5500 wall    75.8s loss 0.0417 PSNR 30.51 fg 22.93 bg 34.37
+[14:13:16]   c_prop32_lam0_N120_s0 step  6000 wall    82.7s loss 0.0386 PSNR 30.77 fg 23.26 bg 34.54
+[14:13:24]   c_prop32_lam0_N120_s0 step  6500 wall    89.5s loss 0.0379 PSNR 30.68 fg 23.08 bg 34.66
+[14:13:32]   c_prop32_lam0_N120_s0 step  7000 wall    96.3s loss 0.0400 PSNR 30.82 fg 23.16 bg 34.69
+[14:13:41]   c_prop32_lam0_N120_s0 step  7500 wall   103.1s loss 0.0425 PSNR 31.05 fg 23.36 bg 34.82
+[14:13:49]   c_prop32_lam0_N120_s0 step  8000 wall   110.0s loss 0.0379 PSNR 30.86 fg 23.55 bg 34.49
+[14:13:58]   c_prop32_lam0_N120_s0 step  8500 wall   116.8s loss 0.0412 PSNR 31.16 fg 23.45 bg 34.97
+[14:14:06]   c_prop32_lam0_N120_s0 step  9000 wall   123.6s loss 0.0403 PSNR 31.13 fg 23.33 bg 35.09
+[14:14:14]   c_prop32_lam0_N120_s0 step  9500 wall   130.3s loss 0.0374 PSNR 31.11 fg 23.60 bg 34.90
+[14:14:38] [done] c_prop32_lam0_N120_s0: final PSNR 31.080 (fg 23.54 bg 35.22) F=0.0687  13.38 ms/step  peak 1168 MiB  wall 137s  eval+probe 15s
+[14:14:38] [run] c_prop32_lam0_N120_s1: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 32}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:14:47]   c_prop32_lam0_N120_s1 step   500 wall     7.0s loss 0.0744 PSNR 25.49 fg 20.85 bg 26.87
+[14:14:55]   c_prop32_lam0_N120_s1 step  1000 wall    13.9s loss 0.0527 PSNR 27.62 fg 21.67 bg 29.91
+[14:15:04]   c_prop32_lam0_N120_s1 step  1500 wall    20.8s loss 0.0425 PSNR 28.69 fg 22.25 bg 31.55
+[14:15:12]   c_prop32_lam0_N120_s1 step  2000 wall    27.6s loss 0.0410 PSNR 29.32 fg 22.48 bg 32.49
+[14:15:21]   c_prop32_lam0_N120_s1 step  2500 wall    34.5s loss 0.0453 PSNR 29.76 fg 22.68 bg 33.10
+[14:15:29]   c_prop32_lam0_N120_s1 step  3000 wall    41.3s loss 0.0358 PSNR 30.06 fg 22.85 bg 33.54
+[14:15:37]   c_prop32_lam0_N120_s1 step  3500 wall    48.1s loss 0.0365 PSNR 30.32 fg 23.07 bg 34.00
+[14:15:46]   c_prop32_lam0_N120_s1 step  4000 wall    55.0s loss 0.0382 PSNR 30.35 fg 22.98 bg 33.93
+[14:15:54]   c_prop32_lam0_N120_s1 step  4500 wall    61.8s loss 0.0402 PSNR 30.73 fg 23.42 bg 34.39
+[14:16:03]   c_prop32_lam0_N120_s1 step  5000 wall    68.7s loss 0.0361 PSNR 30.75 fg 23.29 bg 34.49
+[14:16:11]   c_prop32_lam0_N120_s1 step  5500 wall    75.5s loss 0.0398 PSNR 30.95 fg 23.45 bg 34.71
+[14:16:19]   c_prop32_lam0_N120_s1 step  6000 wall    82.4s loss 0.0412 PSNR 31.08 fg 23.53 bg 34.91
+[14:16:28]   c_prop32_lam0_N120_s1 step  6500 wall    89.2s loss 0.0385 PSNR 30.90 fg 23.13 bg 34.91
+[14:16:36]   c_prop32_lam0_N120_s1 step  7000 wall    96.1s loss 0.0417 PSNR 31.23 fg 23.62 bg 35.01
+[14:16:45]   c_prop32_lam0_N120_s1 step  7500 wall   102.9s loss 0.0407 PSNR 31.20 fg 23.41 bg 35.14
+[14:16:53]   c_prop32_lam0_N120_s1 step  8000 wall   109.7s loss 0.0379 PSNR 31.09 fg 23.39 bg 35.12
+[14:17:01]   c_prop32_lam0_N120_s1 step  8500 wall   116.5s loss 0.0384 PSNR 31.18 fg 23.55 bg 35.09
+[14:17:10]   c_prop32_lam0_N120_s1 step  9000 wall   123.2s loss 0.0344 PSNR 31.38 fg 23.63 bg 35.28
+[14:17:18]   c_prop32_lam0_N120_s1 step  9500 wall   130.0s loss 0.0370 PSNR 31.29 fg 23.50 bg 35.34
+[14:17:42] [done] c_prop32_lam0_N120_s1: final PSNR 31.035 (fg 23.00 bg 35.66) F=0.0632  13.39 ms/step  peak 1168 MiB  wall 137s  eval+probe 15s
+[14:17:42] [run] c_prop32_lam0_N120_s2: views=120 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 32}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:17:51]   c_prop32_lam0_N120_s2 step   500 wall     7.0s loss 0.0789 PSNR 25.71 fg 20.75 bg 27.26
+[14:17:59]   c_prop32_lam0_N120_s2 step  1000 wall    13.9s loss 0.0559 PSNR 27.80 fg 22.18 bg 30.02
+[14:18:08]   c_prop32_lam0_N120_s2 step  1500 wall    21.1s loss 0.0485 PSNR 28.49 fg 22.20 bg 31.28
+[14:18:16]   c_prop32_lam0_N120_s2 step  2000 wall    27.9s loss 0.0421 PSNR 29.33 fg 22.61 bg 32.49
+[14:18:25]   c_prop32_lam0_N120_s2 step  2500 wall    34.7s loss 0.0448 PSNR 29.72 fg 22.75 bg 32.97
+[14:18:33]   c_prop32_lam0_N120_s2 step  3000 wall    41.6s loss 0.0473 PSNR 30.06 fg 23.01 bg 33.54
+[14:18:42]   c_prop32_lam0_N120_s2 step  3500 wall    48.5s loss 0.0465 PSNR 30.19 fg 22.93 bg 33.76
+[14:18:50]   c_prop32_lam0_N120_s2 step  4000 wall    55.3s loss 0.0421 PSNR 30.35 fg 23.03 bg 34.03
+[14:18:58]   c_prop32_lam0_N120_s2 step  4500 wall    62.2s loss 0.0412 PSNR 30.46 fg 22.85 bg 34.28
+[14:19:07]   c_prop32_lam0_N120_s2 step  5000 wall    69.0s loss 0.0420 PSNR 30.61 fg 23.12 bg 34.30
+[14:19:15]   c_prop32_lam0_N120_s2 step  5500 wall    75.9s loss 0.0406 PSNR 30.59 fg 22.92 bg 34.53
+[14:19:23]   c_prop32_lam0_N120_s2 step  6000 wall    82.6s loss 0.0428 PSNR 30.90 fg 23.27 bg 34.84
+[14:19:32]   c_prop32_lam0_N120_s2 step  6500 wall    89.5s loss 0.0433 PSNR 30.95 fg 23.25 bg 34.83
+[14:19:40]   c_prop32_lam0_N120_s2 step  7000 wall    96.3s loss 0.0425 PSNR 30.91 fg 23.27 bg 34.97
+[14:19:49]   c_prop32_lam0_N120_s2 step  7500 wall   103.1s loss 0.0432 PSNR 31.10 fg 23.49 bg 35.05
+[14:19:57]   c_prop32_lam0_N120_s2 step  8000 wall   110.0s loss 0.0382 PSNR 31.18 fg 23.50 bg 35.27
+[14:20:06]   c_prop32_lam0_N120_s2 step  8500 wall   116.9s loss 0.0389 PSNR 31.31 fg 23.68 bg 35.26
+[14:20:14]   c_prop32_lam0_N120_s2 step  9000 wall   123.7s loss 0.0440 PSNR 31.20 fg 23.54 bg 35.17
+[14:20:22]   c_prop32_lam0_N120_s2 step  9500 wall   130.5s loss 0.0477 PSNR 31.06 fg 23.33 bg 35.19
+[14:20:46] [done] c_prop32_lam0_N120_s2: final PSNR 31.127 (fg 23.06 bg 35.68) F=0.0587  13.40 ms/step  peak 1168 MiB  wall 137s  eval+probe 15s
+C:\Users\user\Desktop\dev\youtube generator\s4\ep03\exp\experiments.py:342: RuntimeWarning: invalid value encountered in cast
+  i = np.clip(np.floor(x).astype(int), 0, len(stops) - 2)
+[14:20:49] --- stage B done in 2102 s: i 23.16 dB (13.7 ms); ii 24.75 dB (27.4 ms); iii 13.81 dB (10.9 ms); iii_prime 31.08 dB (13.4 ms)
+[14:20:49] --- stage C start
+[14:20:49] [run] c_prop16_lam0_N10_s0: views=10 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:20:56]   c_prop16_lam0_N10_s0 step   500 wall     5.8s loss 0.0421 PSNR 13.30 fg 9.83 bg 13.61
+[14:21:04]   c_prop16_lam0_N10_s0 step  1000 wall    11.8s loss 0.0559 PSNR 13.04 fg 9.44 bg 13.39
+[14:21:11]   c_prop16_lam0_N10_s0 step  1500 wall    17.8s loss 0.0578 PSNR 13.11 fg 9.53 bg 13.46
+[14:21:18]   c_prop16_lam0_N10_s0 step  2000 wall    23.9s loss 0.0569 PSNR 13.19 fg 9.64 bg 13.54
+[14:21:25]   c_prop16_lam0_N10_s0 step  2500 wall    29.8s loss 0.0596 PSNR 13.28 fg 9.75 bg 13.63
+[14:21:32]   c_prop16_lam0_N10_s0 step  3000 wall    35.6s loss 0.0630 PSNR 13.27 fg 9.79 bg 13.61
+[14:21:39]   c_prop16_lam0_N10_s0 step  3500 wall    41.4s loss 0.0578 PSNR 13.34 fg 9.95 bg 13.67
+[14:21:46]   c_prop16_lam0_N10_s0 step  4000 wall    47.3s loss 0.0550 PSNR 13.48 fg 10.18 bg 13.80
+[14:21:53]   c_prop16_lam0_N10_s0 step  4500 wall    53.3s loss 0.0626 PSNR 13.55 fg 10.19 bg 13.87
+[14:22:01]   c_prop16_lam0_N10_s0 step  5000 wall    59.4s loss 0.0613 PSNR 13.56 fg 10.21 bg 13.89
+[14:22:08]   c_prop16_lam0_N10_s0 step  5500 wall    65.3s loss 0.0627 PSNR 13.50 fg 10.16 bg 13.82
+[14:22:15]   c_prop16_lam0_N10_s0 step  6000 wall    71.1s loss 0.0648 PSNR 13.63 fg 10.30 bg 13.95
+[14:22:21]   c_prop16_lam0_N10_s0 step  6500 wall    76.8s loss 0.0606 PSNR 13.63 fg 10.33 bg 13.95
+[14:22:29]   c_prop16_lam0_N10_s0 step  7000 wall    82.6s loss 0.0608 PSNR 13.58 fg 10.26 bg 13.90
+[14:22:36]   c_prop16_lam0_N10_s0 step  7500 wall    88.6s loss 0.0659 PSNR 13.56 fg 10.25 bg 13.89
+[14:22:43]   c_prop16_lam0_N10_s0 step  8000 wall    94.6s loss 0.0636 PSNR 13.48 fg 10.10 bg 13.82
+[14:22:50]   c_prop16_lam0_N10_s0 step  8500 wall   100.5s loss 0.0610 PSNR 13.51 fg 10.16 bg 13.85
+[14:22:57]   c_prop16_lam0_N10_s0 step  9000 wall   106.4s loss 0.0669 PSNR 13.55 fg 10.31 bg 13.88
+[14:23:04]   c_prop16_lam0_N10_s0 step  9500 wall   112.2s loss 0.0636 PSNR 13.62 fg 10.44 bg 13.95
+[14:23:25] [done] c_prop16_lam0_N10_s0: final PSNR 13.292 (fg 10.04 bg 13.68) F=0.9998  11.35 ms/step  peak 752 MiB  wall 118s  eval+probe 14s
+[14:23:26] [run] c_prop16_lam0_N10_s1: views=10 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:23:32]   c_prop16_lam0_N10_s1 step   500 wall     5.6s loss 0.0926 PSNR 13.75 fg 10.75 bg 14.02
+[14:23:39]   c_prop16_lam0_N10_s1 step  1000 wall    11.2s loss 0.1159 PSNR 13.82 fg 10.70 bg 14.08
+[14:23:46]   c_prop16_lam0_N10_s1 step  1500 wall    16.7s loss 0.1089 PSNR 13.78 fg 10.86 bg 14.03
+[14:23:53]   c_prop16_lam0_N10_s1 step  2000 wall    22.2s loss 0.1089 PSNR 13.82 fg 11.09 bg 14.07
+[14:23:59]   c_prop16_lam0_N10_s1 step  2500 wall    27.7s loss 0.1093 PSNR 13.72 fg 11.17 bg 13.95
+[14:24:06]   c_prop16_lam0_N10_s1 step  3000 wall    33.3s loss 0.1085 PSNR 13.78 fg 11.11 bg 14.02
+[14:24:13]   c_prop16_lam0_N10_s1 step  3500 wall    38.8s loss 0.1043 PSNR 13.83 fg 11.22 bg 14.07
+[14:24:19]   c_prop16_lam0_N10_s1 step  4000 wall    44.3s loss 0.1061 PSNR 13.81 fg 11.17 bg 14.05
+[14:24:26]   c_prop16_lam0_N10_s1 step  4500 wall    49.8s loss 0.1087 PSNR 13.86 fg 11.32 bg 14.08
+[14:24:33]   c_prop16_lam0_N10_s1 step  5000 wall    55.3s loss 0.1031 PSNR 13.90 fg 11.23 bg 14.15
+[14:24:39]   c_prop16_lam0_N10_s1 step  5500 wall    60.8s loss 0.1088 PSNR 13.87 fg 11.15 bg 14.12
+[14:24:46]   c_prop16_lam0_N10_s1 step  6000 wall    66.2s loss 0.1024 PSNR 13.90 fg 11.26 bg 14.14
+[14:24:53]   c_prop16_lam0_N10_s1 step  6500 wall    71.7s loss 0.1059 PSNR 13.85 fg 11.17 bg 14.09
+[14:24:59]   c_prop16_lam0_N10_s1 step  7000 wall    77.2s loss 0.1013 PSNR 13.87 fg 11.23 bg 14.11
+[14:25:06]   c_prop16_lam0_N10_s1 step  7500 wall    82.8s loss 0.1034 PSNR 13.85 fg 11.30 bg 14.08
+[14:25:13]   c_prop16_lam0_N10_s1 step  8000 wall    88.2s loss 0.1046 PSNR 13.82 fg 11.19 bg 14.07
+[14:25:19]   c_prop16_lam0_N10_s1 step  8500 wall    93.7s loss 0.1051 PSNR 13.80 fg 11.30 bg 14.03
+[14:25:26]   c_prop16_lam0_N10_s1 step  9000 wall    99.2s loss 0.0961 PSNR 13.79 fg 11.18 bg 14.03
+[14:25:33]   c_prop16_lam0_N10_s1 step  9500 wall   104.7s loss 0.0991 PSNR 13.76 fg 11.16 bg 14.01
+[14:25:54] [done] c_prop16_lam0_N10_s1: final PSNR 13.466 (fg 10.89 bg 13.76) F=1.0000  10.52 ms/step  peak 752 MiB  wall 110s  eval+probe 14s
+[14:25:54] [run] c_prop16_lam0_N10_s2: views=10 B=4096 steps=10000 lam=0.0 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:26:01]   c_prop16_lam0_N10_s2 step   500 wall     5.7s loss 0.0633 PSNR 13.40 fg 9.91 bg 13.71
+[14:26:08]   c_prop16_lam0_N10_s2 step  1000 wall    11.3s loss 0.0774 PSNR 13.46 fg 9.99 bg 13.76
+[14:26:14]   c_prop16_lam0_N10_s2 step  1500 wall    16.8s loss 0.0813 PSNR 13.45 fg 9.90 bg 13.77
+[14:26:21]   c_prop16_lam0_N10_s2 step  2000 wall    22.4s loss 0.0794 PSNR 13.50 fg 10.06 bg 13.80
+[14:26:28]   c_prop16_lam0_N10_s2 step  2500 wall    27.9s loss 0.0763 PSNR 13.53 fg 10.20 bg 13.82
+[14:26:34]   c_prop16_lam0_N10_s2 step  3000 wall    33.4s loss 0.0757 PSNR 13.59 fg 10.34 bg 13.88
+[14:26:41]   c_prop16_lam0_N10_s2 step  3500 wall    38.9s loss 0.0782 PSNR 13.59 fg 10.22 bg 13.90
+[14:26:48]   c_prop16_lam0_N10_s2 step  4000 wall    44.6s loss 0.0779 PSNR 13.76 fg 10.65 bg 14.03
+[14:26:55]   c_prop16_lam0_N10_s2 step  4500 wall    50.1s loss 0.0779 PSNR 13.64 fg 10.41 bg 13.93
+[14:27:01]   c_prop16_lam0_N10_s2 step  5000 wall    55.7s loss 0.0733 PSNR 13.79 fg 10.63 bg 14.08
+[14:27:08]   c_prop16_lam0_N10_s2 step  5500 wall    61.1s loss 0.0727 PSNR 13.79 fg 10.62 bg 14.07
+[14:27:15]   c_prop16_lam0_N10_s2 step  6000 wall    66.9s loss 0.0756 PSNR 13.77 fg 10.59 bg 14.06
+[14:27:22]   c_prop16_lam0_N10_s2 step  6500 wall    72.4s loss 0.0731 PSNR 13.89 fg 10.84 bg 14.17
+[14:27:28]   c_prop16_lam0_N10_s2 step  7000 wall    78.0s loss 0.0765 PSNR 13.79 fg 10.55 bg 14.10
+[14:27:35]   c_prop16_lam0_N10_s2 step  7500 wall    83.5s loss 0.0772 PSNR 13.84 fg 10.79 bg 14.13
+[14:27:42]   c_prop16_lam0_N10_s2 step  8000 wall    89.0s loss 0.0779 PSNR 13.84 fg 10.81 bg 14.13
+[14:27:48]   c_prop16_lam0_N10_s2 step  8500 wall    94.5s loss 0.0779 PSNR 13.84 fg 10.74 bg 14.13
+[14:27:55]   c_prop16_lam0_N10_s2 step  9000 wall   100.0s loss 0.0737 PSNR 13.79 fg 10.72 bg 14.08
+[14:28:02]   c_prop16_lam0_N10_s2 step  9500 wall   105.6s loss 0.0780 PSNR 13.78 fg 10.66 bg 14.08
+[14:28:23] [done] c_prop16_lam0_N10_s2: final PSNR 13.454 (fg 10.40 bg 13.80) F=1.0000  10.62 ms/step  peak 752 MiB  wall 111s  eval+probe 14s
+[14:28:23] [run] c_prop16_lam0.01_N10_s0: views=10 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:28:30]   c_prop16_lam0.01_N10_s0 step   500 wall     5.8s loss 0.0501 PSNR 13.15 fg 9.54 bg 13.50
+[14:28:37]   c_prop16_lam0.01_N10_s0 step  1000 wall    11.4s loss 0.0588 PSNR 13.02 fg 9.80 bg 13.32
+[14:28:44]   c_prop16_lam0.01_N10_s0 step  1500 wall    17.2s loss 0.0553 PSNR 13.12 fg 9.98 bg 13.40
+[14:28:51]   c_prop16_lam0.01_N10_s0 step  2000 wall    22.9s loss 0.0582 PSNR 13.04 fg 9.78 bg 13.33
+[14:28:58]   c_prop16_lam0.01_N10_s0 step  2500 wall    28.6s loss 0.0582 PSNR 13.12 fg 9.75 bg 13.42
+[14:29:05]   c_prop16_lam0.01_N10_s0 step  3000 wall    34.5s loss 0.0572 PSNR 13.05 fg 9.64 bg 13.35
+[14:29:12]   c_prop16_lam0.01_N10_s0 step  3500 wall    40.2s loss 0.0597 PSNR 12.81 fg 9.29 bg 13.12
+[14:29:19]   c_prop16_lam0.01_N10_s0 step  4000 wall    46.0s loss 0.0558 PSNR 12.99 fg 9.44 bg 13.31
+[14:29:26]   c_prop16_lam0.01_N10_s0 step  4500 wall    51.7s loss 0.0619 PSNR 13.08 fg 9.60 bg 13.39
+[14:29:32]   c_prop16_lam0.01_N10_s0 step  5000 wall    57.4s loss 0.0597 PSNR 13.09 fg 9.63 bg 13.39
+[14:29:39]   c_prop16_lam0.01_N10_s0 step  5500 wall    63.2s loss 0.0620 PSNR 13.06 fg 9.49 bg 13.38
+[14:29:46]   c_prop16_lam0.01_N10_s0 step  6000 wall    68.9s loss 0.0619 PSNR 13.00 fg 9.36 bg 13.33
+[14:29:53]   c_prop16_lam0.01_N10_s0 step  6500 wall    74.7s loss 0.0659 PSNR 13.16 fg 9.54 bg 13.49
+[14:30:00]   c_prop16_lam0.01_N10_s0 step  7000 wall    80.4s loss 0.0659 PSNR 13.19 fg 9.61 bg 13.51
+[14:30:07]   c_prop16_lam0.01_N10_s0 step  7500 wall    86.1s loss 0.0683 PSNR 13.10 fg 9.54 bg 13.42
+[14:30:14]   c_prop16_lam0.01_N10_s0 step  8000 wall    91.8s loss 0.0697 PSNR 13.05 fg 9.46 bg 13.38
+[14:30:21]   c_prop16_lam0.01_N10_s0 step  8500 wall    97.5s loss 0.0642 PSNR 13.09 fg 9.44 bg 13.42
+[14:30:28]   c_prop16_lam0.01_N10_s0 step  9000 wall   103.3s loss 0.0740 PSNR 13.15 fg 9.66 bg 13.46
+[14:30:35]   c_prop16_lam0.01_N10_s0 step  9500 wall   109.1s loss 0.0709 PSNR 13.20 fg 9.76 bg 13.51
+[14:30:56] [done] c_prop16_lam0.01_N10_s0: final PSNR 12.888 (fg 9.55 bg 13.26) F=0.9994  10.93 ms/step  peak 754 MiB  wall 115s  eval+probe 14s
+[14:30:56] [run] c_prop16_lam0.01_N10_s1: views=10 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:31:03]   c_prop16_lam0.01_N10_s1 step   500 wall     5.9s loss 0.1304 PSNR 13.59 fg 10.41 bg 13.87
+[14:31:10]   c_prop16_lam0.01_N10_s1 step  1000 wall    11.5s loss 0.1462 PSNR 13.60 fg 10.62 bg 13.86
+[14:31:17]   c_prop16_lam0.01_N10_s1 step  1500 wall    17.3s loss 0.1475 PSNR 13.66 fg 10.78 bg 13.92
+[14:31:24]   c_prop16_lam0.01_N10_s1 step  2000 wall    23.1s loss 0.1409 PSNR 13.70 fg 10.95 bg 13.95
+[14:31:31]   c_prop16_lam0.01_N10_s1 step  2500 wall    28.9s loss 0.1430 PSNR 13.63 fg 10.96 bg 13.89
+[14:31:38]   c_prop16_lam0.01_N10_s1 step  3000 wall    34.6s loss 0.1447 PSNR 13.63 fg 11.08 bg 13.89
+[14:31:45]   c_prop16_lam0.01_N10_s1 step  3500 wall    40.4s loss 0.1458 PSNR 13.62 fg 11.11 bg 13.88
+[14:31:52]   c_prop16_lam0.01_N10_s1 step  4000 wall    46.2s loss 0.1348 PSNR 13.69 fg 11.17 bg 13.94
+[14:31:59]   c_prop16_lam0.01_N10_s1 step  4500 wall    51.9s loss 0.1412 PSNR 13.67 fg 11.22 bg 13.92
+[14:32:06]   c_prop16_lam0.01_N10_s1 step  5000 wall    57.8s loss 0.1413 PSNR 13.72 fg 11.26 bg 13.97
+[14:32:13]   c_prop16_lam0.01_N10_s1 step  5500 wall    63.5s loss 0.1442 PSNR 13.71 fg 11.29 bg 13.95
+[14:32:19]   c_prop16_lam0.01_N10_s1 step  6000 wall    69.2s loss 0.1334 PSNR 13.66 fg 11.22 bg 13.90
+[14:32:26]   c_prop16_lam0.01_N10_s1 step  6500 wall    74.9s loss 0.1384 PSNR 13.63 fg 11.26 bg 13.87
+[14:32:33]   c_prop16_lam0.01_N10_s1 step  7000 wall    80.7s loss 0.1334 PSNR 13.61 fg 11.26 bg 13.85
+[14:32:40]   c_prop16_lam0.01_N10_s1 step  7500 wall    86.4s loss 0.1440 PSNR 13.63 fg 11.22 bg 13.88
+[14:32:47]   c_prop16_lam0.01_N10_s1 step  8000 wall    92.3s loss 0.1319 PSNR 13.59 fg 11.18 bg 13.84
+[14:32:54]   c_prop16_lam0.01_N10_s1 step  8500 wall    98.0s loss 0.1349 PSNR 13.60 fg 11.20 bg 13.85
+[14:33:01]   c_prop16_lam0.01_N10_s1 step  9000 wall   103.8s loss 0.1321 PSNR 13.54 fg 11.23 bg 13.79
+[14:33:08]   c_prop16_lam0.01_N10_s1 step  9500 wall   109.5s loss 0.1292 PSNR 13.52 fg 11.27 bg 13.76
+[14:33:29] [done] c_prop16_lam0.01_N10_s1: final PSNR 13.264 (fg 10.67 bg 13.59) F=1.0000  10.93 ms/step  peak 754 MiB  wall 115s  eval+probe 15s
+[14:33:30] [run] c_prop16_lam0.01_N10_s2: views=10 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:33:37]   c_prop16_lam0.01_N10_s2 step   500 wall     5.8s loss 0.0390 PSNR 13.24 fg 9.74 bg 13.54
+[14:33:43]   c_prop16_lam0.01_N10_s2 step  1000 wall    11.6s loss 0.0493 PSNR 13.27 fg 9.83 bg 13.58
+[14:33:50]   c_prop16_lam0.01_N10_s2 step  1500 wall    17.3s loss 0.0524 PSNR 13.41 fg 10.19 bg 13.70
+[14:33:57]   c_prop16_lam0.01_N10_s2 step  2000 wall    23.0s loss 0.0577 PSNR 13.51 fg 10.22 bg 13.81
+[14:34:04]   c_prop16_lam0.01_N10_s2 step  2500 wall    28.7s loss 0.0558 PSNR 13.63 fg 10.22 bg 13.95
+[14:34:11]   c_prop16_lam0.01_N10_s2 step  3000 wall    34.5s loss 0.0610 PSNR 13.65 fg 10.37 bg 13.95
+[14:34:18]   c_prop16_lam0.01_N10_s2 step  3500 wall    40.2s loss 0.0596 PSNR 13.69 fg 10.41 bg 14.00
+[14:34:25]   c_prop16_lam0.01_N10_s2 step  4000 wall    46.0s loss 0.0597 PSNR 13.74 fg 10.54 bg 14.03
+[14:34:32]   c_prop16_lam0.01_N10_s2 step  4500 wall    51.7s loss 0.0616 PSNR 13.74 fg 10.73 bg 14.01
+[14:34:39]   c_prop16_lam0.01_N10_s2 step  5000 wall    57.4s loss 0.0622 PSNR 13.72 fg 10.72 bg 13.99
+[14:34:46]   c_prop16_lam0.01_N10_s2 step  5500 wall    63.1s loss 0.0626 PSNR 13.70 fg 10.77 bg 13.96
+[14:34:52]   c_prop16_lam0.01_N10_s2 step  6000 wall    68.9s loss 0.0632 PSNR 13.66 fg 10.65 bg 13.92
+[14:34:59]   c_prop16_lam0.01_N10_s2 step  6500 wall    74.7s loss 0.0662 PSNR 13.68 fg 10.64 bg 13.94
+[14:35:06]   c_prop16_lam0.01_N10_s2 step  7000 wall    80.5s loss 0.0721 PSNR 13.69 fg 10.81 bg 13.94
+[14:35:13]   c_prop16_lam0.01_N10_s2 step  7500 wall    86.1s loss 0.0673 PSNR 13.67 fg 10.77 bg 13.92
+[14:35:20]   c_prop16_lam0.01_N10_s2 step  8000 wall    91.9s loss 0.0660 PSNR 13.61 fg 10.67 bg 13.87
+[14:35:27]   c_prop16_lam0.01_N10_s2 step  8500 wall    97.6s loss 0.0724 PSNR 13.71 fg 10.80 bg 13.97
+[14:35:34]   c_prop16_lam0.01_N10_s2 step  9000 wall   103.3s loss 0.0674 PSNR 13.69 fg 10.79 bg 13.94
+[14:35:41]   c_prop16_lam0.01_N10_s2 step  9500 wall   109.1s loss 0.0693 PSNR 13.70 fg 10.87 bg 13.94
+[14:36:02] [done] c_prop16_lam0.01_N10_s2: final PSNR 13.375 (fg 10.26 bg 13.71) F=1.0000  10.92 ms/step  peak 754 MiB  wall 115s  eval+probe 15s
+[14:36:03] [run] c_prop16_lam0.1_N10_s0: views=10 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:36:10]   c_prop16_lam0.1_N10_s0 step   500 wall     5.9s loss 0.0654 PSNR 13.05 fg 10.72 bg 13.23
+[14:36:17]   c_prop16_lam0.1_N10_s0 step  1000 wall    11.7s loss 0.0553 PSNR 13.13 fg 10.65 bg 13.33
+[14:36:24]   c_prop16_lam0.1_N10_s0 step  1500 wall    17.5s loss 0.0450 PSNR 13.07 fg 10.76 bg 13.24
+[14:36:31]   c_prop16_lam0.1_N10_s0 step  2000 wall    23.3s loss 0.0403 PSNR 13.17 fg 10.75 bg 13.36
+[14:36:38]   c_prop16_lam0.1_N10_s0 step  2500 wall    29.2s loss 0.0431 PSNR 13.06 fg 10.75 bg 13.24
+[14:36:45]   c_prop16_lam0.1_N10_s0 step  3000 wall    35.0s loss 0.0403 PSNR 13.06 fg 10.73 bg 13.24
+[14:36:52]   c_prop16_lam0.1_N10_s0 step  3500 wall    40.8s loss 0.0403 PSNR 13.05 fg 10.75 bg 13.23
+[14:36:59]   c_prop16_lam0.1_N10_s0 step  4000 wall    46.6s loss 0.0408 PSNR 13.07 fg 10.73 bg 13.25
+[14:37:05]   c_prop16_lam0.1_N10_s0 step  4500 wall    52.4s loss 0.0414 PSNR 13.07 fg 10.73 bg 13.26
+[14:37:13]   c_prop16_lam0.1_N10_s0 step  5000 wall    58.3s loss 0.0440 PSNR 13.04 fg 10.75 bg 13.23
+[14:37:19]   c_prop16_lam0.1_N10_s0 step  5500 wall    64.1s loss 0.0494 PSNR 13.00 fg 10.77 bg 13.19
+[14:37:26]   c_prop16_lam0.1_N10_s0 step  6000 wall    69.8s loss 0.0550 PSNR 13.02 fg 10.78 bg 13.21
+[14:37:33]   c_prop16_lam0.1_N10_s0 step  6500 wall    75.6s loss 0.0604 PSNR 12.95 fg 10.78 bg 13.14
+[14:37:40]   c_prop16_lam0.1_N10_s0 step  7000 wall    81.4s loss 0.0652 PSNR 12.88 fg 10.76 bg 13.06
+[14:37:47]   c_prop16_lam0.1_N10_s0 step  7500 wall    87.2s loss 0.0684 PSNR 12.89 fg 10.78 bg 13.08
+[14:37:54]   c_prop16_lam0.1_N10_s0 step  8000 wall    93.0s loss 0.0783 PSNR 12.83 fg 10.75 bg 13.01
+[14:38:01]   c_prop16_lam0.1_N10_s0 step  8500 wall    98.9s loss 0.0857 PSNR 12.79 fg 10.77 bg 12.98
+[14:38:08]   c_prop16_lam0.1_N10_s0 step  9000 wall   104.6s loss 0.1016 PSNR 12.78 fg 10.73 bg 12.96
+[14:38:15]   c_prop16_lam0.1_N10_s0 step  9500 wall   110.4s loss 0.1115 PSNR 12.72 fg 10.71 bg 12.90
+[14:38:37] [done] c_prop16_lam0.1_N10_s0: final PSNR 12.757 (fg 11.14 bg 12.95) F=0.3020  11.13 ms/step  peak 753 MiB  wall 116s  eval+probe 14s
+[14:38:37] [run] c_prop16_lam0.1_N10_s1: views=10 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:38:44]   c_prop16_lam0.1_N10_s1 step   500 wall     5.9s loss 0.0752 PSNR 12.84 fg 11.11 bg 12.99
+[14:38:51]   c_prop16_lam0.1_N10_s1 step  1000 wall    11.8s loss 0.0629 PSNR 12.81 fg 11.22 bg 12.94
+[14:38:58]   c_prop16_lam0.1_N10_s1 step  1500 wall    17.6s loss 0.0644 PSNR 12.76 fg 11.21 bg 12.90
+[14:39:05]   c_prop16_lam0.1_N10_s1 step  2000 wall    23.4s loss 0.0578 PSNR 12.75 fg 11.23 bg 12.89
+[14:39:12]   c_prop16_lam0.1_N10_s1 step  2500 wall    29.2s loss 0.0576 PSNR 12.73 fg 11.22 bg 12.86
+[14:39:19]   c_prop16_lam0.1_N10_s1 step  3000 wall    35.1s loss 0.0559 PSNR 12.68 fg 11.18 bg 12.81
+[14:39:26]   c_prop16_lam0.1_N10_s1 step  3500 wall    40.8s loss 0.0576 PSNR 12.68 fg 11.22 bg 12.81
+[14:39:33]   c_prop16_lam0.1_N10_s1 step  4000 wall    46.7s loss 0.0589 PSNR 12.69 fg 11.20 bg 12.82
+[14:39:40]   c_prop16_lam0.1_N10_s1 step  4500 wall    52.5s loss 0.0656 PSNR 12.64 fg 11.20 bg 12.76
+[14:39:47]   c_prop16_lam0.1_N10_s1 step  5000 wall    58.2s loss 0.0662 PSNR 12.64 fg 11.23 bg 12.77
+[14:39:54]   c_prop16_lam0.1_N10_s1 step  5500 wall    64.1s loss 0.0762 PSNR 12.64 fg 11.18 bg 12.76
+[14:40:01]   c_prop16_lam0.1_N10_s1 step  6000 wall    70.1s loss 0.0783 PSNR 12.65 fg 11.19 bg 12.77
+[14:40:08]   c_prop16_lam0.1_N10_s1 step  6500 wall    75.9s loss 0.0811 PSNR 12.58 fg 11.16 bg 12.71
+[14:40:15]   c_prop16_lam0.1_N10_s1 step  7000 wall    81.7s loss 0.1000 PSNR 12.53 fg 11.13 bg 12.65
+[14:40:22]   c_prop16_lam0.1_N10_s1 step  7500 wall    87.5s loss 0.1250 PSNR 12.47 fg 11.10 bg 12.60
+[14:40:29]   c_prop16_lam0.1_N10_s1 step  8000 wall    93.3s loss 0.1266 PSNR 12.45 fg 11.13 bg 12.57
+[14:40:36]   c_prop16_lam0.1_N10_s1 step  8500 wall    99.1s loss 0.1537 PSNR 12.39 fg 11.13 bg 12.51
+[14:40:43]   c_prop16_lam0.1_N10_s1 step  9000 wall   104.8s loss 0.1611 PSNR 12.36 fg 11.08 bg 12.48
+[14:40:50]   c_prop16_lam0.1_N10_s1 step  9500 wall   110.6s loss 0.1798 PSNR 12.33 fg 11.09 bg 12.45
+[14:41:11] [done] c_prop16_lam0.1_N10_s1: final PSNR 12.658 (fg 11.74 bg 12.75) F=0.3095  11.11 ms/step  peak 754 MiB  wall 116s  eval+probe 15s
+[14:41:12] [run] c_prop16_lam0.1_N10_s2: views=10 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:41:19]   c_prop16_lam0.1_N10_s2 step   500 wall     5.8s loss 0.0667 PSNR 13.31 fg 11.23 bg 13.45
+[14:41:26]   c_prop16_lam0.1_N10_s2 step  1000 wall    11.7s loss 0.0505 PSNR 13.32 fg 11.25 bg 13.46
+[14:41:33]   c_prop16_lam0.1_N10_s2 step  1500 wall    17.5s loss 0.0451 PSNR 13.35 fg 11.34 bg 13.48
+[14:41:40]   c_prop16_lam0.1_N10_s2 step  2000 wall    23.4s loss 0.0441 PSNR 13.37 fg 11.45 bg 13.49
+[14:41:47]   c_prop16_lam0.1_N10_s2 step  2500 wall    29.3s loss 0.0420 PSNR 13.32 fg 11.37 bg 13.44
+[14:41:54]   c_prop16_lam0.1_N10_s2 step  3000 wall    35.2s loss 0.0429 PSNR 13.27 fg 11.40 bg 13.38
+[14:42:01]   c_prop16_lam0.1_N10_s2 step  3500 wall    41.0s loss 0.0432 PSNR 13.22 fg 11.36 bg 13.34
+[14:42:08]   c_prop16_lam0.1_N10_s2 step  4000 wall    46.7s loss 0.0458 PSNR 13.17 fg 11.44 bg 13.28
+[14:42:15]   c_prop16_lam0.1_N10_s2 step  4500 wall    52.5s loss 0.0474 PSNR 13.18 fg 11.39 bg 13.30
+[14:42:22]   c_prop16_lam0.1_N10_s2 step  5000 wall    58.4s loss 0.0527 PSNR 13.11 fg 11.40 bg 13.23
+[14:42:29]   c_prop16_lam0.1_N10_s2 step  5500 wall    64.2s loss 0.0592 PSNR 13.00 fg 11.42 bg 13.11
+[14:42:36]   c_prop16_lam0.1_N10_s2 step  6000 wall    70.0s loss 0.0673 PSNR 12.89 fg 11.41 bg 13.01
+[14:42:43]   c_prop16_lam0.1_N10_s2 step  6500 wall    75.8s loss 0.0777 PSNR 12.77 fg 11.37 bg 12.88
+[14:42:49]   c_prop16_lam0.1_N10_s2 step  7000 wall    81.5s loss 0.0884 PSNR 12.76 fg 11.40 bg 12.87
+[14:42:56]   c_prop16_lam0.1_N10_s2 step  7500 wall    87.3s loss 0.1034 PSNR 12.70 fg 11.34 bg 12.81
+[14:43:03]   c_prop16_lam0.1_N10_s2 step  8000 wall    93.1s loss 0.1128 PSNR 12.68 fg 11.35 bg 12.79
+[14:43:10]   c_prop16_lam0.1_N10_s2 step  8500 wall    98.8s loss 0.1211 PSNR 12.66 fg 11.34 bg 12.77
+[14:43:17]   c_prop16_lam0.1_N10_s2 step  9000 wall   104.7s loss 0.1271 PSNR 12.63 fg 11.33 bg 12.75
+[14:43:24]   c_prop16_lam0.1_N10_s2 step  9500 wall   110.4s loss 0.1306 PSNR 12.61 fg 11.40 bg 12.72
+[14:43:46] [done] c_prop16_lam0.1_N10_s2: final PSNR 12.788 (fg 11.87 bg 12.90) F=0.2189  11.13 ms/step  peak 753 MiB  wall 116s  eval+probe 14s
+[14:43:46] [cache] c_prop16_lam0_N120_s0: final PSNR 13.237 dB
+[14:43:46] [cache] c_prop16_lam0_N120_s1: final PSNR 13.092 dB
+[14:43:46] [cache] c_prop16_lam0_N120_s2: final PSNR 15.090 dB
+[14:43:46] [run] c_prop16_lam0.01_N120_s0: views=120 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:43:53]   c_prop16_lam0.01_N120_s0 step   500 wall     5.8s loss 0.1094 PSNR 24.95 fg 20.19 bg 26.31
+[14:44:00]   c_prop16_lam0.01_N120_s0 step  1000 wall    11.7s loss 0.1054 PSNR 26.86 fg 20.56 bg 29.22
+[14:44:07]   c_prop16_lam0.01_N120_s0 step  1500 wall    17.5s loss 0.0964 PSNR 27.55 fg 20.96 bg 30.19
+[14:44:14]   c_prop16_lam0.01_N120_s0 step  2000 wall    23.3s loss 0.0902 PSNR 28.02 fg 21.30 bg 30.72
+[14:44:21]   c_prop16_lam0.01_N120_s0 step  2500 wall    29.2s loss 0.0926 PSNR 28.50 fg 21.58 bg 31.37
+[14:44:28]   c_prop16_lam0.01_N120_s0 step  3000 wall    34.9s loss 0.0866 PSNR 28.44 fg 21.38 bg 31.55
+[14:44:35]   c_prop16_lam0.01_N120_s0 step  3500 wall    40.7s loss 0.0878 PSNR 28.53 fg 21.43 bg 31.70
+[14:44:42]   c_prop16_lam0.01_N120_s0 step  4000 wall    46.5s loss 0.0933 PSNR 28.84 fg 21.70 bg 32.03
+[14:44:49]   c_prop16_lam0.01_N120_s0 step  4500 wall    52.4s loss 0.0964 PSNR 28.76 fg 21.41 bg 31.94
+[14:44:56]   c_prop16_lam0.01_N120_s0 step  5000 wall    58.1s loss 0.0939 PSNR 29.05 fg 21.51 bg 32.38
+[14:45:03]   c_prop16_lam0.01_N120_s0 step  5500 wall    63.9s loss 0.0941 PSNR 29.03 fg 21.34 bg 32.55
+[14:45:10]   c_prop16_lam0.01_N120_s0 step  6000 wall    69.6s loss 0.0858 PSNR 29.26 fg 21.63 bg 32.67
+[14:45:17]   c_prop16_lam0.01_N120_s0 step  6500 wall    75.5s loss 0.0911 PSNR 29.25 fg 21.52 bg 32.73
+[14:45:24]   c_prop16_lam0.01_N120_s0 step  7000 wall    81.3s loss 0.0949 PSNR 29.28 fg 21.65 bg 32.72
+[14:45:31]   c_prop16_lam0.01_N120_s0 step  7500 wall    87.1s loss 0.0913 PSNR 29.45 fg 21.64 bg 33.11
+[14:45:38]   c_prop16_lam0.01_N120_s0 step  8000 wall    92.9s loss 0.0879 PSNR 29.33 fg 21.76 bg 32.77
+[14:45:45]   c_prop16_lam0.01_N120_s0 step  8500 wall    98.6s loss 0.0884 PSNR 29.33 fg 21.52 bg 32.74
+[14:45:52]   c_prop16_lam0.01_N120_s0 step  9000 wall   104.4s loss 0.0915 PSNR 29.51 fg 21.75 bg 33.06
+[14:45:58]   c_prop16_lam0.01_N120_s0 step  9500 wall   110.2s loss 0.0879 PSNR 29.52 fg 21.65 bg 33.08
+[14:46:20] [done] c_prop16_lam0.01_N120_s0: final PSNR 29.270 (fg 21.41 bg 33.00) F=0.1014  11.12 ms/step  peak 918 MiB  wall 116s  eval+probe 15s
+[14:46:20] [run] c_prop16_lam0.01_N120_s1: views=120 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:46:27]   c_prop16_lam0.01_N120_s1 step   500 wall     5.8s loss 0.2683 PSNR 14.23 fg 11.88 bg 14.37
+[14:46:34]   c_prop16_lam0.01_N120_s1 step  1000 wall    11.5s loss 0.2826 PSNR 14.03 fg 11.42 bg 14.21
+[14:46:41]   c_prop16_lam0.01_N120_s1 step  1500 wall    17.3s loss 0.2811 PSNR 14.13 fg 11.26 bg 14.33
+[14:46:48]   c_prop16_lam0.01_N120_s1 step  2000 wall    23.1s loss 0.2679 PSNR 14.09 fg 11.20 bg 14.27
+[14:46:55]   c_prop16_lam0.01_N120_s1 step  2500 wall    28.9s loss 0.2514 PSNR 14.00 fg 11.02 bg 14.19
+[14:47:02]   c_prop16_lam0.01_N120_s1 step  3000 wall    34.7s loss 0.2412 PSNR 13.89 fg 11.03 bg 14.07
+[14:47:09]   c_prop16_lam0.01_N120_s1 step  3500 wall    40.5s loss 0.2331 PSNR 13.99 fg 10.86 bg 14.19
+[14:47:16]   c_prop16_lam0.01_N120_s1 step  4000 wall    46.3s loss 0.2352 PSNR 13.91 fg 10.83 bg 14.11
+[14:47:23]   c_prop16_lam0.01_N120_s1 step  4500 wall    52.0s loss 0.2169 PSNR 13.92 fg 10.92 bg 14.11
+[14:47:30]   c_prop16_lam0.01_N120_s1 step  5000 wall    57.7s loss 0.2264 PSNR 13.88 fg 10.87 bg 14.07
+[14:47:37]   c_prop16_lam0.01_N120_s1 step  5500 wall    63.5s loss 0.2164 PSNR 13.93 fg 10.93 bg 14.11
+[14:47:44]   c_prop16_lam0.01_N120_s1 step  6000 wall    69.3s loss 0.2090 PSNR 13.87 fg 10.94 bg 14.05
+[14:47:51]   c_prop16_lam0.01_N120_s1 step  6500 wall    75.1s loss 0.2151 PSNR 13.85 fg 10.99 bg 14.03
+[14:47:58]   c_prop16_lam0.01_N120_s1 step  7000 wall    80.9s loss 0.1998 PSNR 13.84 fg 11.04 bg 14.01
+[14:48:05]   c_prop16_lam0.01_N120_s1 step  7500 wall    86.6s loss 0.2012 PSNR 13.85 fg 11.01 bg 14.02
+[14:48:11]   c_prop16_lam0.01_N120_s1 step  8000 wall    92.3s loss 0.1884 PSNR 13.91 fg 11.03 bg 14.08
+[14:48:18]   c_prop16_lam0.01_N120_s1 step  8500 wall    98.2s loss 0.1832 PSNR 13.77 fg 10.75 bg 13.96
+[14:48:25]   c_prop16_lam0.01_N120_s1 step  9000 wall   103.9s loss 0.1783 PSNR 13.85 fg 11.02 bg 14.02
+[14:48:32]   c_prop16_lam0.01_N120_s1 step  9500 wall   109.7s loss 0.1809 PSNR 13.79 fg 10.97 bg 13.95
+[14:48:54] [done] c_prop16_lam0.01_N120_s1: final PSNR 13.258 (fg 10.74 bg 13.46) F=0.9998  11.00 ms/step  peak 917 MiB  wall 115s  eval+probe 15s
+[14:48:54] [run] c_prop16_lam0.01_N120_s2: views=120 B=4096 steps=10000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:49:01]   c_prop16_lam0.01_N120_s2 step   500 wall     5.9s loss 0.1074 PSNR 25.03 fg 20.37 bg 26.39
+[14:49:08]   c_prop16_lam0.01_N120_s2 step  1000 wall    11.7s loss 0.0989 PSNR 26.21 fg 20.60 bg 28.13
+[14:49:15]   c_prop16_lam0.01_N120_s2 step  1500 wall    17.5s loss 0.0964 PSNR 27.07 fg 20.80 bg 29.49
+[14:49:22]   c_prop16_lam0.01_N120_s2 step  2000 wall    23.4s loss 0.0953 PSNR 27.90 fg 21.43 bg 30.57
+[14:49:29]   c_prop16_lam0.01_N120_s2 step  2500 wall    29.2s loss 0.0889 PSNR 28.32 fg 21.49 bg 31.16
+[14:49:36]   c_prop16_lam0.01_N120_s2 step  3000 wall    34.9s loss 0.0935 PSNR 28.46 fg 21.51 bg 31.31
+[14:49:43]   c_prop16_lam0.01_N120_s2 step  3500 wall    40.7s loss 0.0867 PSNR 28.72 fg 21.40 bg 31.82
+[14:49:50]   c_prop16_lam0.01_N120_s2 step  4000 wall    46.5s loss 0.0895 PSNR 28.77 fg 21.55 bg 31.81
+[14:49:57]   c_prop16_lam0.01_N120_s2 step  4500 wall    52.3s loss 0.0900 PSNR 28.91 fg 21.36 bg 32.21
+[14:50:04]   c_prop16_lam0.01_N120_s2 step  5000 wall    58.2s loss 0.0890 PSNR 28.91 fg 21.53 bg 32.02
+[14:50:11]   c_prop16_lam0.01_N120_s2 step  5500 wall    63.9s loss 0.0880 PSNR 29.10 fg 21.47 bg 32.47
+[14:50:18]   c_prop16_lam0.01_N120_s2 step  6000 wall    69.7s loss 0.0882 PSNR 29.15 fg 21.52 bg 32.63
+[14:50:25]   c_prop16_lam0.01_N120_s2 step  6500 wall    75.5s loss 0.0951 PSNR 28.95 fg 21.52 bg 32.11
+[14:50:32]   c_prop16_lam0.01_N120_s2 step  7000 wall    81.3s loss 0.0888 PSNR 28.97 fg 21.45 bg 31.90
+[14:50:39]   c_prop16_lam0.01_N120_s2 step  7500 wall    87.1s loss 0.0995 PSNR 29.22 fg 21.91 bg 31.98
+[14:50:46]   c_prop16_lam0.01_N120_s2 step  8000 wall    92.9s loss 0.0930 PSNR 29.07 fg 21.58 bg 31.90
+[14:50:53]   c_prop16_lam0.01_N120_s2 step  8500 wall    98.7s loss 0.0919 PSNR 29.45 fg 22.05 bg 32.29
+[14:51:00]   c_prop16_lam0.01_N120_s2 step  9000 wall   104.5s loss 0.0950 PSNR 29.16 fg 21.61 bg 32.10
+[14:51:07]   c_prop16_lam0.01_N120_s2 step  9500 wall   110.4s loss 0.0961 PSNR 29.26 fg 21.55 bg 32.34
+[14:51:28] [done] c_prop16_lam0.01_N120_s2: final PSNR 28.942 (fg 21.58 bg 32.09) F=0.1028  11.09 ms/step  peak 918 MiB  wall 116s  eval+probe 15s
+[14:51:28] [run] c_prop16_lam0.1_N120_s0: views=120 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:51:35]   c_prop16_lam0.1_N120_s0 step   500 wall     5.9s loss 0.1314 PSNR 23.94 fg 19.85 bg 25.05
+[14:51:42]   c_prop16_lam0.1_N120_s0 step  1000 wall    11.7s loss 0.1244 PSNR 25.80 fg 20.63 bg 27.61
+[14:51:49]   c_prop16_lam0.1_N120_s0 step  1500 wall    17.6s loss 0.1073 PSNR 26.58 fg 21.18 bg 28.60
+[14:51:57]   c_prop16_lam0.1_N120_s0 step  2000 wall    23.4s loss 0.1003 PSNR 27.29 fg 21.35 bg 29.69
+[14:52:03]   c_prop16_lam0.1_N120_s0 step  2500 wall    29.2s loss 0.0995 PSNR 27.70 fg 21.56 bg 30.20
+[14:52:10]   c_prop16_lam0.1_N120_s0 step  3000 wall    35.0s loss 0.0954 PSNR 27.82 fg 21.31 bg 30.61
+[14:52:17]   c_prop16_lam0.1_N120_s0 step  3500 wall    40.8s loss 0.0990 PSNR 27.90 fg 21.41 bg 30.64
+[14:52:24]   c_prop16_lam0.1_N120_s0 step  4000 wall    46.6s loss 0.1029 PSNR 28.23 fg 21.61 bg 31.12
+[14:52:31]   c_prop16_lam0.1_N120_s0 step  4500 wall    52.4s loss 0.1170 PSNR 28.36 fg 21.52 bg 31.37
+[14:52:38]   c_prop16_lam0.1_N120_s0 step  5000 wall    58.1s loss 0.1079 PSNR 28.57 fg 21.73 bg 31.50
+[14:52:45]   c_prop16_lam0.1_N120_s0 step  5500 wall    64.0s loss 0.1142 PSNR 28.48 fg 21.40 bg 31.61
+[14:52:52]   c_prop16_lam0.1_N120_s0 step  6000 wall    69.9s loss 0.1692 PSNR 27.74 fg 21.61 bg 29.71
+[14:52:59]   c_prop16_lam0.1_N120_s0 step  6500 wall    75.6s loss 0.1489 PSNR 26.46 fg 21.50 bg 27.92
+[14:53:06]   c_prop16_lam0.1_N120_s0 step  7000 wall    81.4s loss 0.1413 PSNR 26.84 fg 21.42 bg 28.33
+[14:53:13]   c_prop16_lam0.1_N120_s0 step  7500 wall    87.2s loss 0.1345 PSNR 26.57 fg 21.44 bg 27.95
+[14:53:20]   c_prop16_lam0.1_N120_s0 step  8000 wall    93.0s loss 0.1247 PSNR 26.80 fg 21.37 bg 28.26
+[14:53:27]   c_prop16_lam0.1_N120_s0 step  8500 wall    98.8s loss 0.1288 PSNR 26.81 fg 21.47 bg 28.21
+[14:53:34]   c_prop16_lam0.1_N120_s0 step  9000 wall   104.6s loss 0.1289 PSNR 27.05 fg 21.32 bg 28.66
+[14:53:41]   c_prop16_lam0.1_N120_s0 step  9500 wall   110.4s loss 0.1318 PSNR 27.22 fg 21.32 bg 28.88
+[14:54:02] [done] c_prop16_lam0.1_N120_s0: final PSNR 26.111 (fg 21.04 bg 27.92) F=0.1658  11.10 ms/step  peak 918 MiB  wall 116s  eval+probe 15s
+[14:54:03] [run] c_prop16_lam0.1_N120_s1: views=120 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:54:10]   c_prop16_lam0.1_N120_s1 step   500 wall     5.8s loss 0.1457 PSNR 25.89 fg 18.92 bg 27.92
+[14:54:17]   c_prop16_lam0.1_N120_s1 step  1000 wall    11.7s loss 0.1011 PSNR 27.23 fg 19.71 bg 29.92
+[14:54:24]   c_prop16_lam0.1_N120_s1 step  1500 wall    17.5s loss 0.0904 PSNR 27.88 fg 20.02 bg 30.91
+[14:54:31]   c_prop16_lam0.1_N120_s1 step  2000 wall    23.4s loss 0.0938 PSNR 28.60 fg 20.22 bg 31.93
+[14:54:38]   c_prop16_lam0.1_N120_s1 step  2500 wall    29.2s loss 0.1055 PSNR 28.67 fg 20.17 bg 32.13
+[14:54:45]   c_prop16_lam0.1_N120_s1 step  3000 wall    35.0s loss 0.0993 PSNR 28.89 fg 20.26 bg 32.42
+[14:54:52]   c_prop16_lam0.1_N120_s1 step  3500 wall    40.7s loss 0.0998 PSNR 29.06 fg 20.46 bg 32.76
+[14:54:59]   c_prop16_lam0.1_N120_s1 step  4000 wall    46.5s loss 0.0956 PSNR 29.19 fg 20.79 bg 32.68
+[14:55:06]   c_prop16_lam0.1_N120_s1 step  4500 wall    52.3s loss 0.0975 PSNR 29.05 fg 20.71 bg 32.78
+[14:55:13]   c_prop16_lam0.1_N120_s1 step  5000 wall    58.1s loss 0.1050 PSNR 28.99 fg 20.86 bg 32.31
+[14:55:20]   c_prop16_lam0.1_N120_s1 step  5500 wall    63.9s loss 0.1106 PSNR 29.25 fg 21.06 bg 32.52
+[14:55:26]   c_prop16_lam0.1_N120_s1 step  6000 wall    69.6s loss 0.1173 PSNR 29.26 fg 21.09 bg 32.39
+[14:55:33]   c_prop16_lam0.1_N120_s1 step  6500 wall    75.3s loss 0.1278 PSNR 29.27 fg 21.12 bg 32.40
+[14:55:40]   c_prop16_lam0.1_N120_s1 step  7000 wall    81.1s loss 0.1357 PSNR 29.20 fg 21.03 bg 32.24
+[14:55:47]   c_prop16_lam0.1_N120_s1 step  7500 wall    86.9s loss 0.1513 PSNR 29.09 fg 21.12 bg 31.99
+[14:55:54]   c_prop16_lam0.1_N120_s1 step  8000 wall    92.7s loss 0.1447 PSNR 29.07 fg 21.03 bg 32.07
+[14:56:01]   c_prop16_lam0.1_N120_s1 step  8500 wall    98.5s loss 0.1504 PSNR 29.00 fg 20.84 bg 32.22
+[14:56:08]   c_prop16_lam0.1_N120_s1 step  9000 wall   104.3s loss 0.1569 PSNR 28.66 fg 21.00 bg 31.44
+[14:56:15]   c_prop16_lam0.1_N120_s1 step  9500 wall   110.0s loss 0.1699 PSNR 28.51 fg 20.97 bg 31.38
+[14:56:37] [done] c_prop16_lam0.1_N120_s1: final PSNR 28.216 (fg 20.95 bg 31.06) F=0.0859  11.06 ms/step  peak 917 MiB  wall 116s  eval+probe 14s
+[14:56:37] [run] c_prop16_lam0.1_N120_s2: views=120 B=4096 steps=10000 lam=0.1 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[14:56:44]   c_prop16_lam0.1_N120_s2 step   500 wall     5.9s loss 0.1441 PSNR 24.86 fg 18.95 bg 26.43
+[14:56:51]   c_prop16_lam0.1_N120_s2 step  1000 wall    11.7s loss 0.1102 PSNR 26.80 fg 20.06 bg 28.93
+[14:56:58]   c_prop16_lam0.1_N120_s2 step  1500 wall    17.5s loss 0.1007 PSNR 27.32 fg 20.41 bg 29.84
+[14:57:05]   c_prop16_lam0.1_N120_s2 step  2000 wall    23.3s loss 0.0998 PSNR 27.79 fg 20.67 bg 30.55
+[14:57:12]   c_prop16_lam0.1_N120_s2 step  2500 wall    29.1s loss 0.0971 PSNR 28.24 fg 21.09 bg 31.04
+[14:57:19]   c_prop16_lam0.1_N120_s2 step  3000 wall    34.9s loss 0.1026 PSNR 28.28 fg 21.00 bg 31.32
+[14:57:26]   c_prop16_lam0.1_N120_s2 step  3500 wall    40.7s loss 0.0994 PSNR 28.44 fg 21.06 bg 31.58
+[14:57:33]   c_prop16_lam0.1_N120_s2 step  4000 wall    46.5s loss 0.0993 PSNR 28.43 fg 20.95 bg 31.58
+[14:57:40]   c_prop16_lam0.1_N120_s2 step  4500 wall    52.3s loss 0.0956 PSNR 28.63 fg 21.07 bg 31.94
+[14:57:47]   c_prop16_lam0.1_N120_s2 step  5000 wall    58.0s loss 0.1014 PSNR 28.61 fg 21.32 bg 31.68
+[14:57:53]   c_prop16_lam0.1_N120_s2 step  5500 wall    63.8s loss 0.1012 PSNR 28.83 fg 21.34 bg 32.05
+[14:58:01]   c_prop16_lam0.1_N120_s2 step  6000 wall    69.7s loss 0.1164 PSNR 28.74 fg 21.42 bg 31.75
+[14:58:08]   c_prop16_lam0.1_N120_s2 step  6500 wall    75.5s loss 0.1247 PSNR 28.79 fg 21.25 bg 31.98
+[14:58:14]   c_prop16_lam0.1_N120_s2 step  7000 wall    81.3s loss 0.1209 PSNR 28.60 fg 21.34 bg 31.61
+[14:58:21]   c_prop16_lam0.1_N120_s2 step  7500 wall    87.0s loss 0.1318 PSNR 28.51 fg 21.21 bg 31.76
+[14:58:28]   c_prop16_lam0.1_N120_s2 step  8000 wall    92.8s loss 0.1286 PSNR 28.29 fg 21.12 bg 31.34
+[14:58:35]   c_prop16_lam0.1_N120_s2 step  8500 wall    98.6s loss 0.1217 PSNR 28.32 fg 21.26 bg 31.41
+[14:58:42]   c_prop16_lam0.1_N120_s2 step  9000 wall   104.4s loss 0.1386 PSNR 27.87 fg 20.72 bg 31.08
+[14:58:49]   c_prop16_lam0.1_N120_s2 step  9500 wall   110.2s loss 0.1449 PSNR 28.09 fg 20.59 bg 31.47
+[14:59:11] [done] c_prop16_lam0.1_N120_s2: final PSNR 28.155 (fg 20.70 bg 31.48) F=0.0969  11.15 ms/step  peak 917 MiB  wall 116s  eval+probe 15s
+[14:59:15] --- stage C done in 2306 s: F mean: N10_lam0 0.9999, N10_lam0.01 0.9998, N10_lam0.1 0.2768, N120_lam0 0.8993, N120_lam0.01 0.4013, N120_lam0.1 0.1162
+[14:59:15] --- stage hero start
+[14:59:15] rendering GT data 512 -> C:\Users\user\Desktop\dev\youtube generator\s4\ep03\exp\data512
+[14:59:23] [data] train: 120 views at 512x512  (8 s)
+[14:59:24] [data] test: 24 views at 512x512  (9 s)
+[14:59:25] [run] c_prop16_lam0.01_N120_s0_r512: views=120 B=4096 steps=20000 lam=0.01 {'mapping': 'c', 'kind': 'prop', 'precision': 'bf16', 'S_p0': 32, 'S_p1': 32, 'S_nerf': 16}  params={'encoding': 12888146, 'mlp': 10196, 'big': 11456259, 'cheap': 1442083}
+[15:00:16]   c_prop16_lam0.01_N120_s0_r512 step  4000 wall    46.5s loss 0.1301 PSNR 26.56 fg 20.62 bg 28.59
+[15:01:07]   c_prop16_lam0.01_N120_s0_r512 step  8000 wall    92.8s loss 0.1440 PSNR 27.59 fg 20.78 bg 29.84
+[15:01:58]   c_prop16_lam0.01_N120_s0_r512 step 12000 wall   139.1s loss 0.1415 PSNR 27.70 fg 20.79 bg 30.03
+[15:02:49]   c_prop16_lam0.01_N120_s0_r512 step 16000 wall   185.2s loss 0.1470 PSNR 26.96 fg 20.73 bg 29.21
+[15:03:50] [done] c_prop16_lam0.01_N120_s0_r512: final PSNR 26.451 (fg 20.78 bg 28.61) F=0.1141  11.14 ms/step  peak 1656 MiB  wall 231s  eval+probe 10s
+[15:06:17] --- stage hero done in 422 s: test 26.45 dB, turntable 27.80, out 33.46; 11.1 ms/step, wall 231s
+[15:06:17] --- stage summary start
+# s4/ep03 實驗摘要（summarize.py 自動產生）
+
+產生時間：2026-12-11 15:06:17；complete = True。判定規則見 SPEC.md 第 8 節（2026-12-03 事前登記）。
+每個數字後的〔檔案｜欄位｜篩選〕是來源；平均 ± 樣本標準差（n−1）。
+
+## A 參數化（contraction vs 有界盒）
+
+| 變體 | psnr_all | psnr_fg | psnr_bg | fg_depth_rel_med | floater_front_mean | ms/step |
+|---|---|---|---|---|---|---|
+| (a) 小盒 ±1.5 | 18.10 ± 0.21 〔A/final.csv｜psnr_all｜variant=a〕 | 19.21 ± 0.24 | 18.12 ± 0.20 | 0.0132 ± 0.0000 | 0.5283 ± 0.0083 | 14.8 ± 0.2 |
+| (b) 大盒 ±64 | 17.57 ± 0.11 〔A/final.csv｜psnr_all｜variant=b〕 | 14.76 ± 0.01 | 17.93 ± 0.14 | 0.6454 ± 0.0475 | 0.3637 ± 0.0353 | 14.6 ± 0.1 |
+| (c) contraction + disparity | 23.16 ± 0.14 〔A/final.csv｜psnr_all｜variant=c〕 | 19.44 ± 0.15 | 23.97 ± 0.19 | 0.0166 ± 0.0001 | 0.3244 ± 0.0063 | 13.7 ± 0.0 |
+
+- `A.verdict` = **helps**（bg_gain 平均 5.835 dB、最差 seed 5.487 dB；fg_delta 平均 0.230、最差 0.097）〔A/final.csv｜psnr_bg, psnr_fg｜c 對 max(a,b)，逐 seed〕
+- `A.fg_depth_ok` = False（比值 1.2590116469581767）；`A.capacity_reading` = doubled（cells_finest_near_ratio = 342.1102206736353）〔A/capacity.csv｜cells_finest｜region=near〕
+
+| 區域 | 變體 | weight_share | cells_finest | cells_per_unit_vol |
+|---|---|---|---|---|
+| near | a | 0.701 ± 0.014 | 10009627 ± 1724405 | 8513448 ± 1466651 |
+| near | b | 0.372 ± 0.029 | 2870 ± 78 | 94044160 ± 2539679 |
+| near | c | 0.420 ± 0.002 | 981856 ± 74293 | 2026308 ± 153322 |
+| mid | a | 0.299 ± 0.014 | 5559713 ± 477367 | 1262069 ± 108364 |
+| mid | b | 0.312 ± 0.009 | 871403 ± 28353 | 57237072 ± 1862325 |
+| mid | c | 0.466 ± 0.026 | 4187436 ± 125294 | 1954287 ± 58475 |
+| far | a | 0.000 ± 0.000 | 0 ± 0 | nan ± nan |
+| far | b | 0.316 ± 0.021 | 13696629 ± 827843 | 2828571 ± 170963 |
+| far | c | 0.114 ± 0.028 | 438109 ± 106656 | 1048740 ± 255312 |
+
+## B online distillation
+
+| 變體 | psnr_all（24 張） | ms/step | peak MiB | 每光線 (cheap, big) |
+|---|---|---|---|---|
+| (i) 單階段 | 23.16 ± 0.14 〔B/final.csv｜psnr_all｜variant=i〕 | 13.7 ± 0.0 | 1489 ± 26 | (0, 64) |
+| (ii) coarse+fine | 24.75 ± 2.78 〔B/final.csv｜psnr_all｜variant=ii〕 | 27.4 ± 0.2 | 2360 ± 2 | (0, 128) |
+| (iii) proposal 16 | 13.81 ± 1.11 〔B/final.csv｜psnr_all｜variant=iii〕 | 10.9 ± 0.2 | 917 ± 1 | (64, 16) |
+| (iii′) proposal 32 | 31.08 ± 0.05 〔B/final.csv｜psnr_all｜variant=iii_prime〕 | 13.4 ± 0.0 | 1168 ± 0 | (64, 32) |
+
+- 規則 0：{'a_baseline_not_trained': True, 'b_reached_at_first_eval': {'iii': False, 'iii_prime': True}}
+- `B.speed_verdict` = **None**（reason baseline_not_trained）；speedup per seed [None, None, None]；mean None、min None；未達標 seed 數 3〔B/speedup.csv｜speedup｜variant=iii〕
+- `B.speed_verdict_prime` = **None**（reason baseline_not_trained）；mean None
+- `B.quality` = **iii_worse**（final_gap_db -10.939；per seed ['-8.468', '-12.288', '-12.062']）〔B/final.csv｜psnr_all｜iii − ii〕
+- `B.equal_time_diff_db` = -10.672（外插的 seed 數 3）〔B/speedup.csv｜equal_time_diff_db｜variant=iii〕
+- `B.viol_mass_1_final` = 0.19866555432478586、`B.viol_mass_1_early` = 0.20963173111279806；`B.bound_ok` = False、`B.bound_ok_early` = False〔B/violation.csv｜viol_mass｜variant=iii, stage_k=1〕
+- `B.vs_single_pass_db`（iii − i）= -9.353；ms/step = {'i': 13.681083257930974, 'ii': 27.397300000302494, 'iii': 10.938883293420076, 'iii_prime': 13.388183278342089}
+
+## C distortion loss
+
+| N | λ | psnr_all | floater_front_mean | dist15_mean | s_std_mean | fg_depth_rel_med |
+|---|---|---|---|---|---|---|
+| 10 | 0 | 13.40 ± 0.10 | 0.9999 ± 0.0001 〔C/final.csv｜floater_front_mean｜n_views=10, lam=0〕 | 0.0801 ± 0.0065 | 0.0745 ± 0.0051 | 0.7300 ± 0.0017 |
+| 10 | 0.01 | 13.18 ± 0.26 | 0.9998 ± 0.0003 〔C/final.csv｜floater_front_mean｜n_views=10, lam=0.01〕 | 0.0310 ± 0.0087 | 0.0307 ± 0.0084 | 0.7405 ± 0.0051 |
+| 10 | 0.1 | 12.73 ± 0.07 | 0.2768 ± 0.0503 〔C/final.csv｜floater_front_mean｜n_views=10, lam=0.1〕 | 0.0028 ± 0.0003 | 0.0027 ± 0.0004 | 2.1682 ± 0.5775 |
+| 120 | 0 | 13.81 ± 1.11 | 0.8993 ± 0.1739 〔C/final.csv｜floater_front_mean｜n_views=120, lam=0〕 | 0.0238 ± 0.0135 | 0.0284 ± 0.0220 | 0.5039 ± 0.4264 |
+| 120 | 0.01 | 23.82 ± 9.15 | 0.4013 ± 0.5183 〔C/final.csv｜floater_front_mean｜n_views=120, lam=0.01〕 | 0.0049 ± 0.0049 | 0.0048 ± 0.0050 | 0.2515 ± 0.4315 |
+| 120 | 0.1 | 27.49 ± 1.20 | 0.1162 ± 0.0433 〔C/final.csv｜floater_front_mean｜n_views=120, lam=0.1〕 | 0.0023 ± 0.0011 | 0.0019 ± 0.0021 | 0.0022 ± 0.0001 |
+
+- N=10：`verdict` = **no_effect**（F0 0.9999、F1 0.9998、F2 0.2768；rel1 平均 -0.000，≤−30% 的 seed 0；dpsnr1 -0.228 dB）；`lam01_verdict` = costs_quality；monotone = True；compact = True（dist15_ratio 0.3865820001964667）；fg_depth_worse = False
+- N=120：`verdict` = **removes_and_improves**（F0 0.8993、F1 0.4013、F2 0.1162；rel1 平均 -0.584，≤−30% 的 seed 2；dpsnr1 10.017 dB）；`lam01_verdict` = removes_and_improves；monotone = True；compact = True（dist15_ratio 0.20490181690013196）；fg_depth_worse = False
+- `C.primary` = no_effect；`C.secondary` = removes_and_improves
+
+## D 純計算（CPU）
+
+- `D.contract_ok` = True〔D/*.json〕
+- `D.s_space` = disparity_uniform〔D/*.json〕
+- `D.kalman_accurate_small` = False〔D/*.json〕
+- `D.kalman_visible_error_large` = True〔D/*.json〕
+- `D.kalman_worst` = {'r_mu': 1.0, 'eps': 1.0, 'dir': 'diag', 'cov_rel_err': 2.435995537942531}〔D/*.json〕
+- `D.kalman_cov_err_small_max` = 0.2571481052271026〔D/*.json〕
+- `D.kalman_cov_err_large_max` = 2.435995537942531〔D/*.json〕
+- `D.eq15_ok` = True〔D/*.json〕
+- `D.eq15_toy_matches_facts` = True〔D/*.json〕
+- `D.eq15_max_rel_err` = 3.1342493301647495e-05〔D/*.json〕
+- `D.eq15_literal_median_rel_diff` = 0.9903750002733904〔D/*.json〕
+- `D.prop_toy_same_max_loss` = 7.70371785161948e-33〔D/*.json〕
+- `D.prop_toy_frac_positive_16of20` = 0.26〔D/*.json〕
+- `D.prop_toy_ok` = False〔D/*.json〕
+- `D.s_space_uniformity` = 1.000000000000017〔D/*.json〕
+- `D.frac_t_le_1` = 0.796875〔D/*.json〕
+- `D.frac_t_le_10` = 0.984375〔D/*.json〕
+- `D.frac_t_le_100` = 1.0〔D/*.json〕
+- `D.frac_t_le_1_tlinear` = 0.0〔D/*.json〕
+- `D.frac_t_le_10_tlinear` = 0.015625〔D/*.json〕
+- `D.frac_t_le_100_tlinear` = 0.09375〔D/*.json〕
+
+
+[15:06:17] --- stage summary done in 0 s: complete=True
+[15:06:17] === run_all finished
